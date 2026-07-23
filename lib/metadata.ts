@@ -7,7 +7,7 @@ export const siteConfig = {
   description: 'RankHive is the leading software house in Lahore offering expert local SEO services, Google Business Profile optimization, and digital marketing solutions to help businesses dominate local search results.',
   logo: '/images/rankhive-logo.png',
   phone: '+92 306 1878484',
-  email: 'binhafeez@gmail.com',
+  email: 'malikalibinhafeez@gmail.com',
   address: {
     street: 'Near UVAS Hostels',
     city: 'Lahore',
@@ -16,11 +16,11 @@ export const siteConfig = {
     postal: '54000',
   },
   social: {
-    // facebook: 'https://facebook.com/rankhive',
-    // twitter: 'https://twitter.com/rankhive',
-    // linkedin: 'https://linkedin.com/company/rankhive',
-    // instagram: 'https://instagram.com/rankhive',
-    // youtube: 'https://youtube.com/@rankhive',
+    facebook: 'https://facebook.com/rankhive',
+    twitter: 'https://twitter.com/rankhive',
+    linkedin: 'https://linkedin.com/company/rankhive',
+    instagram: 'https://instagram.com/rankhive',
+    youtube: 'https://youtube.com/@rankhive',
   },
   businessHours: [
     { day: 'Monday – Friday', hours: '9:00 AM – 6:00 PM PKT' },
