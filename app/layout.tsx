@@ -1,0 +1,57 @@
+import type { Metadata } from 'next';
+import { Inter, Playfair_Display } from 'next/font/google';
+import '@/styles/globals.css';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import { defaultMetadata } from '@/lib/metadata';
+import { organizationSchema, webSiteSchema } from '@/lib/schema';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
+  display: 'swap',
+  style: ['normal', 'italic'],
+});
+
+export const metadata: Metadata = defaultMetadata;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${inter.variable} ${playfair.variable} dark`}>
+      <head>
+        <link rel="canonical" href="https://www.rankhive.com" />
+        <meta name="geo.region" content="PK-PB" />
+        <meta name="geo.placename" content="Lahore" />
+        <meta name="geo.position" content="31.5204;74.3587" />
+        <meta name="ICBM" content="31.5204, 74.3587" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(webSiteSchema()),
+          }}
+        />
+      </head>
+      <body className="bg-background text-foreground antialiased">
+        <Header />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
