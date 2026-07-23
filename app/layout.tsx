@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { defaultMetadata } from '@/lib/metadata';
 import { organizationSchema, webSiteSchema } from '@/lib/schema';
+import Script from 'next/script';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -44,6 +45,25 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(webSiteSchema()),
+          }}
+        />
+        {/* Google tag (gtag.js) */}
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=G-3V6VX65QRV`}
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-3V6VX65QRV', {
+                page_path: window.location.pathname,
+              });
+            `,
           }}
         />
       </head>
