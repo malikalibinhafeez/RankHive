@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const siteConfig = {
   name: 'RankHive',
   url: 'https://www.rankhive.com',
-  description: 'RankHive is the leading software house in Lahore offering expert local SEO services, Google Business Profile optimization, and digital marketing solutions to help businesses dominate local search results.',
+  description: 'RankHive — top SEO agency in Lahore helping local businesses rank higher on Google, Google Maps, and attract more customers.',
   logo: '/images/rankhive-logo.png',
   phone: '+92 306 1878484',
   email: 'malikalibinhafeez@gmail.com',
@@ -32,8 +32,8 @@ export const siteConfig = {
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Software House in Lahore | RankHive — #1 Local SEO Agency',
-    template: '%s | RankHive — Software House in Lahore',
+    default: 'Software House in Lahore | RankHive — Local SEO Agency',
+    template: '%s | RankHive',
   },
   description: siteConfig.description,
   keywords: [
@@ -66,7 +66,7 @@ export const defaultMetadata: Metadata = {
     locale: 'en_PK',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: 'Software House in Lahore | RankHive — #1 Local SEO Agency',
+    title: 'Software House in Lahore | RankHive — Local SEO Agency',
     description: siteConfig.description,
     images: [
       {
@@ -79,7 +79,7 @@ export const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Software House in Lahore | RankHive — #1 Local SEO Agency',
+    title: 'Software House in Lahore | RankHive — Local SEO Agency',
     description: siteConfig.description,
     images: ['/images/og-image.jpg'],
     creator: '@rankhive',

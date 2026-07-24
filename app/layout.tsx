@@ -30,7 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} dark`}>
       <head>
-        <link rel="canonical" href="https://www.rankhive.com" />
         <meta name="geo.region" content="PK-PB" />
         <meta name="geo.placename" content="Lahore" />
         <meta name="geo.position" content="31.5204;74.3587" />
