@@ -113,7 +113,7 @@ export default function Testimonials() {
                 <div>
                   <div className="text-white font-semibold text-sm">{t.name}</div>
                   <div className="text-muted text-xs">{t.role}</div>
-                  <div className="text-gold/60 text-xs">{t.location}</div>
+                  <div className="text-gold/90 text-xs font-medium">{t.location}</div>
                 </div>
               </div>
             </div>

@@ -80,7 +80,7 @@ export default function OurProcess() {
 
               <div className="relative">
                 {/* Step number */}
-                <div className="absolute top-0 right-0 text-5xl font-bold font-display opacity-10 text-white leading-none">
+                <div aria-hidden="true" className="absolute top-0 right-0 text-5xl font-bold font-display opacity-20 text-white leading-none select-none">
                   {step.number}
                 </div>
 
