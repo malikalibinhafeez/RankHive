@@ -1,7 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata(
-  'Privacy Policy | RankHive',
+  'Privacy Policy',
   'Privacy Policy for RankHive. Learn how we collect, use, and protect your personal data.',
   '/privacy-policy'
 );

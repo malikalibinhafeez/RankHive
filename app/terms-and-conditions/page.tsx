@@ -1,7 +1,7 @@
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata(
-  'Terms & Conditions | RankHive',
+  'Terms & Conditions',
   'Terms and conditions for using RankHive services.',
   '/terms-and-conditions'
 );
