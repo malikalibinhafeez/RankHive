@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import { defaultMetadata } from '@/lib/metadata';
 import { organizationSchema, webSiteSchema } from '@/lib/schema';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
