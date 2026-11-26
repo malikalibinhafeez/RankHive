@@ -30,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} dark`}>
       <head>
+        <meta name="google-site-verification" content="qcjO8Uyk3-r4sn1s7pMkSXX_7uTg-9eN751mGhvpL9k" />
         <meta name="geo.region" content="PK-PB" />
         <meta name="geo.placename" content="Lahore" />
         <meta name="geo.position" content="31.5204;74.3587" />
