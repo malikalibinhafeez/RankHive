@@ -1,110 +1,73 @@
-'use client';
-
-import { Search, Settings, FileText, TrendingUp, BarChart3, Repeat } from 'lucide-react';
-
-const steps = [
+const hubRows = [
   {
-    number: '01',
-    icon: Search,
-    title: 'Free SEO Audit',
-    description: 'We start with a comprehensive audit of your website, Google Business Profile, and competitor landscape to identify every opportunity and issue.',
-    color: 'from-blue-500/20 to-blue-500/5',
-    borderColor: 'border-blue-500/30',
+    hub: 'Arfa Software Technology Park',
+    teams: 'Incubators and registered firms',
+    focus: 'Public tech programs, startups, training',
+    fit: 'Early founders and learners',
   },
   {
-    number: '02',
-    icon: Settings,
-    title: 'Custom Strategy Development',
-    description: 'Based on the audit findings, we build a custom Local SEO strategy tailored to your business goals, market, and competitive landscape in Lahore.',
-    color: 'from-purple-500/20 to-purple-500/5',
-    borderColor: 'border-purple-500/30',
+    hub: 'Gulberg',
+    teams: 'Digital agencies and mid-size teams',
+    focus: 'Web platforms, UI/UX, local search',
+    fit: 'Commercial brands and SMEs',
   },
   {
-    number: '03',
-    icon: FileText,
-    title: 'Technical & On-Page Optimization',
-    description: 'We fix all technical issues and optimize every on-page element — title tags, content, schema markup, page speed, and internal linking.',
-    color: 'from-gold/20 to-gold/5',
-    borderColor: 'border-gold/30',
+    hub: 'Johar Town',
+    teams: 'Campus-adjacent software teams',
+    focus: 'MERN, Python, QA, internships',
+    fit: 'Graduates and agile builds',
   },
   {
-    number: '04',
-    icon: TrendingUp,
-    title: 'Off-Page Authority Building',
-    description: 'We build your online authority through citation building, local link acquisition, Google Business Profile optimization, and review management.',
-    color: 'from-green-500/20 to-green-500/5',
-    borderColor: 'border-green-500/30',
-  },
-  {
-    number: '05',
-    icon: BarChart3,
-    title: 'Monthly Reporting & Analysis',
-    description: 'Every month you receive a detailed report showing your ranking improvements, traffic growth, lead generation, and clear ROI.',
-    color: 'from-orange-500/20 to-orange-500/5',
-    borderColor: 'border-orange-500/30',
-  },
-  {
-    number: '06',
-    icon: Repeat,
-    title: 'Continuous Optimization',
-    description: 'SEO is never "done." We continuously monitor, test, and refine your strategy to maintain and improve your rankings as Google evolves.',
-    color: 'from-pink-500/20 to-pink-500/5',
-    borderColor: 'border-pink-500/30',
+    hub: 'DHA Lahore',
+    teams: 'Product and export studios',
+    focus: 'SaaS tools and enterprise support',
+    fit: 'Long-term product teams',
   },
 ];
 
 export default function OurProcess() {
   return (
     <section id="process" className="section-padding bg-[#0D0D0D]">
-      <div className="container-max">
-        <div className="text-center mb-16">
-          <span className="section-label mb-6 inline-flex">Our Process</span>
-          <h2 className="heading-lg text-white mb-4">
-            How We Rank Your Business on{' '}
-            <span className="gold-text">Google</span>
+      <div className="container-max max-w-5xl space-y-6">
+        <div>
+          <h2 className="heading-md text-white mb-4">
+            Comparing Major <span className="gold-text">Tech Hubs</span> in Lahore
           </h2>
-          <p className="text-muted text-lg max-w-2xl mx-auto">
-            A proven, 6-step process that has delivered top Google rankings for 200+ businesses in Lahore.
-            Transparent, systematic, and results-driven.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {steps.map((step, idx) => (
-            <div
-              key={step.number}
-              className={`relative glass-card p-8 border ${step.borderColor} hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group overflow-hidden`}
+          <p className="text-muted leading-relaxed">
+            Lahore tech firms cluster in specific commercial corridors depending on team size, university proximity, and client focus. Reviewing{' '}
+            <a
+              href="https://en.wikipedia.org/wiki/Arfa_Software_Technology_Park"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:underline"
             >
-              {/* Background gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-
-              <div className="relative">
-                {/* Step number */}
-                <div aria-hidden="true" className="absolute top-0 right-0 text-5xl font-bold font-display opacity-20 text-white leading-none select-none">
-                  {step.number}
-                </div>
-
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <step.icon className="w-6 h-6 text-gold" />
-                </div>
-
-                <h3 className="text-white font-bold text-lg mb-3">{step.title}</h3>
-                <p className="text-muted text-sm leading-relaxed">{step.description}</p>
-              </div>
-            </div>
-          ))}
+              Arfa Software Technology Park
+            </a>
+            , Gulberg, Johar Town, and DHA helps businesses and students match each zone to their practical goals.
+          </p>
         </div>
 
-        {/* Connector line visual */}
-        <div className="mt-12 text-center">
-          <p className="text-muted text-sm">
-            This process starts with your{' '}
-            <a href="/contact" className="text-gold hover:text-gold-light underline underline-offset-2 transition-colors">
-              free SEO audit
-            </a>{' '}
-            — no commitment required.
-          </p>
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/5">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-white/10 bg-gold/10">
+                <th className="px-4 py-3 font-semibold text-white">Lahore Hub</th>
+                <th className="px-4 py-3 font-semibold text-white">Team Profile</th>
+                <th className="px-4 py-3 font-semibold text-white">Common Work</th>
+                <th className="px-4 py-3 font-semibold text-white">Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hubRows.map((row) => (
+                <tr key={row.hub} className="border-b border-white/5 last:border-0">
+                  <td className="px-4 py-3 font-medium text-white">{row.hub}</td>
+                  <td className="px-4 py-3 text-muted">{row.teams}</td>
+                  <td className="px-4 py-3 text-muted">{row.focus}</td>
+                  <td className="px-4 py-3 text-muted">{row.fit}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

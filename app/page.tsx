@@ -5,33 +5,37 @@ import OurProcess from '@/components/home/OurProcess';
 import ServicesSection from '@/components/home/ServicesSection';
 import CaseStudySection from '@/components/home/CaseStudySection';
 import Testimonials from '@/components/home/Testimonials';
-import PricingPreview from '@/components/home/PricingPreview';
 import FAQSection from '@/components/home/FAQSection';
-import LatestBlogs from '@/components/home/LatestBlogs';
 import FinalCTA from '@/components/home/FinalCTA';
 import { faqSchema } from '@/lib/schema';
-import Script from 'next/script';
 
 export default function Home() {
   const homeFaqs = [
     {
-      question: 'How long does Local SEO take to show results in Lahore?',
-      answer: 'While every business and industry is different, our clients typically see measurable improvements in Google Maps and local search rankings within 60 to 90 days. For highly competitive niches, it may take 4 to 6 months to reach the top 3 positions. We focus on building a sustainable foundation that continues to grow month over month.',
+      question: 'What do software houses in Lahore specialize in?',
+      answer: 'Software houses in Lahore build web platforms, mobile apps, AI workflows, custom ERP tools, and local search setups for residential and commercial clients.',
     },
     {
-      question: 'Do I really need a Software House in Lahore for SEO?',
-      answer: 'Yes. Local SEO requires deep understanding of the local market, competition, and search behavior. A local software house like RankHive understands the nuances of the Lahore market, has existing relationships with local directories for citation building, and can create content that genuinely resonates with a Pakistani audience.',
+      question: 'How do I verify a software house in Lahore before hiring?',
+      answer: 'Check official registration through PSEB, review live portfolio links, confirm who writes the code, and ask for a clear written scope before paying a deposit.',
     },
     {
-      question: 'What makes your SEO services different from other agencies?',
-      answer: 'Three things: Transparency, exclusivity, and results. We provide detailed monthly reports so you know exactly where your money goes. We only work with one client per industry per location (we won\'t work with your direct competitor). And we focus entirely on metrics that matter: rankings, traffic, leads, and revenue — not just vanity metrics.',
-    }
+      question: 'Why do students look for internships in Johar Town and Gulberg?',
+      answer: 'Both neighborhoods sit near major universities and commercial roads, making daily commutes easier for fresh graduates seeking mentored coding and QA internships.',
+    },
+    {
+      question: 'What should small businesses prepare before contacting a tech team?',
+      answer: 'Write down your core goal, key features, target audience, and timeline so developers and SEO specialists can propose a realistic plan.',
+    },
+    {
+      question: 'How does RankHive support local businesses in Lahore?',
+      answer: 'RankHive helps local organizations organize technical SEO, site speed, and structured pages so families and buyers can find accurate services online.',
+    },
   ];
 
   return (
     <>
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(homeFaqs)) }}
       />
@@ -42,9 +46,7 @@ export default function Home() {
       <ServicesSection />
       <CaseStudySection />
       <Testimonials />
-      <PricingPreview />
       <FAQSection />
-      <LatestBlogs />
       <FinalCTA />
     </>
   );

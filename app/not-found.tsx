@@ -15,7 +15,7 @@ export default function NotFound() {
         <h2 className="text-2xl font-bold text-white mb-6">Page Not Found</h2>
         
         <p className="text-muted leading-relaxed mb-10">
-          Looks like you're searching for something that doesn't exist. Let's get you back on track to dominating local search in Lahore.
+          Looks like the page you asked for isn&apos;t here. Return home to explore guides on software houses in Lahore.
         </p>
         
         <Link href="/" className="btn-primary inline-flex">

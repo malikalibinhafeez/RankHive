@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts } from '@/lib/blog-data';
-import { breadcrumbSchema } from '@/lib/schema';
-import { siteConfig } from '@/lib/metadata';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { createPageMetadata, siteConfig } from '@/lib/metadata';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import FinalCTA from '@/components/home/FinalCTA';
-import { ArrowRight, Clock, User } from 'lucide-react';
-import Script from 'next/script';
+import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/StructuredGuide';
+import { ArrowRight } from 'lucide-react';
 
-// Generate metadata — tag pages get noindex to prevent duplicate content
 export async function generateMetadata({
   searchParams,
 }: {
@@ -17,27 +16,115 @@ export async function generateMetadata({
   const tag = searchParams?.tag;
 
   if (tag) {
-    // Tag-filtered pages: noindex + canonical pointing to /blog
     return {
-      title: `Blog — ${tag}`,
+      title: `Guides: ${tag}`,
       robots: { index: false, follow: false },
       alternates: { canonical: `${siteConfig.url}/blog` },
     };
   }
 
-  return {
-    title: 'SEO Blog — Insights from Lahore\'s Top Local SEO Agency',
-    description:
-      'Read the latest SEO strategies, Google Maps ranking tips, and digital marketing guides for businesses in Lahore.',
-    alternates: { canonical: `${siteConfig.url}/blog` },
-    openGraph: {
-      title: 'SEO Blog — Insights from Lahore\'s Top Local SEO Agency',
-      description:
-        'Read the latest SEO strategies, Google Maps ranking tips, and digital marketing guides for businesses in Lahore.',
-      url: `${siteConfig.url}/blog`,
-    },
-  };
+  return createPageMetadata(
+    'What Software Houses in Lahore Teach Online',
+    'Browse plain-language guides covering software houses in Lahore, local SEO, AI stacks, internships, and technical web visibility.',
+    '/blog',
+    ['software houses in lahore', 'Lahore tech guides', 'Local SEO blog']
+  );
 }
+
+const blogGuide: StructuredGuideProps = {
+  introH2: 'What Software Houses in Lahore Cover in These Guides',
+  introParagraph:
+    'Software houses in Lahore face distinct local questions from business owners, university students, and families building projects. Our editorial library breaks down neighborhood hubs, AI engineering stacks, ERP planning, internships, and local search visibility in simple English without hype or invented statistics.',
+  introH3: 'Using this resource library effectively',
+  introSecondParagraph:
+    'Filter articles by topic tag or scan the featured guides below to jump straight to your question. Each post stays concise, practical, and grounded in verifiable industry references.',
+  shortAnswer:
+    'This blog gathers practical guides on software houses in Lahore, covering local SEO, Google Maps accuracy, tech hubs like Arfa Software Technology Park, modern stacks, and career prep. Every article stays focused, jargon-free, and suitable for students and business teams.',
+  inThisGuide: [
+    'What Software Houses in Lahore Cover in These Guides',
+    'Key Topics Across Lahore Tech and Search',
+    'Topic Categories at a Glance',
+    'Everyday Example: Student Research Before Applying',
+    'Reader Checklist for Software Houses in Lahore',
+    'Software Houses in Lahore: Frequently Asked Questions',
+  ],
+  sections: [
+    {
+      id: 'blog-topics',
+      h2: 'Key Topics Across Lahore Tech and Search',
+      answer:
+        'Rising search interest around Lahore software houses spans neighborhood comparisons, AI workflows, small-business ERP needs, and search visibility. Organizing articles around these real questions helps readers save hours of scattered searching across forums.',
+      details: [
+        {
+          h3: 'Verified local ecosystem context',
+          body: 'Articles cite primary institutions including Wikipedia summaries of Pakistan technology parks, PSEB, and PITB alongside Google Search Central documentation so readers can double-check facts independently.',
+          links: [
+            { label: 'IT in Pakistan (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Information_technology_in_Pakistan', external: true },
+            { label: 'View our services', href: '/services' },
+          ],
+        },
+        {
+          h3: 'Practical guidance for RankHive readers',
+          body: 'RankHive publishes these notes to help residential providers, fresh graduates, and commercial managers make informed technical decisions before hiring or applying.',
+          links: [{ label: 'About RankHive', href: '/about' }],
+        },
+      ],
+    },
+  ],
+  table: {
+    h2: 'Topic Categories Inside This Library',
+    answer:
+      'Use this quick guide to match your current question with the right category of articles written around software companies in Lahore.',
+    headers: ['Category', 'Core Reader Question', 'Recommended Action'],
+    rows: [
+      ['Tech Hubs & Careers', 'Where do teams operate and hire interns?', 'Compare Gulberg, Johar Town, and ASTP'],
+      ['Local SEO & Maps', 'How do Lahore shops appear on maps?', 'Audit business hours, NAP, and categories'],
+      ['Technical & AI Stacks', 'What tools power modern web builds?', 'Check Core Web Vitals and stack fit'],
+    ],
+  },
+  story: {
+    h2: 'Everyday Example: Student Research Before Applying',
+    answer:
+      'Reading focused local guides helps students and small founders prepare smarter questions before approaching IT companies in Lahore.',
+    h3: 'Turning scattered searches into a focused shortlist',
+    story:
+      'Amina was finishing her computer science degree and felt overwhelmed by lists of software houses in Lahore. After reading two guides on Johar Town hubs and technical SEO basics, she built a cleaner portfolio page and targeted five companies matching her Python skills.',
+  },
+  checklist: {
+    h2: 'How to Apply What You Read',
+    answer:
+      'Turn reading into action with this quick checklist tailored to guides about software houses in Lahore.',
+    h3: 'Action checklist for software houses in lahore',
+    items: [
+      'Pick one guide matching your current goal—business visibility or career prep.',
+      'Check the comparison table and checklist inside the post.',
+      'Follow one internal link to review related service details if needed.',
+      'Verify any official registration or technical standard via linked sources.',
+    ],
+  },
+  faqs: [
+    {
+      question: 'What topics are covered in this software houses in Lahore blog?',
+      answer: 'Articles cover local tech hubs, AI and web stacks, SME ERP planning, internships, technical SEO, and Google Business Profile optimization.',
+    },
+    {
+      question: 'How often should small businesses review local SEO guides?',
+      answer: 'Checking core guides quarterly helps keep business hours, mobile speed, and search metadata aligned with current standards.',
+    },
+    {
+      question: 'Why do these articles avoid made-up case study percentages?',
+      answer: 'Authentic guidance relies on verifiable documentation and realistic examples rather than invented metrics or unverified claims.',
+    },
+    {
+      question: 'How can students use these resources when job hunting?',
+      answer: 'Students can learn which neighborhoods match their stack, how teams structure work, and what technical habits employers value.',
+    },
+    {
+      question: 'What should I do if I want feedback on my own website?',
+      answer: 'Visit the contact page to share your site link and ask specific questions about structure or visibility.',
+    },
+  ],
+};
 
 export default function BlogIndexPage({
   searchParams,
@@ -45,45 +132,35 @@ export default function BlogIndexPage({
   searchParams: { tag?: string };
 }) {
   const activeTag = searchParams?.tag;
-
   const breadcrumbs = [{ name: 'Blog', href: '/blog' }];
 
   const filteredPosts = activeTag
     ? blogPosts.filter((p) => p.tags?.includes(activeTag))
     : blogPosts;
 
-  const featuredPost = filteredPosts[0];
-  const remainingPosts = filteredPosts.slice(1);
-
-  // Collect unique tags
   const allTags = Array.from(new Set(blogPosts.flatMap((p) => p.tags ?? [])));
 
   return (
     <>
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbs)) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(blogGuide.faqs)) }}
+      />
 
-      <section className="pt-32 pb-20 bg-[#0A0A0A] border-b border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gold/5 blur-[120px] pointer-events-none" />
-        <div className="container-max relative z-10">
-          <div className="mb-8">
+      <section className="pt-32 pb-12 bg-[#0A0A0A] border-b border-white/5">
+        <div className="container-max max-w-5xl">
+          <div className="mb-6">
             <Breadcrumb items={breadcrumbs} />
           </div>
-          <div className="max-w-3xl">
-            <h1 className="heading-xl text-white mb-6">
-              RankHive <span className="gold-text">SEO Blog</span>
-            </h1>
-            <p className="text-xl text-muted leading-relaxed">
-              Actionable SEO strategies, Google Business Profile guides, and digital marketing
-              insights to help your Lahore business dominate local search.
-            </p>
-          </div>
+          <h1 className="heading-lg text-white mb-6">
+            What <span className="gold-text">Software Houses in Lahore</span> Teach Online
+          </h1>
 
-          {/* Tag filter bar */}
-          <div className="flex flex-wrap gap-2 mt-8">
+          <div className="flex flex-wrap gap-2 mt-4">
             <Link
               href="/blog"
               className={`px-4 py-1.5 rounded-full text-sm border transition-all ${
@@ -112,105 +189,32 @@ export default function BlogIndexPage({
       </section>
 
       <section className="section-padding bg-[#0D0D0D]">
-        <div className="container-max">
-          {featuredPost && (
-            <div className="mb-16">
-              <h2 className="text-2xl font-bold text-white mb-8">
-                {activeTag ? `Articles tagged: ${activeTag}` : 'Featured Article'}
-              </h2>
+        <div className="container-max max-w-5xl space-y-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredPosts.map((post) => (
               <Link
-                href={`/blog/${featuredPost.slug}`}
-                className="glass-card group flex flex-col md:flex-row overflow-hidden hover:border-gold/30 transition-all duration-300"
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="glass-card p-5 flex flex-col justify-between hover:border-gold/30 transition-all group"
               >
-                <div className="md:w-1/2 relative min-h-[300px] bg-[#1A1A1A] overflow-hidden">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
-                    style={{ backgroundImage: `url(${featuredPost.featuredImage})` }}
-                  />
-                </div>
-                <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-                  <span className="px-3 py-1 bg-gold/10 border border-gold/20 text-gold rounded-full text-xs font-semibold w-fit mb-6">
-                    {featuredPost.category}
+                <div>
+                  <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                    {post.category}
                   </span>
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-gold transition-colors leading-tight">
-                    {featuredPost.title}
-                  </h3>
-                  <p className="text-muted text-base leading-relaxed mb-6">{featuredPost.excerpt}</p>
-                  <div className="flex items-center gap-6 text-sm text-muted mb-8">
-                    <div className="flex items-center gap-2">
-                      <User className="w-4 h-4 text-gold" />
-                      {featuredPost.author}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-gold" />
-                      {featuredPost.readingTime} min read
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-gold text-sm font-semibold opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
-                    Read Full Article <ArrowRight className="w-4 h-4" />
-                  </div>
+                  <h2 className="text-base font-bold text-white mt-2 mb-3 group-hover:text-gold transition-colors leading-snug">
+                    {post.title}
+                  </h2>
+                </div>
+                <div className="flex items-center gap-1.5 text-gold text-xs font-semibold">
+                  Read Guide <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </Link>
-            </div>
-          )}
+            ))}
+          </div>
 
-          {remainingPosts.length > 0 && (
-            <>
-              <h2 className="text-2xl font-bold text-white mb-8">Latest Articles</h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {remainingPosts.map((post) => (
-                  <Link
-                    key={post.id}
-                    href={`/blog/${post.slug}`}
-                    className="glass-card group flex flex-col h-full overflow-hidden hover:border-gold/30 hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className="relative h-48 bg-[#1A1A1A] overflow-hidden">
-                      <div className="absolute inset-0 bg-gold/5 group-hover:bg-gold/10 transition-colors z-10" />
-                      <div
-                        className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-500"
-                        style={{ backgroundImage: `url(${post.featuredImage})` }}
-                      />
-                      <div className="absolute top-4 left-4 z-20">
-                        <span className="px-3 py-1 bg-black/80 backdrop-blur-md border border-white/10 rounded-full text-xs font-semibold text-gold">
-                          {post.category}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="flex items-center gap-4 text-xs text-muted mb-4">
-                        <div className="flex items-center gap-1.5">
-                          <User className="w-3.5 h-3.5 text-gold" />
-                          {post.author}
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-gold" />
-                          {post.readingTime} min
-                        </div>
-                      </div>
-                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors leading-tight">
-                        {post.title}
-                      </h3>
-                      <p className="text-muted text-sm leading-relaxed mb-6 flex-grow">
-                        {post.excerpt}
-                      </p>
-                      <div className="flex items-center gap-2 text-gold text-sm font-semibold mt-auto opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
-                        Read Article <ArrowRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </>
-          )}
-
-          {filteredPosts.length === 0 && (
-            <div className="text-center py-16">
-              <p className="text-muted text-lg">No articles found for this tag.</p>
-              <Link href="/blog" className="btn-secondary inline-flex mt-6">
-                View All Articles
-              </Link>
-            </div>
-          )}
+          <div className="max-w-4xl">
+            <StructuredGuide {...blogGuide} />
+          </div>
         </div>
       </section>
 

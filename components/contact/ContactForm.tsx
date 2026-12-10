@@ -52,8 +52,7 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-white mb-4">Message Sent Successfully!</h3>
         <p className="text-muted leading-relaxed max-w-sm">
-          Thank you for reaching out to RankHive. One of our SEO experts will review your details
-          and contact you within <strong className="text-white">24 hours</strong>.
+          Thank you for reaching out to RankHive. Our team will review your inquiry and reply with practical next steps.
         </p>
         <button
           onClick={() => setIsSubmitted(false)}

@@ -1,51 +1,37 @@
-'use client';
+import Link from 'next/link';
 
-import { Users, Award, Globe, ThumbsUp } from 'lucide-react';
-
-const trustedBy = [
-  'Restaurant Chain', 'Law Firm', 'Real Estate Agency', 'Medical Clinic', 'Retail Store',
-  'IT Company', 'Dental Practice', 'Travel Agency',
-];
-
-const trustStats = [
-  { icon: Users, value: '200+', label: 'Happy Clients Across Lahore', color: 'text-blue-400' },
-  { icon: Award, value: '#1', label: 'Rated SEO Agency in Lahore', color: 'text-gold' },
-  { icon: Globe, value: '50+', label: 'Google Maps Top-3 Rankings', color: 'text-green-400' },
-  { icon: ThumbsUp, value: '98%', label: 'Client Satisfaction Rate', color: 'text-purple-400' },
+const guideItems = [
+  { label: 'Core Services from Software Houses in Lahore', href: '#why-us' },
+  { label: 'Comparing Major Tech Hubs in Lahore', href: '#process' },
+  { label: 'How Teams Structure Web and SEO Services', href: '#services' },
+  { label: 'Everyday Example: A Local Bakery Goes Digital', href: '#case-studies' },
+  { label: 'Checklist for Choosing Software Houses in Lahore', href: '#testimonials' },
+  { label: 'Frequently Asked Questions', href: '#faq' },
 ];
 
 export default function TrustSection() {
   return (
-    <section className="section-padding border-y border-white/5 bg-[#0D0D0D]">
-      <div className="container-max">
-        {/* Trust stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {trustStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="glass-card p-6 text-center hover:border-gold/20 transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/5 mb-4 ${stat.color}`}>
-                <stat.icon className="w-6 h-6" />
-              </div>
-              <div className="text-3xl font-bold font-display text-white mb-1">{stat.value}</div>
-              <div className="text-muted text-sm">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+    <section className="py-12 px-4 sm:px-6 lg:px-8 border-y border-white/5 bg-[#0D0D0D]">
+      <div className="container-max max-w-5xl">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="glass-card p-6 border-gold/30 bg-gold/5">
+            <h3 className="text-lg font-bold text-gold mb-3">Short answer</h3>
+            <p className="text-sm text-white/90 leading-relaxed">
+              Software houses in Lahore deliver web apps, mobile tools, AI systems, SME ERP software, and search optimization. Reputable teams register with national tech boards, define clear project scopes, and serve startups, students, and established businesses across hubs like Gulberg, Johar Town, and DHA.
+            </p>
+          </div>
 
-        {/* Client industries */}
-        <div className="text-center">
-          <p className="text-muted text-sm uppercase tracking-widest mb-8">Trusted by businesses across all industries in Lahore</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {trustedBy.map((industry) => (
-              <span
-                key={industry}
-                className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm text-muted hover:text-white hover:border-gold/30 transition-all duration-200"
-              >
-                {industry}
-              </span>
-            ))}
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-bold text-white mb-3">In this guide</h3>
+            <ul className="space-y-2 text-sm text-muted list-disc pl-5">
+              {guideItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-gold transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

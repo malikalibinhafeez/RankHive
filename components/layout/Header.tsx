@@ -65,7 +65,7 @@ export default function Header() {
               <span className="text-xl font-bold text-white font-display tracking-tight">
                 Rank<span className="text-gold">Hive</span>
               </span>
-              <p className="text-xs text-muted -mt-0.5 hidden sm:block">Software House in Lahore</p>
+              <p className="text-xs text-muted -mt-0.5 hidden sm:block">Lahore Tech &amp; SEO Guide</p>
             </div>
           </Link>
 

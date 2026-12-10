@@ -6,9 +6,9 @@ export function organizationSchema() {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
     name: 'RankHive',
-    alternateName: 'RankHive SEO Agency',
+    alternateName: 'RankHive Digital Studio',
     description:
-      'RankHive is a leading software house in Lahore offering expert local SEO services, Google Business Profile optimization, and digital marketing solutions.',
+      'RankHive supports businesses researching software houses in Lahore with technical SEO, web architecture, and local search guidance.',
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/rankhive-logo.png`,
     image: `${siteConfig.url}/images/og-image.jpg`,
@@ -73,7 +73,7 @@ export function webSiteSchema() {
     '@type': 'WebSite',
     name: 'RankHive',
     url: siteConfig.url,
-    description: 'Software House in Lahore — Expert Local SEO Agency',
+    description: 'How Software Houses in Lahore Drive Digital Growth',
     publisher: {
       '@type': 'Organization',
       name: 'RankHive',
