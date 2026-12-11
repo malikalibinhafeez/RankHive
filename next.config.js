@@ -21,14 +21,14 @@ const nextConfig = {
         source: '/:path*',
         has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
         permanent: true,
-        destination: 'https://www.rankhive.com/:path*',
+        destination: 'https://rankhive.website/:path*',
       },
       // www → non-www (pick ONE canonical — we go with non-www)
       {
         source: '/:path*',
-        has: [{ type: 'host', value: 'www.rankhive.com' }],
+        has: [{ type: 'host', value: 'www.rankhive.website' }],
         permanent: true,
-        destination: 'https://rankhive.com/:path*',
+        destination: 'https://rankhive.website/:path*',
       },
     ];
   },

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 export const siteConfig = {
   name: 'RankHive',
-  url: 'https://www.rankhive.com',
+  url: 'https://rankhive.website',
   description: 'Practical guide to software houses in Lahore, covering local tech hubs, AI engineering, custom ERP tools, internships, and search visibility.',
   logo: '/images/rankhive-logo.png',
   phone: '+92 306 1878484',
@@ -86,8 +86,12 @@ export const defaultMetadata: Metadata = {
     site: '@rankhive',
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
