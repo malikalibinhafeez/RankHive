@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 
 export const siteConfig = {
   name: 'RankHive',
-  url: 'https://www.rankhive.com',
+  url: 'https://rankhive.website',
   description: 'Practical guide to software houses in Lahore, covering local tech hubs, AI engineering, custom ERP tools, internships, and search visibility.',
-  logo: '/images/rankhive-logo.png',
+  logo: '/rankhive-logo.png',
   phone: '+92 306 1878484',
   email: 'malikalibinhafeez@gmail.com',
   address: {
@@ -70,7 +70,7 @@ export const defaultMetadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'How Software Houses in Lahore Drive Digital Growth',
@@ -81,13 +81,17 @@ export const defaultMetadata: Metadata = {
     card: 'summary_large_image',
     title: 'How Software Houses in Lahore Drive Digital Growth (2026)',
     description: siteConfig.description,
-    images: ['/images/og-image.jpg'],
+    images: ['/og-image.jpg'],
     creator: '@rankhive',
     site: '@rankhive',
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
@@ -104,7 +108,7 @@ export function createPageMetadata(
   imageUrl?: string
 ): Metadata {
   const url = `${siteConfig.url}${path}`;
-  const image = imageUrl || '/images/og-image.jpg';
+  const image = imageUrl || '/og-image.jpg';
 
   return {
     title,
