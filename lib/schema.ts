@@ -10,8 +10,8 @@ export function organizationSchema() {
     description:
       'RankHive supports businesses researching software houses in Lahore with technical SEO, web architecture, and local search guidance.',
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/rankhive-logo.png`,
-    image: `${siteConfig.url}/images/og-image.jpg`,
+    logo: `${siteConfig.url}/rankhive-logo.png`,
+    image: `${siteConfig.url}/og-image.jpg`,
     telephone: siteConfig.phone,
     email: siteConfig.email,
     address: {
@@ -175,12 +175,12 @@ export function blogPostingSchema(post: {
       name: 'RankHive',
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/images/rankhive-logo.png`,
+        url: `${siteConfig.url}/rankhive-logo.png`,
       },
     },
     image: post.image
       ? `${siteConfig.url}${post.image}`
-      : `${siteConfig.url}/images/og-image.jpg`,
+      : `${siteConfig.url}/og-image.jpg`,
     timeRequired: `PT${post.readingTime}M`,
     mainEntityOfPage: {
       '@type': 'WebPage',

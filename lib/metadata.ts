@@ -5,7 +5,7 @@ export const siteConfig = {
   name: 'RankHive',
   url: 'https://rankhive.website',
   description: 'Practical guide to software houses in Lahore, covering local tech hubs, AI engineering, custom ERP tools, internships, and search visibility.',
-  logo: '/images/rankhive-logo.png',
+  logo: '/rankhive-logo.png',
   phone: '+92 306 1878484',
   email: 'malikalibinhafeez@gmail.com',
   address: {
@@ -70,7 +70,7 @@ export const defaultMetadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'How Software Houses in Lahore Drive Digital Growth',
@@ -81,7 +81,7 @@ export const defaultMetadata: Metadata = {
     card: 'summary_large_image',
     title: 'How Software Houses in Lahore Drive Digital Growth (2026)',
     description: siteConfig.description,
-    images: ['/images/og-image.jpg'],
+    images: ['/og-image.jpg'],
     creator: '@rankhive',
     site: '@rankhive',
   },
@@ -108,7 +108,7 @@ export function createPageMetadata(
   imageUrl?: string
 ): Metadata {
   const url = `${siteConfig.url}${path}`;
-  const image = imageUrl || '/images/og-image.jpg';
+  const image = imageUrl || '/og-image.jpg';
 
   return {
     title,
