@@ -13,14 +13,14 @@ export default function TrustSection() {
       <div className="container-max max-w-5xl">
         <div className="grid md:grid-cols-2 gap-6">
           <div className="glass-card p-6 border-gold/30 bg-gold/5">
-            <h3 className="text-lg font-bold text-gold mb-3">What we do</h3>
+            <h2 className="text-lg font-bold text-gold mb-3">What we do</h2>
             <p className="text-sm text-white/90 leading-relaxed">
               RankHive provides affordable SEO services in Lahore and for clients worldwide — local SEO, Google Business Profile optimization, technical SEO, website design and SEO content writing. One team for your rankings, your website and your content, at prices small businesses can actually afford.
             </p>
           </div>
 
           <div className="glass-card p-6">
-            <h3 className="text-lg font-bold text-white mb-3">On this page</h3>
+            <h2 className="text-lg font-bold text-white mb-3">On this page</h2>
             <ul className="space-y-2 text-sm text-muted list-disc pl-5">
               {guideItems.map((item) => (
                 <li key={item.href}>
