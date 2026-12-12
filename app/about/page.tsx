@@ -5,108 +5,154 @@ import FinalCTA from '@/components/home/FinalCTA';
 import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/StructuredGuide';
 
 export const metadata = createPageMetadata(
-  'Why Software Houses in Lahore Matter Today (2026)',
-  'Understand how software houses in Lahore support local businesses, families, and students with practical web engineering and search visibility.',
+  'About RankHive | Affordable SEO Agency in Lahore',
+  'Meet RankHive, an affordable SEO agency in Lahore offering SEO services, website design and content writing for businesses in Pakistan and worldwide.',
   '/about',
-  ['software houses in lahore', 'Lahore software houses', 'software companies in lahore']
+  ['about rankhive', 'seo agency in lahore', 'affordable seo services', 'seo company in lahore']
 );
 
 const aboutGuide: StructuredGuideProps = {
-  introH2: 'Why Software Houses in Lahore Serve Diverse Needs',
+  introH2: 'An SEO Agency in Lahore Built for Growing Businesses',
   introParagraph:
-    'Software houses in Lahore help residential service providers, families, students, and commercial brands build reliable digital tools. Across hubs like Gulberg, Johar Town, and Ferozepur Road, these teams combine practical web engineering, AI integration, and local search guidance so everyday organizations stay visible and organized online.',
-  introH3: 'How RankHive approaches local tech guidance',
+    'RankHive is an affordable SEO agency based in Lahore, Pakistan. We help local businesses get found on Google and Google Maps, and we work with clients outside Pakistan who want reliable SEO without big-agency prices. Our work covers SEO services, website design, and content writing — the three things most businesses need to turn searches into customers.',
+  introH3: 'Why we focus on affordable, honest SEO',
   introSecondParagraph:
-    'Instead of making inflated marketing claims, RankHive focuses on clean technical architecture, transparent scoping, and plain-language education. Whether a small shop needs faster pages or a graduate wants to understand industry standards, clear structure removes guesswork.',
+    'Many businesses in Lahore and across Pakistan know they need SEO but cannot justify premium agency retainers, and many have been burned by vague promises. We keep our pricing competitive, explain what we are doing in plain language, and never lock clients into long-term contracts. If the work is not helping, you are free to walk away.',
   shortAnswer:
-    'Software houses in Lahore build websites, mobile apps, custom ERP tools, and local search systems for regional and international clients. Good teams focus on registered business credentials, readable code, mobile speed, and honest reporting rather than vague promises.',
+    'RankHive is a Lahore-based SEO agency offering affordable SEO services, website design, and content writing to businesses in Pakistan and worldwide. We start with a free SEO audit, agree a clear plan, report transparently, and stay reachable 24/7 — with no long-term contracts.',
   inThisGuide: [
-    'Why Software Houses in Lahore Serve Diverse Needs',
-    'How Software Houses in Lahore Support Local Growth',
-    'Comparing Roles Inside Lahore Software Teams',
-    'Everyday Example: Planning a Clinic Portal',
-    'Checklist for Evaluating Software Houses in Lahore',
-    'Software Houses in Lahore: Frequently Asked Questions',
+    'An SEO Agency in Lahore Built for Growing Businesses',
+    'What RankHive Does',
+    'Who We Help',
+    'How We Work',
+    'Standards We Follow Every Day',
+    'About RankHive: Frequently Asked Questions',
   ],
   sections: [
     {
-      id: 'local-growth',
-      h2: 'How Software Houses in Lahore Support Local Growth',
+      id: 'what-we-do',
+      h2: 'What RankHive Does',
       answer:
-        'Lahore software houses bridge campus engineering talent with practical business problems. From neighborhood retail inventory tools to international SaaS dashboards, registered teams turn manual spreadsheets into secure web platforms that save time for staff and customers alike.',
+        'We offer three connected services. SEO brings people to your website and Google Business Profile, website design gives them a fast, clear site to land on, and content writing gives Google — and your customers — something worth reading. You can hire us for one service or combine them.',
       details: [
         {
-          h3: 'Connecting local business goals with technical SEO',
-          body: 'Many companies discover that building an attractive site is only half the task because buyers also need to find it easily. Reviewing official search documentation and pairing clean code with structured local pages keeps sites accessible.',
+          h3: 'SEO services',
+          body: 'Local SEO, Google Business Profile optimization, Google Maps ranking, technical SEO, on-page SEO, keyword research, citation building, and full SEO audits. Every engagement starts by understanding how customers actually search for what you sell.',
           links: [
-            { label: 'Google Search Central', href: 'https://developers.google.com/search/docs', external: true },
-            { label: 'Explore SEO services', href: '/services' },
+            { label: 'Explore our SEO services', href: '/services' },
+            { label: 'Local SEO services in Lahore', href: '/services/local-seo-services-lahore' },
           ],
         },
         {
-          h3: 'Public ecosystem and official industry oversight',
-          body: 'Provincial and national institutions support tech firms through technology parks, training programs, and export registration. Checking public directories helps buyers and students verify where a company operates.',
+          h3: 'Website design and content writing',
+          body: 'A slow or confusing website wastes the traffic SEO brings. We design clean, mobile-friendly websites and write service pages, blog posts, and website copy that explain your offer clearly and support your rankings.',
           links: [
-            { label: 'PSEB official portal', href: 'https://pseb.org.pk/', external: true },
-            { label: 'PITB initiatives', href: 'https://pitb.gov.pk/', external: true },
+            { label: 'See all services', href: '/services' },
+            { label: 'Talk to us about your project', href: '/contact' },
           ],
+        },
+      ],
+    },
+    {
+      id: 'who-we-help',
+      h2: 'Who We Help',
+      answer:
+        'Our clients range from Lahore shops, clinics, restaurants, and service providers who depend on nearby customers, to businesses elsewhere in Pakistan and overseas clients who want an affordable SEO team they can actually reach. If your customers search on Google before they buy, we can probably help.',
+      details: [
+        {
+          h3: 'Local businesses in Lahore and Pakistan',
+          body: 'For local businesses, visibility on Google Maps and in "near me" searches matters most. We optimize your Google Business Profile, build consistent citations, and create location-focused pages so nearby customers find you first.',
+          links: [
+            { label: 'Google Business Profile optimization', href: '/services/google-business-profile-optimization' },
+            { label: 'Google Maps ranking', href: '/services/google-maps-ranking' },
+          ],
+        },
+        {
+          h3: 'Clients outside Pakistan',
+          body: 'Because we are based in Lahore, our costs are lower than agencies in the US, UK, or Australia — and we pass that saving on. We communicate in clear English, report on a regular schedule, and are open 24/7, so time zones are rarely a problem.',
+          links: [{ label: 'Get a free SEO audit', href: '/contact' }],
+        },
+      ],
+    },
+    {
+      id: 'how-we-work',
+      h2: 'How We Work',
+      answer:
+        'Our process is simple and transparent. We audit your current visibility, agree priorities with you, do the work in a sensible order, and report what changed. You always know what we are working on and why.',
+      details: [
+        {
+          h3: 'Audit first, then a clear plan',
+          body: 'We start with a free SEO audit of your website, Google Business Profile, and competitors. From there we propose a plan focused on the fixes and keywords most likely to bring enquiries — not a long list of busywork.',
+          links: [{ label: 'Request your free SEO audit', href: '/contact' }],
+        },
+        {
+          h3: 'Transparent reporting, no long-term contracts',
+          body: 'You receive regular reports covering rankings, traffic, and the work completed, explained without jargon. We do not require long-term contracts, and we are open 24 hours a day, 7 days a week if you need us.',
+          links: [{ label: 'Contact RankHive', href: '/contact' }],
         },
       ],
     },
   ],
   table: {
-    h2: 'Roles Inside Software Houses in Lahore',
+    h2: 'RankHive at a Glance',
     answer:
-      'Understanding who works inside Lahore software companies clarifies how projects move from an initial idea to a working product. Most teams split responsibilities across planning, engineering, testing, and search visibility.',
-    headers: ['Team Role', 'Main Responsibility', 'Who Benefits Most'],
+      'A quick summary of who we are and how we work, so you can decide whether we are the right fit before getting in touch.',
+    headers: ['Area', 'What It Means', 'Why It Matters'],
     rows: [
-      ['Product Analyst', 'Turns user needs into clear written scopes', 'Small business owners and startups'],
-      ['Full-Stack Engineer', 'Builds web, mobile, and AI-connected features', 'Commercial firms and SaaS teams'],
-      ['QA Specialist', 'Tests speed, forms, and mobile layouts', 'Families and everyday site visitors'],
-      ['Technical SEO Lead', 'Improves crawlability, structure, and local maps', 'Local shops and clinics'],
+      ['Based in Lahore, Pakistan', 'Local team serving Pakistan and worldwide', 'Local knowledge with affordable pricing'],
+      ['SEO, design, content', 'Three connected services under one roof', 'Traffic, website, and copy that work together'],
+      ['Open 24/7', 'Reachable any day, any time', 'Fast answers across time zones'],
+      ['No long-term contracts', 'Stay because it works, not because you must', 'Low risk for new clients'],
+      ['Free SEO audit', 'Clear starting point before you commit', 'Know where you stand first'],
     ],
   },
   story: {
-    h2: 'Everyday Example: Planning a Clinic Portal',
+    h2: 'What Working With Us Looks Like',
     answer:
-      'A clear example shows how practical collaboration works between a neighborhood organization and a local technical team without unnecessary software features or confusing jargon.',
-    h3: 'Helping families check clinic hours without confusion',
+      'Most engagements follow the same simple pattern: understand the business, fix the foundations, then build visibility step by step.',
+    h3: 'From invisible on Google to easy to find',
     story:
-      'Tariq manages a family dental clinic near Jail Road and notices patients struggle to find updated evening hours on mobile phones. He asks a Lahore software house to replace heavy images with fast text pages, add clear appointment instructions, and connect verified map details. Within weeks, reception staff spend less time answering basic timing calls.',
+      'A typical local business comes to us with a website that rarely appears in search results and a Google Business Profile with outdated hours and few photos. We start with an audit, correct the profile details, fix the technical issues holding the site back, and rewrite the main service pages around the searches customers actually make. Over the following weeks the business becomes easier to find on Maps and in regular search — and the owner can see exactly what changed in each report.',
   },
   checklist: {
     h2: 'Standards We Follow Every Day',
     answer:
-      'Clear habits separate dependable engineering teams from short-term vendors. Use this simple breakdown when reviewing how any software house in Lahore handles planning, code quality, and ongoing support.',
-    h3: 'Printable review for software houses in lahore',
+      'Affordable should never mean careless. These are the standards we hold ourselves to on every project, and the same checklist we suggest using when comparing any SEO agency.',
+    h3: 'Our working checklist',
     items: [
-      'Confirm the team writes plain-language scopes before starting code.',
-      'Check that source code and domain ownership remain with the client.',
-      'Verify mobile readability across low-bandwidth connections.',
-      'Ensure no fabricated metrics or fake guarantees appear in proposals.',
-      'Ask how students, families, or non-technical staff will use the final tool.',
+      'Plain-language proposals — no jargon, no vague promises.',
+      'No guaranteed rankings; honest timelines instead.',
+      'Your website, domain, and Google accounts stay in your name.',
+      'Regular reports showing work done and results so far.',
+      'White-hat SEO only — nothing that risks a Google penalty.',
+      'Reachable 24/7, with no long-term contract required.',
     ],
   },
   faqs: [
     {
-      question: 'What makes software houses in Lahore distinct from freelance setups?',
-      answer: 'Established software houses in Lahore provide multi-role teams covering planning, coding, testing, and long-term maintenance under one registered roof.',
+      question: 'What does RankHive do?',
+      answer:
+        'RankHive is an SEO agency in Lahore offering affordable SEO services, website design, and content writing for businesses in Pakistan and worldwide.',
     },
     {
-      question: 'How does RankHive work with small local businesses?',
-      answer: 'RankHive helps local teams organize site structure, technical health, and clear guides so nearby customers can locate accurate information easily.',
+      question: 'Where is RankHive based?',
+      answer:
+        'We are based in Lahore, Pakistan, and work with clients across Pakistan and in other countries. We are open 24 hours a day, 7 days a week.',
     },
     {
-      question: 'Why do Lahore tech firms cluster near universities?',
-      answer: 'Locations near UMT, PU, and ITU make it easier for IT companies in Lahore to mentor interns and recruit computer science graduates.',
+      question: 'Do you work with clients outside Pakistan?',
+      answer:
+        'Yes. Many of our services are delivered remotely, and our Lahore base lets us offer competitive pricing to clients in the US, UK, Australia, and elsewhere.',
     },
     {
-      question: 'What types of projects suit boutique Lahore software teams?',
-      answer: 'Boutique firms handle SME websites, booking portals, custom ERP modules, mobile apps, and focused local search improvements effectively.',
+      question: 'Do you require long-term contracts?',
+      answer:
+        'No. We work without long-term contracts — clients stay because the work is helping, not because they are locked in.',
     },
     {
-      question: 'How can students prepare before applying to Lahore software houses?',
-      answer: 'Students should build two clean portfolio projects, practice version control, and write clear README notes explaining how each tool works.',
+      question: 'How do I get started with RankHive?',
+      answer:
+        'Request a free SEO audit through our contact page. We will review your website and Google presence and explain, in plain language, what we would fix first.',
     },
   ],
 };
@@ -131,7 +177,7 @@ export default function AboutPage() {
             <Breadcrumb items={breadcrumbs} />
           </div>
           <h1 className="heading-lg text-white mb-4">
-            Why <span className="gold-text">Software Houses in Lahore</span> Matter Today
+            About <span className="gold-text">RankHive</span>
           </h1>
         </div>
       </section>
