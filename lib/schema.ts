@@ -8,7 +8,7 @@ export function organizationSchema() {
     name: 'RankHive',
     alternateName: 'RankHive Digital Studio',
     description:
-      'RankHive supports businesses researching software houses in Lahore with technical SEO, web architecture, and local search guidance.',
+      'RankHive provides affordable SEO services, website design and content writing for businesses in Lahore, Pakistan and worldwide.',
     url: siteConfig.url,
     logo: `${siteConfig.url}/rankhive-logo.png`,
     image: `${siteConfig.url}/og-image.jpg`,
@@ -73,7 +73,7 @@ export function webSiteSchema() {
     '@type': 'WebSite',
     name: 'RankHive',
     url: siteConfig.url,
-    description: 'How Software Houses in Lahore Drive Digital Growth',
+    description: 'Affordable SEO services, website design and content writing from Lahore, Pakistan — serving clients worldwide.',
     publisher: {
       '@type': 'Organization',
       name: 'RankHive',

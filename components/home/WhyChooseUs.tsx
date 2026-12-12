@@ -1,4 +1,21 @@
-import Link from 'next/link';
+const reasons = [
+  {
+    title: 'Affordable, honest pricing',
+    body: 'Agency-quality SEO at Pakistan prices — ideal for small businesses in Lahore and international clients who want real value without big-agency bills.',
+  },
+  {
+    title: 'Local and global experience',
+    body: 'We rank Lahore businesses in local search and Google Maps, and support clients abroad with clear English reporting and flexible communication.',
+  },
+  {
+    title: 'No lock-in contracts',
+    body: 'Month-to-month plans with no long-term commitment. We earn your business with results and transparency, not paperwork.',
+  },
+  {
+    title: 'Clear monthly reporting',
+    body: 'You always know what we did, what changed in your rankings and traffic, and what we are doing next.',
+  },
+];
 
 export default function WhyChooseUs() {
   return (
@@ -6,52 +23,20 @@ export default function WhyChooseUs() {
       <div className="container-max max-w-5xl space-y-8">
         <div>
           <h2 className="heading-md text-white mb-4">
-            Core Services from <span className="gold-text">Software Houses in Lahore</span>
+            Why Businesses Choose <span className="gold-text">RankHive</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Software houses in Lahore span custom web engineering, mobile applications, AI integration, cloud maintenance, and technical SEO. Many organizations pair product development with local search setup so shops, clinics, and commercial brands operate efficiently and remain easy to find online.
+            Most businesses do not need a bigger agency — they need the right SEO work, done consistently, at a fair price. That is exactly what our affordable SEO services are built for.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="glass-card p-6 space-y-2">
-            <h3 className="text-lg font-semibold text-white">AI workflows and SME software</h3>
-            <p className="text-muted text-sm leading-relaxed">
-              Local firms commonly build Python, Next.js, and Flutter applications alongside billing and ERP tools for Pakistani businesses. Teams also rely on{' '}
-              <a
-                href="https://pseb.org.pk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold hover:underline"
-              >
-                Pakistan Software Export Board (PSEB)
-              </a>{' '}
-              registration and{' '}
-              <Link href="/services/technical-seo" className="text-gold hover:underline">
-                technical SEO services
-              </Link>{' '}
-              to keep platforms fast and compliant.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 space-y-2">
-            <h3 className="text-lg font-semibold text-white">Internships and campus talent</h3>
-            <p className="text-muted text-sm leading-relaxed">
-              Fresh graduates regularly search for software houses in Lahore offering paid internships, QA mentorship, and hybrid roles. Provincial programs led by the{' '}
-              <a
-                href="https://pitb.gov.pk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold hover:underline"
-              >
-                Punjab Information Technology Board (PITB)
-              </a>{' '}
-              help connect university talent with{' '}
-              <Link href="/about" className="text-gold hover:underline">
-                local tech teams
-              </Link>.
-            </p>
-          </div>
+          {reasons.map((reason) => (
+            <div key={reason.title} className="glass-card p-6 space-y-2">
+              <h3 className="text-lg font-semibold text-white">{reason.title}</h3>
+              <p className="text-muted text-sm leading-relaxed">{reason.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
