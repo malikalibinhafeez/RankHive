@@ -1,27 +1,23 @@
-const hubRows = [
+const steps = [
   {
-    hub: 'Arfa Software Technology Park',
-    teams: 'Incubators and registered firms',
-    focus: 'Public tech programs, startups, training',
-    fit: 'Early founders and learners',
+    step: 'Step 1',
+    title: 'Free SEO Audit',
+    body: 'We analyze your website, Google Business Profile and competitors to find what is holding your rankings back.',
   },
   {
-    hub: 'Gulberg',
-    teams: 'Digital agencies and mid-size teams',
-    focus: 'Web platforms, UI/UX, local search',
-    fit: 'Commercial brands and SMEs',
+    step: 'Step 2',
+    title: 'Custom Plan',
+    body: 'A keyword and action plan matched to your budget and goals — no generic packages, no wasted spend.',
   },
   {
-    hub: 'Johar Town',
-    teams: 'Campus-adjacent software teams',
-    focus: 'MERN, Python, QA, internships',
-    fit: 'Graduates and agile builds',
+    step: 'Step 3',
+    title: 'Optimization',
+    body: 'On-page, technical, local SEO and content work, implemented step by step with clear priorities.',
   },
   {
-    hub: 'DHA Lahore',
-    teams: 'Product and export studios',
-    focus: 'SaaS tools and enterprise support',
-    fit: 'Long-term product teams',
+    step: 'Step 4',
+    title: 'Reporting & Growth',
+    body: 'Monthly reports with rankings, traffic and next steps, so you can see exactly what your investment is doing.',
   },
 ];
 
@@ -31,43 +27,21 @@ export default function OurProcess() {
       <div className="container-max max-w-5xl space-y-6">
         <div>
           <h2 className="heading-md text-white mb-4">
-            Comparing Major <span className="gold-text">Tech Hubs</span> in Lahore
+            How It <span className="gold-text">Works</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Lahore tech firms cluster in specific commercial corridors depending on team size, university proximity, and client focus. Reviewing{' '}
-            <a
-              href="https://en.wikipedia.org/wiki/Arfa_Software_Technology_Park"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold hover:underline"
-            >
-              Arfa Software Technology Park
-            </a>
-            , Gulberg, Johar Town, and DHA helps businesses and students match each zone to their practical goals.
+            A simple, transparent process — from your free audit to steady ranking growth.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/5">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-white/10 bg-gold/10">
-                <th className="px-4 py-3 font-semibold text-white">Lahore Hub</th>
-                <th className="px-4 py-3 font-semibold text-white">Team Profile</th>
-                <th className="px-4 py-3 font-semibold text-white">Common Work</th>
-                <th className="px-4 py-3 font-semibold text-white">Best Fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hubRows.map((row) => (
-                <tr key={row.hub} className="border-b border-white/5 last:border-0">
-                  <td className="px-4 py-3 font-medium text-white">{row.hub}</td>
-                  <td className="px-4 py-3 text-muted">{row.teams}</td>
-                  <td className="px-4 py-3 text-muted">{row.focus}</td>
-                  <td className="px-4 py-3 text-muted">{row.fit}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {steps.map((item) => (
+            <div key={item.step} className="glass-card p-5 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gold">{item.step}</p>
+              <h3 className="text-base font-semibold text-white">{item.title}</h3>
+              <p className="text-muted text-sm leading-relaxed">{item.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
