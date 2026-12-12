@@ -26,7 +26,7 @@ const privacyGuide: StructuredGuideProps = {
     'Data Handling Overview Table',
     'Everyday Example: Sharing a Safe Inquiry',
     'Privacy Checklist for Software Houses in Lahore',
-    'Software Houses in Lahore: Frequently Asked Questions',
+    'Frequently Asked Questions',
   ],
   sections: [
     {

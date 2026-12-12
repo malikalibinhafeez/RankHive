@@ -10,8 +10,8 @@ const serviceLinks = [
   { title: 'On-Page SEO Services', description: 'Titles, headings, internal links and content structure optimized for your keywords.', href: '/services/on-page-seo' },
   { title: 'Keyword Research Services', description: 'The keywords your customers actually search — and that you can realistically rank for.', href: '/services/keyword-research' },
   { title: 'Citation Building Services', description: 'Consistent business listings across directories that strengthen local rankings.', href: '/services/citation-building' },
-  { title: 'Website Design in Pakistan', description: 'Fast, mobile-friendly websites designed to convert visitors into customers.', href: '/contact' },
-  { title: 'Content Writing Services', description: 'SEO blog posts, service pages and website copy that ranks and sells.', href: '/contact' },
+  { title: 'Website Design in Pakistan', description: 'Fast, mobile-friendly websites designed to convert visitors into customers.', href: '/services/website-design-pakistan' },
+  { title: 'Content Writing Services', description: 'SEO blog posts, service pages and website copy that ranks and sells.', href: '/services/content-writing-services' },
 ];
 
 export default function ServicesSection() {
