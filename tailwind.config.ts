@@ -23,8 +23,8 @@ const config: Config = {
         foreground: '#FFFFFF',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-playfair)', 'Georgia', 'serif'],
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg, #F4B400 0%, #F9D35B 50%, #C49200 100%)',
