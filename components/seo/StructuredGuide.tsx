@@ -105,7 +105,7 @@ export default function StructuredGuide({
   story,
   checklist,
   faqs,
-  faqHeading = 'Software Houses in Lahore: Frequently Asked Questions',
+  faqHeading = 'Frequently Asked Questions',
 }: StructuredGuideProps) {
   return (
     <div className="space-y-10">

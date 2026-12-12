@@ -28,7 +28,7 @@ const contactGuide: StructuredGuideProps = {
     'Comparing Contact Channels in Lahore',
     'Everyday Example: Writing a Clear Project Brief',
     'Checklist Before Booking a Consultation',
-    'Software Houses in Lahore: Frequently Asked Questions',
+    'Frequently Asked Questions',
   ],
   sections: [
     {

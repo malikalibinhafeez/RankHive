@@ -25,7 +25,7 @@ const termsGuide: StructuredGuideProps = {
     'Summary of Standard Agreement Areas',
     'Everyday Example: Reviewing Milestones Before Launch',
     'Checklist for Software Houses in Lahore Agreements',
-    'Software Houses in Lahore: Frequently Asked Questions',
+    'Frequently Asked Questions',
   ],
   sections: [
     {

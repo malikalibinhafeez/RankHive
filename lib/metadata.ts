@@ -108,7 +108,9 @@ export function createPageMetadata(
   const image = imageUrl || '/og-image.jpg';
 
   return {
-    title,
+    // Titles already ending in '| RankHive' must not get the layout
+    // template suffix appended again ('... | RankHive | RankHive').
+    title: title.endsWith('| RankHive') ? { absolute: title } : title,
     description,
     keywords: keywords || [],
     alternates: {
