@@ -184,7 +184,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-base font-bold text-white">Business Hours</h3>
                     <p className="text-muted text-sm">
-                      Monday – Friday: 9:00 AM – 6:00 PM PKT, Saturday: 10:00 AM – 3:00 PM PKT
+                      Open 24 hours, 7 days a week
                     </p>
                   </div>
                 </div>

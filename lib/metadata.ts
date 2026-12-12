@@ -23,9 +23,7 @@ export const siteConfig = {
     youtube: 'https://youtube.com/@rankhive',
   },
   businessHours: [
-    { day: 'Monday – Friday', hours: '9:00 AM – 6:00 PM PKT' },
-    { day: 'Saturday', hours: '10:00 AM – 3:00 PM PKT' },
-    { day: 'Sunday', hours: 'Closed' },
+    { day: 'Monday – Sunday', hours: 'Open 24 Hours' },
   ],
 };
 
