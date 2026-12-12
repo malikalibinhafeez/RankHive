@@ -24,11 +24,11 @@ const footerLinks = {
     { name: 'Content Optimization', href: '/services/content-optimization' },
   ],
   recentBlogs: [
-    { name: 'How Software Houses in Lahore Work', href: '/blog/software-house-in-lahore' },
-    { name: 'Why Small Shops Use Lahore Teams', href: '/blog/how-local-seo-helps-small-businesses' },
-    { name: 'Profile Tips for Software Houses', href: '/blog/google-business-profile-optimization-guide' },
-    { name: 'Map Accuracy in Lahore', href: '/blog/how-to-rank-on-google-maps' },
-    { name: '7 Habits of Reliable Teams', href: '/blog/best-local-seo-strategies-lahore' },
+    { name: 'How to Choose an SEO Company in Lahore', href: '/blog/how-to-choose-seo-company-in-lahore' },
+    { name: 'How Local SEO Helps Small Businesses', href: '/blog/how-local-seo-helps-small-businesses' },
+    { name: 'Google Business Profile Optimization Guide', href: '/blog/google-business-profile-optimization-guide' },
+    { name: 'How to Rank Higher on Google Maps', href: '/blog/how-to-rank-on-google-maps' },
+    { name: 'Best Local SEO Strategies for Lahore', href: '/blog/best-local-seo-strategies-lahore' },
   ],
 };
 
@@ -49,9 +49,9 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl font-bold text-white font-display">
-                Planning a Project in <span className="text-gold">Lahore</span>?
+                Want More Customers from <span className="text-gold">Google</span>?
               </h3>
-              <p className="text-muted mt-1 text-sm">Reach out to discuss software engineering and search visibility in Lahore.</p>
+              <p className="text-muted mt-1 text-sm">Reach out for affordable SEO services, website design, and content writing — open 24/7.</p>
             </div>
             <Link
               href="/contact"
@@ -76,11 +76,11 @@ export default function Footer() {
                 <span className="text-xl font-bold text-white font-display">
                   Rank<span className="text-gold">Hive</span>
                 </span>
-                <p className="text-xs text-muted -mt-0.5">Lahore Tech &amp; SEO Guide</p>
+                <p className="text-xs text-muted -mt-0.5">Affordable SEO Agency in Lahore</p>
               </div>
             </Link>
             <p className="text-muted text-sm leading-relaxed mb-6">
-              Practical resources on software houses in Lahore, local search architecture, and technical web visibility for growing businesses.
+              Affordable SEO services, website design, and content writing for businesses in Lahore, Pakistan, and worldwide.
             </p>
             {/* Contact Info */}
             <div className="space-y-3">
@@ -190,7 +190,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-muted text-xs text-center sm:text-left">
-              © {new Date().getFullYear()} RankHive — Lahore Tech &amp; SEO Guide. All rights reserved.
+              © {new Date().getFullYear()} RankHive — Affordable SEO Agency in Lahore. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               <Link href="/privacy-policy" className="text-muted text-xs hover:text-gold transition-colors">

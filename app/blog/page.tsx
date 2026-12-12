@@ -24,104 +24,113 @@ export async function generateMetadata({
   }
 
   return createPageMetadata(
-    'What Software Houses in Lahore Teach Online',
-    'Browse plain-language guides covering software houses in Lahore, local SEO, AI stacks, internships, and technical web visibility.',
+    'SEO Blog | Tips & Guides for Businesses | RankHive',
+    'Practical SEO tips and guides for businesses: local SEO, Google Business Profile, Google Maps ranking, technical SEO, content strategy and more.',
     '/blog',
-    ['software houses in lahore', 'Lahore tech guides', 'Local SEO blog']
+    ['seo blog', 'seo tips', 'local seo guides', 'google business profile tips']
   );
 }
 
 const blogGuide: StructuredGuideProps = {
-  introH2: 'What Software Houses in Lahore Cover in These Guides',
+  introH2: 'Practical SEO Guides for Business Owners',
   introParagraph:
-    'Software houses in Lahore face distinct local questions from business owners, university students, and families building projects. Our editorial library breaks down neighborhood hubs, AI engineering stacks, ERP planning, internships, and local search visibility in simple English without hype or invented statistics.',
-  introH3: 'Using this resource library effectively',
+    'The RankHive blog is written for business owners, not SEO specialists. Our guides explain local SEO, Google Business Profile optimization, Google Maps ranking, technical SEO, and content strategy in plain English, with checklists you can apply to your own website.',
+  introH3: 'How to use these guides',
   introSecondParagraph:
-    'Filter articles by topic tag or scan the featured guides below to jump straight to your question. Each post stays concise, practical, and grounded in verifiable industry references.',
+    'Start with the topic closest to your current problem — getting found on Google Maps, fixing website issues, or planning content — then follow the internal links to related guides and services. Filter by tag above to narrow the list.',
   shortAnswer:
-    'This blog gathers practical guides on software houses in Lahore, covering local SEO, Google Maps accuracy, tech hubs like Arfa Software Technology Park, modern stacks, and career prep. Every article stays focused, jargon-free, and suitable for students and business teams.',
+    'This blog collects practical SEO guides for businesses in Lahore, Pakistan, and worldwide: local SEO, Google Business Profile and Maps ranking, technical SEO, keyword research, content strategy, and measuring SEO results — all explained without jargon or invented statistics.',
   inThisGuide: [
-    'What Software Houses in Lahore Cover in These Guides',
-    'Key Topics Across Lahore Tech and Search',
-    'Topic Categories at a Glance',
-    'Everyday Example: Student Research Before Applying',
-    'Reader Checklist for Software Houses in Lahore',
-    'Software Houses in Lahore: Frequently Asked Questions',
+    'Practical SEO Guides for Business Owners',
+    'Topics We Cover',
+    'Guide Categories at a Glance',
+    'Everyday Example: A Shop Owner Fixes Her Google Profile',
+    'How to Apply What You Read',
+    'SEO Blog: Frequently Asked Questions',
   ],
   sections: [
     {
       id: 'blog-topics',
-      h2: 'Key Topics Across Lahore Tech and Search',
+      h2: 'Topics We Cover',
       answer:
-        'Rising search interest around Lahore software houses spans neighborhood comparisons, AI workflows, small-business ERP needs, and search visibility. Organizing articles around these real questions helps readers save hours of scattered searching across forums.',
+        'Most of our articles answer the questions clients ask us every week: why a business does not appear on Google Maps, how long SEO takes, what a Google Business Profile needs, and which fixes matter first. Each guide focuses on one topic and ends with a checklist.',
       details: [
         {
-          h3: 'Verified local ecosystem context',
-          body: 'Articles cite primary institutions including Wikipedia summaries of Pakistan technology parks, PSEB, and PITB alongside Google Search Central documentation so readers can double-check facts independently.',
+          h3: 'Local SEO and Google Business Profile',
+          body: 'Guides on local SEO strategies, citation building, Maps ranking factors, and profile optimization for businesses that depend on nearby customers in Lahore and across Pakistan.',
           links: [
-            { label: 'IT in Pakistan (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Information_technology_in_Pakistan', external: true },
-            { label: 'View our services', href: '/services' },
+            { label: 'Local SEO services in Lahore', href: '/services/local-seo-services-lahore' },
+            { label: 'Google Business Profile optimization', href: '/services/google-business-profile-optimization' },
           ],
         },
         {
-          h3: 'Practical guidance for RankHive readers',
-          body: 'RankHive publishes these notes to help residential providers, fresh graduates, and commercial managers make informed technical decisions before hiring or applying.',
-          links: [{ label: 'About RankHive', href: '/about' }],
+          h3: 'Technical SEO, content, and strategy',
+          body: 'Articles on technical SEO, keyword research, content strategy, link building, and measuring SEO ROI, so you can plan your marketing with realistic expectations.',
+          links: [
+            { label: 'View our services', href: '/services' },
+            { label: 'About RankHive', href: '/about' },
+          ],
         },
       ],
     },
   ],
   table: {
-    h2: 'Topic Categories Inside This Library',
+    h2: 'Guide Categories at a Glance',
     answer:
-      'Use this quick guide to match your current question with the right category of articles written around software companies in Lahore.',
-    headers: ['Category', 'Core Reader Question', 'Recommended Action'],
+      'Use this table to match your current question with the right group of articles.',
+    headers: ['Category', 'Core Question', 'Start With'],
     rows: [
-      ['Tech Hubs & Careers', 'Where do teams operate and hire interns?', 'Compare Gulberg, Johar Town, and ASTP'],
-      ['Local SEO & Maps', 'How do Lahore shops appear on maps?', 'Audit business hours, NAP, and categories'],
-      ['Technical & AI Stacks', 'What tools power modern web builds?', 'Check Core Web Vitals and stack fit'],
+      ['Local SEO & Maps', 'Why do nearby customers not find us?', 'Google Business Profile and Maps guides'],
+      ['Technical & On-Page SEO', 'Is our website holding us back?', 'Technical SEO and on-page checklists'],
+      ['Content & Strategy', 'What should we publish, and for whom?', 'Keyword research and content strategy guides'],
     ],
   },
   story: {
-    h2: 'Everyday Example: Student Research Before Applying',
+    h2: 'Everyday Example: A Shop Owner Fixes Her Google Profile',
     answer:
-      'Reading focused local guides helps students and small founders prepare smarter questions before approaching IT companies in Lahore.',
-    h3: 'Turning scattered searches into a focused shortlist',
+      'Small, correct changes often matter more than big campaigns. Our guides are built around that idea.',
+    h3: 'One afternoon of fixes',
     story:
-      'Amina was finishing her computer science degree and felt overwhelmed by lists of software houses in Lahore. After reading two guides on Johar Town hubs and technical SEO basics, she built a cleaner portfolio page and targeted five companies matching her Python skills.',
+      'A Lahore shop owner noticed competitors appearing above her business on Google Maps even though her shop was closer to most customers. Following our Google Business Profile guide, she corrected her opening hours, added clear photos, chose more accurate categories, and started replying to reviews. Within a few weeks her profile was easier to find, and customers stopped calling to ask whether the shop was open.',
   },
   checklist: {
     h2: 'How to Apply What You Read',
     answer:
-      'Turn reading into action with this quick checklist tailored to guides about software houses in Lahore.',
-    h3: 'Action checklist for software houses in lahore',
+      'Turn reading into action with this simple checklist after finishing any guide.',
+    h3: 'Reader action checklist',
     items: [
-      'Pick one guide matching your current goal—business visibility or career prep.',
-      'Check the comparison table and checklist inside the post.',
-      'Follow one internal link to review related service details if needed.',
-      'Verify any official registration or technical standard via linked sources.',
+      'Pick one guide that matches your current goal.',
+      'Work through its checklist on your own website or profile.',
+      'Note anything you cannot fix yourself and ask us about it.',
+      'Re-check your Google Business Profile details every few months.',
+      'Measure enquiries and calls, not just rankings.',
     ],
   },
   faqs: [
     {
-      question: 'What topics are covered in this software houses in Lahore blog?',
-      answer: 'Articles cover local tech hubs, AI and web stacks, SME ERP planning, internships, technical SEO, and Google Business Profile optimization.',
+      question: 'What topics does the RankHive blog cover?',
+      answer:
+        'Local SEO, Google Business Profile optimization, Google Maps ranking, technical SEO, keyword research, content strategy, link building, and measuring SEO results — written for business owners.',
     },
     {
-      question: 'How often should small businesses review local SEO guides?',
-      answer: 'Checking core guides quarterly helps keep business hours, mobile speed, and search metadata aligned with current standards.',
+      question: 'Are these guides suitable for beginners?',
+      answer:
+        'Yes. We write in plain English, explain terms when we use them, and include checklists so you can apply each guide step by step.',
     },
     {
-      question: 'Why do these articles avoid made-up case study percentages?',
-      answer: 'Authentic guidance relies on verifiable documentation and realistic examples rather than invented metrics or unverified claims.',
+      question: 'Do the guides apply outside Lahore?',
+      answer:
+        'Yes. The principles apply to businesses anywhere; examples often use Lahore and Pakistan because that is where we are based.',
     },
     {
-      question: 'How can students use these resources when job hunting?',
-      answer: 'Students can learn which neighborhoods match their stack, how teams structure work, and what technical habits employers value.',
+      question: 'How often should I review my SEO?',
+      answer:
+        'A quick review every few months keeps your Google Business Profile, hours, and website content accurate. A fuller SEO audit once or twice a year is a good habit.',
     },
     {
-      question: 'What should I do if I want feedback on my own website?',
-      answer: 'Visit the contact page to share your site link and ask specific questions about structure or visibility.',
+      question: 'Can RankHive help implement what I read here?',
+      answer:
+        'Yes. Request a free SEO audit through our contact page and we will tell you which fixes matter most for your business.',
     },
   ],
 };
@@ -157,7 +166,7 @@ export default function BlogIndexPage({
             <Breadcrumb items={breadcrumbs} />
           </div>
           <h1 className="heading-lg text-white mb-6">
-            What <span className="gold-text">Software Houses in Lahore</span> Teach Online
+            SEO Tips &amp; Guides for <span className="gold-text">Businesses</span>
           </h1>
 
           <div className="flex flex-wrap gap-2 mt-4">
