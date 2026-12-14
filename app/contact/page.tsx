@@ -7,92 +7,96 @@ import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/Str
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export const metadata = createPageMetadata(
-  'How to Contact Software Houses in Lahore (2026)',
-  'Reach RankHive in Lahore and learn what project details help software houses in Lahore give clear, realistic answers.',
+  'Contact RankHive | Affordable SEO Services in Lahore & Worldwide',
+  'Talk to RankHive about affordable SEO services, website design or content writing. Based in Lahore, working with clients in Pakistan and worldwide. Open 24 hours, 7 days a week.',
   '/contact',
-  ['software houses in lahore', 'contact Lahore software house', 'Lahore SEO consultation']
+  ['contact rankhive', 'affordable seo services in lahore', 'seo consultation lahore', 'free seo audit']
 );
 
 const contactGuide: StructuredGuideProps = {
-  introH2: 'How to Contact Software Houses in Lahore Clearly',
+  introH2: "Let's Talk About Your Growth",
   introParagraph:
-    'Reaching out to software houses in Lahore works best when you share a short summary of your website, target audience, and timeline. Whether you represent a family business near UVAS, a startup in Gulberg, or a student seeking guidance, clear notes help teams respond with practical next steps.',
-  introH3: 'What to expect when messaging RankHive',
+    'RankHive is a Lahore-based SEO team helping businesses in Pakistan and around the world get found on Google — without agency-sized prices. SEO is our main service, and we also offer website design and content writing for businesses that need the full package.',
+  introH3: 'What happens when you message RankHive',
   introSecondParagraph:
-    'When you submit the contact form or call during office hours, RankHive reviews your website structure and replies with straightforward feedback. There is no sales pressure or locked contract required for an initial conversation.',
+    'Tell us a little about your website and what you want to achieve, and we will reply with honest next steps. Not sure where to start? Ask for a free SEO audit and we will show you exactly what is holding your site back. There is no sales pressure and no long-term contract required for an initial conversation.',
   shortAnswer:
-    'To contact software houses in Lahore effectively, prepare your website URL, primary goal, target city or neighborhood, and preferred timeline. Clear inputs allow engineers and search specialists to reply with realistic scopes instead of generic sales templates.',
+    'To get a useful reply, include your website address, the service you are interested in (SEO, website design, or content writing), and your city or country plus the customers you want to reach. We are open 24 hours, 7 days a week, so message us any time.',
   inThisGuide: [
-    'How to Contact Software Houses in Lahore Clearly',
-    'Preparing Useful Details Before Your First Call',
-    'Comparing Contact Channels in Lahore',
+    "Let's Talk About Your Growth",
+    'What to Include in Your Message',
+    'Comparing Contact Channels',
     'Everyday Example: Writing a Clear Project Brief',
-    'Checklist Before Booking a Consultation',
+    'Checklist Before You Send',
     'Frequently Asked Questions',
   ],
   sections: [
     {
       id: 'first-call',
-      h2: 'Preparing Useful Details Before Your First Call',
+      h2: 'What to Include in Your Message',
       answer:
-        'Lahore software companies respond faster when inquiries explain what is currently broken or missing. Sharing whether you need a mobile-friendly site, local map cleanup, or custom business software prevents back-and-forth emails and helps you compare proposals fairly.',
+        'We can respond faster and more accurately when your first message explains your website, your goal, and the customers you want to reach. A few clear details prevent back-and-forth emails and help you compare any proposal fairly.',
       details: [
         {
-          h3: 'Checking verified business presence and hours',
-          body: 'Before visiting any office in person, verify street landmarks, working hours, and registered domains. You can review official business listing advice through Google Business Profile Help or explore our services first.',
+          h3: 'Not sure which service you need?',
+          body: 'Most businesses start with SEO, our main service. If your website itself needs work, we also offer website design and content writing, so rankings, design and content can be handled by one team.',
           links: [
-            { label: 'Google Business Profile Help', href: 'https://support.google.com/business/', external: true },
             { label: 'Browse all services', href: '/services' },
+            { label: 'Local SEO services in Lahore', href: '/services/local-seo-services-lahore' },
           ],
         },
         {
           h3: 'Respecting privacy and clean communication',
-          body: 'Only share sensitive credentials after signing a mutual agreement. Initial reviews of public pages require only your website link and basic contact details, as explained on our privacy page.',
+          body: 'Only share sensitive credentials after a scope is agreed in writing. An initial review of your public pages needs only your website link and basic contact details, as explained on our privacy page.',
           links: [{ label: 'Read Privacy Policy', href: '/privacy-policy' }],
         },
       ],
     },
   ],
   table: {
-    h2: 'Comparing Contact Channels for Lahore Teams',
+    h2: 'Comparing Contact Channels',
     answer:
-      'Different questions suit different channels when reaching out to IT companies in Lahore. Choosing the right format keeps technical questions organized and documented.',
+      'Different questions suit different channels. Choosing the right format keeps your enquiry organized and documented.',
     headers: ['Channel', 'Best For', 'What to Include'],
     rows: [
-      ['Project Form', 'Website audits and scoped requests', 'Site URL, goal, and main challenge'],
-      ['Phone Call', 'Quick timing or office landmark questions', 'Business name and preferred slot'],
+      ['Contact Form', 'Free SEO audits and scoped requests', 'Site URL, goal, and main challenge'],
+      ['Phone Call', 'Quick questions about services or timing', 'Business name and your city or country'],
       ['Email', 'Sending documents or requirement lists', 'Short bullet list and contact number'],
     ],
   },
   story: {
     h2: 'Everyday Example: Writing a Clear Project Brief',
     answer:
-      'A short real-world example shows how five minutes of preparation leads to a much better first meeting with a local engineering team.',
+      'A short real-world example shows how five minutes of preparation leads to a much better first conversation.',
     h3: 'From vague request to actionable plan',
     story:
-      'Sana runs an online bookstore serving families across Lahore and originally planned to ask for "better SEO." Before messaging a software house in Lahore, she listed three specific needs: faster mobile checkout, cleaner book category pages, and accurate pickup directions. That simple brief turned her first call into a clear, step-by-step plan.',
+      'Sana runs an online bookstore serving families across Lahore and originally planned to ask for "better SEO." Before messaging RankHive, she listed three specific needs: faster mobile checkout, cleaner book category pages, and accurate pickup directions. That simple brief turned her first call into a clear, step-by-step plan.',
   },
   checklist: {
-    h2: 'Pre-Contact Preparation Checklist',
+    h2: 'Checklist Before You Send',
     answer:
-      'Use this short checklist before sending an inquiry to software houses in Lahore so you get transparent, comparable replies.',
-    h3: 'Contact checklist for software houses in lahore',
+      'Use this short checklist before sending your enquiry so you get a transparent, useful reply.',
+    h3: 'What to include in your message',
     items: [
-      'Write your main objective in two plain sentences.',
-      'Include your current website URL or social page link.',
-      'Note whether your audience is residential, student, or commercial.',
+      'Your website address, if you have one.',
+      'The service you are interested in: SEO, website design, or content writing.',
+      'Your city or country, and the customers you want to reach.',
+      'Your main goal in two plain sentences.',
       'Keep hosting and domain passwords private until work formally begins.',
-      'Confirm support hours in Pakistan Standard Time (PKT).',
     ],
   },
   faqs: [
     {
-      question: 'What details should I include when contacting software houses in Lahore?',
-      answer: 'Share your website URL, core goal, target audience, and any technical problems you have noticed so teams can review your situation accurately.',
+      question: 'How do I get a free SEO audit?',
+      answer: 'Send your website address through the contact form or email and ask for a free SEO audit. We will review your site and show you what is holding it back, with honest next steps.',
     },
     {
-      question: 'How can I verify RankHive office details in Lahore?',
-      answer: 'Office location near UVAS Hostels in Lahore, phone number, email, and PKT working hours are listed directly on this contact page.',
+      question: 'Do you work with clients outside Lahore and Pakistan?',
+      answer: 'Yes. RankHive is based in Lahore and works with clients across Pakistan and worldwide, with affordable pricing and no long-term contracts.',
+    },
+    {
+      question: 'What are your working hours?',
+      answer: 'We are open 24 hours, 7 days a week. Message us any time and we will reply as soon as we can.',
     },
     {
       question: 'Why should I avoid sending passwords in a first contact form?',
@@ -100,11 +104,7 @@ const contactGuide: StructuredGuideProps = {
     },
     {
       question: 'What happens after I submit an inquiry form?',
-      answer: 'A specialist reviews your public site structure and responds by email or phone to discuss practical options with no obligation.',
-    },
-    {
-      question: 'How do students or local startups start a conversation?',
-      answer: 'Students and founders can use the form or email with a clear subject line describing their question or project outline.',
+      answer: 'We review your public site and respond by email or phone to discuss practical options with no obligation.',
     },
   ],
 };
@@ -129,7 +129,7 @@ export default function ContactPage() {
             <Breadcrumb items={breadcrumbs} />
           </div>
           <h1 className="heading-lg text-white mb-4">
-            How to Contact <span className="gold-text">Software Houses in Lahore</span>
+            Let's Talk About <span className="gold-text">Your Growth</span>
           </h1>
         </div>
       </section>

@@ -4,27 +4,27 @@ import Breadcrumb from '@/components/layout/Breadcrumb';
 import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/StructuredGuide';
 
 export const metadata = createPageMetadata(
-  'Service Terms for Software Houses in Lahore (2026)',
-  'Review clear website terms, project scope principles, and client responsibilities followed by RankHive and ethical software houses in Lahore.',
+  'Terms of Service | RankHive',
+  'Terms covering use of rankhive.website and the SEO, website design and content writing services provided by RankHive.',
   '/terms-and-conditions',
-  ['software houses in lahore', 'software service terms Lahore']
+  ['rankhive terms of service', 'terms and conditions']
 );
 
 const termsGuide: StructuredGuideProps = {
-  introH2: 'Service Terms Across Software Houses in Lahore',
+  introH2: 'Terms of Service',
   introParagraph:
-    'Software houses in Lahore work smoothly with clients when project boundaries, content ownership, and payment schedules appear in writing from day one. These terms govern use of the RankHive website and explain standard expectations for businesses, students, and residential visitors seeking technical guidance.',
+    'These terms cover your use of rankhive.website and the SEO, website design and content writing services provided by RankHive. The exact scope, timeline and price of any project are agreed in writing before work begins.',
   introH3: 'Why clear written terms protect both sides',
   introSecondParagraph:
-    'Transparent agreements prevent scope surprises, clarify who owns code and domain accounts, and confirm that no agency can promise fixed search engine rankings because search algorithms remain independent.',
+    'Transparent agreements prevent scope surprises, clarify who owns content and accounts, and confirm that no agency can promise fixed search engine rankings because search algorithms remain independent.',
   shortAnswer:
-    'Using this site means accepting fair informational terms, written scope rules before paid work starts, and honest expectations around search engines. Like accountable software houses in Lahore, RankHive follows white-hat practices without promising guaranteed ranking positions.',
+    'Using this site means accepting these terms: written scope and payment terms agreed per project before work starts, accurate information and timely access from clients, and honest expectations around search engines — specific rankings cannot be guaranteed.',
   inThisGuide: [
-    'Service Terms Across Software Houses in Lahore',
+    'Terms of Service',
     'Client Responsibilities and Honest Search Rules',
     'Summary of Standard Agreement Areas',
     'Everyday Example: Reviewing Milestones Before Launch',
-    'Checklist for Software Houses in Lahore Agreements',
+    'Contract Clarity Checklist',
     'Frequently Asked Questions',
   ],
   sections: [
@@ -32,19 +32,19 @@ const termsGuide: StructuredGuideProps = {
       id: 'responsibilities',
       h2: 'Client Responsibilities and Honest Search Rules',
       answer:
-        'Successful builds require timely feedback, accurate business facts, and authorized access to websites or listings. Following official search guidelines protects websites from penalties and keeps long-term improvements steady across competitive Lahore markets.',
+        'You agree to provide accurate information and timely access to your website and accounts where needed for the work. SEO results depend on search engines and competitors, so specific rankings cannot be guaranteed; following official search guidelines protects websites from penalties and keeps improvements steady.',
       details: [
         {
           h3: 'Following official search engine guidelines',
-          body: 'We adhere strictly to published quality rules rather than manipulative shortcuts. Anyone comparing Lahore software companies can verify safe practices directly through Google Search Central.',
+          body: 'We adhere to published quality rules rather than manipulative shortcuts. Anyone comparing SEO providers can verify safe practices directly through Google Search Central.',
           links: [
             { label: 'Google Search Central', href: 'https://developers.google.com/search/docs', external: true },
             { label: 'View Privacy Policy', href: '/privacy-policy' },
           ],
         },
         {
-          h3: 'Intellectual property and clean handovers',
-          body: 'Written proposals specify deliverables, review cycles, and billing terms before work starts. Visit our services or contact page if you need clarification on any scope detail.',
+          h3: 'Payment, intellectual property and liability',
+          body: 'Payment terms are agreed per project before work starts. Content and designs created for you become yours once payment for that work is complete. We work carefully and professionally, but we are not liable for losses caused by search engine changes, third-party services, or factors outside our control.',
           links: [
             { label: 'Browse services', href: '/services' },
             { label: 'Contact team', href: '/contact' },
@@ -56,50 +56,50 @@ const termsGuide: StructuredGuideProps = {
   table: {
     h2: 'Overview of Key Service Terms',
     answer:
-      'Summarizing main contract areas helps first-time buyers understand what belongs in a straightforward agreement with IT companies in Lahore.',
+      'Summarizing main agreement areas helps first-time buyers understand what belongs in a straightforward agreement.',
     headers: ['Term Area', 'What It Covers', 'Why It Matters'],
     rows: [
-      ['Scope & Milestones', 'Written list of pages, fixes, or builds', 'Prevents unexpected add-on costs'],
+      ['Scope & Timeline', 'Written list of work agreed before starting', 'Prevents unexpected add-on costs'],
       ['Search Expectations', 'White-hat methods without rank guarantees', 'Aligns with independent search algorithms'],
-      ['Access & Approvals', 'Timely review and authorized logins', 'Keeps delivery schedules realistic'],
+      ['Payment & Ownership', 'Per-project payment terms; work is yours once paid', 'Keeps ownership clear for both sides'],
     ],
   },
   story: {
     h2: 'Everyday Example: Reviewing Milestones Before Launch',
     answer:
-      'A short example shows why checking written terms early prevents misunderstandings between a growing business and a local technical provider.',
-    h3: 'Agreeing on domain ownership and updates upfront',
+      'A short example shows why checking written terms early prevents misunderstandings between a growing business and its provider.',
+    h3: 'Agreeing on scope and ownership upfront',
     story:
-      'Zainab ordered a service site for her tuition center in Gulberg and checked the proposal terms carefully before paying. By confirming that her center kept full domain ownership and clear monthly cancellation rules, she worked confidently with her Lahore software house from kickoff to launch.',
+      'Zainab ordered a service site for her tuition center in Gulberg and checked the proposal terms carefully before paying. By confirming the written scope and that her center kept full ownership of the finished work, she worked confidently with RankHive from kickoff to launch.',
   },
   checklist: {
     h2: 'Contract Clarity Checklist',
     answer:
-      'Review these points before approving any technical agreement with software houses in Lahore.',
-    h3: 'Terms checklist for software houses in lahore',
+      'Review these points before approving any service agreement.',
+    h3: 'Terms checklist',
     items: [
-      'Confirm written scope matches the features you requested.',
+      'Confirm written scope matches the work you requested.',
       'Ensure domain, hosting, and analytics stay registered in your name.',
-      'Check cancellation notice periods and billing schedules.',
+      'Check payment terms agreed for the project.',
       'Reject any contract claiming guaranteed #1 search positions.',
     ],
   },
   faqs: [
     {
-      question: 'Why do reputable software houses in Lahore refuse ranking guarantees?',
-      answer: 'Search engines update algorithms independently, so ethical teams commit to measurable technical and content work rather than guaranteed rank positions.',
+      question: 'Why does RankHive refuse ranking guarantees?',
+      answer: 'Search engines update algorithms independently, so we commit to measurable technical and content work rather than guaranteed rank positions.',
     },
     {
       question: 'What happens when a client delays website access or approvals?',
       answer: 'Delivery timelines shift accordingly because technical fixes and content updates depend on timely reviews and authorized access.',
     },
     {
-      question: 'How are payment terms structured for ongoing work?',
-      answer: 'Billing follows the written schedule agreed before kickoff, typically milestone-based for builds or month-to-month for ongoing support.',
+      question: 'How are payment terms structured?',
+      answer: 'Payment terms are agreed per project before work starts, as part of the written scope.',
     },
     {
-      question: 'What does RankHive expect regarding content accuracy?',
-      answer: 'Clients provide authentic business details, addresses, and service facts so published pages remain accurate and trustworthy.',
+      question: 'Who owns the content and designs created for my project?',
+      answer: 'Content and designs created for you become yours once payment for that work is complete.',
     },
     {
       question: 'How can I ask questions about these terms before starting?',
@@ -128,7 +128,7 @@ export default function TermsAndConditions() {
             <Breadcrumb items={breadcrumbs} />
           </div>
           <h1 className="heading-lg text-white mb-4">
-            Service Terms for <span className="gold-text">Software Houses in Lahore</span>
+            <span className="gold-text">Terms of Service</span>
           </h1>
         </div>
       </section>

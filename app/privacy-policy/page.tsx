@@ -5,48 +5,48 @@ import Breadcrumb from '@/components/layout/Breadcrumb';
 import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/StructuredGuide';
 
 export const metadata = createPageMetadata(
-  'Privacy Practices of Software Houses in Lahore',
-  'Read how RankHive handles inquiry details and understand standard data privacy habits across software houses in Lahore.',
+  'Privacy Policy | RankHive',
+  'How RankHive handles your enquiry details and website analytics data for its SEO, website design and content writing services.',
   '/privacy-policy',
-  ['software houses in lahore', 'privacy policy Lahore software house']
+  ['rankhive privacy policy', 'privacy policy']
 );
 
 const privacyGuide: StructuredGuideProps = {
-  introH2: 'How Software Houses in Lahore Protect Visitor Data',
+  introH2: 'Privacy Policy',
   introParagraph:
-    'Software houses in Lahore handle contact forms, project briefs, and analytics responsibly when clear privacy rules are in place. This policy explains what RankHive collects when visitors browse guides or submit a contact request, and how personal information stays protected for families, students, and businesses.',
+    'RankHive provides SEO services, website design and content writing through rankhive.website. This policy explains what information we collect when you visit this site or contact us, how we use it, and the choices you have.',
   introH3: 'Our plain-language commitment to data care',
   introSecondParagraph:
-    'We collect only the details you voluntarily share through our inquiry form or email, such as your name, email address, phone number, and website link. We never sell visitor details or share client briefs with outside marketers.',
+    'We collect only the details you voluntarily share through our contact form or email, such as your name, email address, phone number, and website link. We do not sell your personal information.',
   shortAnswer:
-    'RankHive collects only basic inquiry and technical browsing data needed to answer messages and keep the site running safely. Just like responsible software houses in Lahore, we limit internal access, avoid selling personal data, and respond promptly to deletion requests.',
+    'RankHive collects the details you send us through our contact form or email, plus basic analytics data about how visitors use this site. We use it to reply to enquiries, provide the services you ask for, and improve this website.',
   inThisGuide: [
-    'How Software Houses in Lahore Protect Visitor Data',
-    'Types of Information Collected and Why',
+    'Privacy Policy',
+    'Information We Collect and How We Use It',
     'Data Handling Overview Table',
     'Everyday Example: Sharing a Safe Inquiry',
-    'Privacy Checklist for Software Houses in Lahore',
+    'Visitor Data Safety Checklist',
     'Frequently Asked Questions',
   ],
   sections: [
     {
       id: 'data-types',
-      h2: 'Types of Information Collected and Why',
+      h2: 'Information We Collect and How We Use It',
       answer:
-        'Responsible IT companies in Lahore separate voluntary contact details from standard server analytics. Keeping data collection minimal protects residential users, students, and commercial clients from unnecessary exposure while still letting technical teams reply to legitimate service questions.',
+        'Information we collect: details you send us through our contact form or email (such as your name, email address, phone number and website), and basic analytics data about how visitors use this site. How we use it: to reply to your enquiries, provide the services you ask for, and improve this website. We do not sell your personal information.',
       details: [
         {
-          h3: 'Contact details and technical logs',
-          body: 'Form submissions pass through encrypted HTTPS connections so names, emails, and project notes stay private in transit. Basic analytics help measure page speed and fix broken links without identifying individual visitors.',
+          h3: 'Cookies and analytics',
+          body: 'This site uses cookies and Google Analytics to understand traffic and improve the website. You can block cookies in your browser settings; the site will still work, though some measurement will be limited.',
           links: [
             { label: 'Terms & Conditions', href: '/terms-and-conditions' },
             { label: 'Contact support', href: '/contact' },
           ],
         },
         {
-          h3: 'External standards and Pakistani digital guidance',
-          body: 'Software firms in Pakistan operate within frameworks guided by federal technology bodies such as the Ministry of Information Technology and Telecommunication. Visitors can review public regulatory updates directly on official portals.',
-          links: [{ label: 'PSEB official portal', href: 'https://pseb.org.pk/', external: true }],
+          h3: 'Sharing and your choices',
+          body: 'We only share information with service providers that help us run this site and our services, or where the law requires it. You can ask us to access, correct or delete the personal information we hold about you by contacting us through the details on our contact page.',
+          links: [{ label: 'Contact page', href: '/contact' }],
         },
       ],
     },
@@ -54,27 +54,27 @@ const privacyGuide: StructuredGuideProps = {
   table: {
     h2: 'Information Handling Summary',
     answer:
-      'Reviewing what data is collected and how it is used keeps expectations clear between visitors and Lahore software houses. This table summarizes each category handled on this site.',
+      'Reviewing what data is collected and how it is used keeps expectations clear. This table summarizes each category handled on this site.',
     headers: ['Data Category', 'Examples', 'Purpose'],
     rows: [
       ['Identity & Contact', 'Name, email, phone number', 'Replying to inquiries and consultations'],
-      ['Project Context', 'Public website URL and goals', 'Preparing relevant technical feedback'],
-      ['Technical Metrics', 'Browser type and page load logs', 'Maintaining site security and speed'],
+      ['Project Context', 'Public website URL and goals', 'Preparing relevant SEO feedback'],
+      ['Analytics', 'Pages visited and basic usage data', 'Improving this website'],
     ],
   },
   story: {
     h2: 'Everyday Example: Sharing a Safe Inquiry',
     answer:
-      'Understanding safe data habits helps business owners and students protect sensitive accounts when speaking with software companies in Lahore for the first time.',
+      'Understanding safe data habits helps business owners protect sensitive accounts when contacting any agency for the first time.',
     h3: 'Keeping private logins separate during discovery',
     story:
-      'Hamza wanted a local software house in Lahore to check why his family store site loaded slowly. Instead of emailing his hosting password, he sent only the public link and his contact email. The team reviewed public page performance safely, and private access was shared only after signing a formal agreement.',
+      'Hamza wanted RankHive to check why his family store site loaded slowly. Instead of emailing his hosting password, he sent only the public link and his contact email. The team reviewed public page performance safely, and private access was shared only after a scope was agreed.',
   },
   checklist: {
     h2: 'Visitor Data Safety Checklist',
     answer:
-      'Use this quick reference before submitting personal or business information to software houses in Lahore online.',
-    h3: 'Privacy checklist for software houses in lahore',
+      'Use this quick reference before submitting personal or business information online.',
+    h3: 'Privacy checklist',
     items: [
       'Verify the website uses HTTPS encryption in the browser bar.',
       'Share only public links during initial consultation requests.',
@@ -85,23 +85,23 @@ const privacyGuide: StructuredGuideProps = {
   faqs: [
     {
       question: 'What personal data does RankHive collect from visitors?',
-      answer: 'RankHive collects details you enter in the contact form—such as name, email, phone, and website URL—along with basic technical analytics.',
+      answer: 'RankHive collects details you enter in the contact form—such as name, email, phone, and website URL—along with basic analytics data about how visitors use this site.',
     },
     {
-      question: 'How do software houses in Lahore protect submitted project briefs?',
-      answer: 'Reputable software houses in Lahore restrict brief access to assigned staff, use encrypted forms, and sign confidentiality terms before deep audits.',
+      question: 'Does RankHive sell personal information?',
+      answer: 'No. We do not sell your personal information, and we only share it with service providers that help us run this site and our services, or where the law requires it.',
     },
     {
-      question: 'Why does this site avoid selling or renting contact lists?',
-      answer: 'Respecting visitor privacy builds long-term trust with families, students, and local businesses across Lahore.',
+      question: 'Does this site use cookies?',
+      answer: 'Yes, this site uses cookies and Google Analytics to understand traffic. You can block cookies in your browser settings.',
     },
     {
       question: 'How can I ask to update or delete my submitted details?',
-      answer: `Email ${siteConfig.email} or write to our office near ${siteConfig.address.street}, ${siteConfig.address.city}, and we will remove your inquiry record.`,
+      answer: `Email ${siteConfig.email} or write to our office near ${siteConfig.address.street}, ${siteConfig.address.city}, and we will update or remove your inquiry record.`,
     },
     {
       question: 'What should I read alongside this privacy policy?',
-      answer: 'Review our terms and conditions page for clear rules covering website use, scopes, and client responsibilities.',
+      answer: 'Review our terms and conditions page for clear rules covering website use, service scope, and client responsibilities.',
     },
   ],
 };
@@ -126,7 +126,7 @@ export default function PrivacyPolicy() {
             <Breadcrumb items={breadcrumbs} />
           </div>
           <h1 className="heading-lg text-white mb-4">
-            Privacy Practices of <span className="gold-text">Software Houses in Lahore</span>
+            <span className="gold-text">Privacy Policy</span>
           </h1>
         </div>
       </section>
