@@ -15,13 +15,9 @@ export const siteConfig = {
     country: 'Pakistan',
     postal: '54000',
   },
-  social: {
-    facebook: 'https://facebook.com/rankhive',
-    twitter: 'https://twitter.com/rankhive',
-    linkedin: 'https://linkedin.com/company/rankhive',
-    instagram: 'https://instagram.com/rankhive',
-    youtube: 'https://youtube.com/@rankhive',
-  },
+  // Social profiles removed 2026-12-14: previous URLs belonged to other companies.
+  // Add Malik's real profile URLs here when available; schema sameAs picks them up.
+  social: {},
   businessHours: [
     { day: 'Monday – Sunday', hours: 'Open 24 Hours' },
   ],
@@ -79,8 +75,6 @@ export const defaultMetadata: Metadata = {
     title: 'Affordable SEO Services in Lahore & Worldwide | RankHive',
     description: siteConfig.description,
     images: ['/og-image.jpg'],
-    creator: '@rankhive',
-    site: '@rankhive',
   },
   icons: {
     icon: [
