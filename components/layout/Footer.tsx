@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Instagram, Zap, ArrowRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Zap, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/lib/metadata';
 
 const footerLinks = {
@@ -34,6 +34,7 @@ const footerLinks = {
 
 
 const socialLinks = [
+  { icon: Facebook, href: siteConfig.social.facebook, label: 'Facebook' },
   { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
 ];
 

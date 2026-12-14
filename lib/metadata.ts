@@ -18,6 +18,7 @@ export const siteConfig = {
   // Social profiles removed 2026-12-14: previous URLs belonged to other companies.
   // Add Malik's real profile URLs here when available; schema sameAs picks them up.
   social: {
+    facebook: 'https://www.facebook.com/profile.php?id=61597532792235',
     instagram: 'https://instagram.com/rankhive.website',
   },
   businessHours: [
