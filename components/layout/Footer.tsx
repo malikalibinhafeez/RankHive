@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Zap, ArrowRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, Zap, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/lib/metadata';
 
 const footerLinks = {
@@ -32,6 +32,10 @@ const footerLinks = {
   ],
 };
 
+
+const socialLinks = [
+  { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
+];
 
 export default function Footer() {
   return (
@@ -95,6 +99,21 @@ export default function Footer() {
                   {siteConfig.email}
                 </a>
               </div>
+            </div>
+            {/* Social */}
+            <div className="flex items-center gap-3 mt-6">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-muted hover:text-gold hover:border-gold/30 hover:bg-gold/10 transition-all duration-200"
+                >
+                  <social.icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 
