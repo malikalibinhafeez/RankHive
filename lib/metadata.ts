@@ -20,6 +20,7 @@ export const siteConfig = {
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61597532792235',
     instagram: 'https://instagram.com/rankhive.website',
+    google: 'https://share.google/Ow4U3O6HQDe9w6g5D',
   },
   businessHours: [
     { day: 'Monday – Sunday', hours: 'Open 24 Hours' },
