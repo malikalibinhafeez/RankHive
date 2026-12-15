@@ -6,7 +6,7 @@ export const siteConfig = {
   url: 'https://rankhive.website',
   description: 'RankHive offers affordable SEO services, website design and content writing for businesses in Lahore, Pakistan and worldwide. Get a free SEO audit today.',
   logo: '/rankhive-logo.png',
-  phone: '+92 306 1878484',
+  phone: '+92 326 0222584',
   email: 'malikalibinhafeez@gmail.com',
   address: {
     street: 'Near UVAS Hostels',
