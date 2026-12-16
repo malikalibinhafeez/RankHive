@@ -38,7 +38,7 @@ export default function ProductsPage() {
       />
       <section className="pt-32 pb-12 bg-[#0A0A0A] border-b border-white/5">
         <div className="container-max max-w-5xl">
-          <Breadcrumb items={[{ name: 'Products' }]} />
+          <Breadcrumb items={[{ name: 'Products', href: '/products' }]} />
           <h1 className="text-4xl md:text-5xl font-bold text-white mt-6 mb-4">
             Products by <span className="text-gold">RankHive</span>
           </h1>

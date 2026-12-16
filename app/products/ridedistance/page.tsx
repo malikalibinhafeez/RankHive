@@ -126,7 +126,7 @@ export default function RideDistancePage() {
           <Breadcrumb
             items={[
               { name: 'Products', href: '/products' },
-              { name: 'RideDistance' },
+              { name: 'RideDistance', href: '/products/ridedistance' },
             ]}
           />
           <div className="flex flex-col md:flex-row md:items-center gap-8 mt-8">
