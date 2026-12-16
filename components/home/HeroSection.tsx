@@ -19,14 +19,14 @@ export default function HeroSection() {
       <HeroParticles />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 w-full text-center">
-        <span className="section-label mb-6 inline-flex">Affordable SEO · Website Design · Content Writing</span>
+        <span className="section-label mb-6 inline-flex">SEO Agency in Lahore · Website Design · Content Writing</span>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
           Affordable <span className="gold-text">SEO Services</span> That Bring You Customers
         </h1>
 
         <p className="text-base sm:text-lg text-muted max-w-3xl mx-auto mb-6 leading-relaxed">
-          RankHive is a Lahore-based SEO team helping local and international businesses rank higher on Google — without big-agency prices. Local SEO, Google Business Profile optimization, technical SEO, website design and content writing, all under one roof.
+          RankHive is an affordable SEO agency in Lahore helping local and international businesses rank higher on Google — without big-agency prices. Local SEO, Google Business Profile optimization, technical SEO, website design and content writing, all under one roof.
         </p>
 
         <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto mb-8 leading-relaxed">

@@ -8,10 +8,10 @@ import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/Str
 import { ArrowRight } from 'lucide-react';
 
 export const metadata = createPageMetadata(
-  'SEO Services in Lahore',
-  'Affordable SEO services in Lahore by RankHive: local SEO, Google Business Profile, Maps ranking, technical SEO, audits, website design, and content writing. Free SEO audit, no long-term contracts.',
+  'SEO Agency in Lahore — Affordable SEO Services',
+  'RankHive is an affordable SEO agency in Lahore offering local SEO, Google Business Profile, Maps ranking, technical SEO, audits, website design, and content writing. Free SEO audit, no long-term contracts.',
   '/services',
-  ['seo services in lahore', 'affordable seo services in lahore', 'best seo services in lahore', 'local seo services in lahore', 'seo company in lahore']
+  ['seo agency in lahore', 'seo in lahore', 'seo services in lahore', 'affordable seo services in lahore', 'best seo services in lahore', 'local seo services in lahore', 'seo company in lahore']
 );
 
 const servicesGuide: StructuredGuideProps = {

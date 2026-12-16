@@ -30,11 +30,13 @@ export const siteConfig = {
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Affordable SEO Services in Lahore & Worldwide | RankHive',
+    default: 'SEO Agency in Lahore | Affordable SEO Services | RankHive',
     template: '%s | RankHive',
   },
   description: siteConfig.description,
   keywords: [
+    'seo agency in lahore',
+    'seo in lahore',
     'affordable seo services',
     'seo services in lahore',
     'best seo services in lahore',
@@ -63,20 +65,20 @@ export const defaultMetadata: Metadata = {
     locale: 'en_PK',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: 'Affordable SEO Services in Lahore & Worldwide | RankHive',
+    title: 'SEO Agency in Lahore | Affordable SEO Services | RankHive',
     description: siteConfig.description,
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'RankHive — Affordable SEO Services in Lahore & Worldwide',
+        alt: 'RankHive — SEO Agency in Lahore, Affordable SEO Services',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Affordable SEO Services in Lahore & Worldwide | RankHive',
+    title: 'SEO Agency in Lahore | Affordable SEO Services | RankHive',
     description: siteConfig.description,
     images: ['/og-image.jpg'],
   },
