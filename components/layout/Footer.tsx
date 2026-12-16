@@ -7,6 +7,8 @@ const footerLinks = {
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
     { name: 'Services', href: '/services' },
+    { name: 'Products', href: '/products' },
+    { name: 'RideDistance App', href: '/products/ridedistance' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
     { name: 'Privacy Policy', href: '/privacy-policy' },

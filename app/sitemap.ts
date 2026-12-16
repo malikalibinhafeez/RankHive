@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/services',
+    '/products',
+    '/products/ridedistance',
     '/blog',
     '/contact',
     '/privacy-policy',
