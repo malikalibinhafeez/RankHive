@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/services',
+    '/seo-services-lahore',
     '/products',
     '/products/ridedistance',
     '/blog',
