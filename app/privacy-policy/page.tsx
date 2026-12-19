@@ -23,6 +23,7 @@ const privacyGuide: StructuredGuideProps = {
   inThisGuide: [
     'Privacy Policy',
     'Information We Collect and How We Use It',
+    'RideDistance App Privacy',
     'Data Handling Overview Table',
     'Everyday Example: Sharing a Safe Inquiry',
     'Visitor Data Safety Checklist',
@@ -47,6 +48,38 @@ const privacyGuide: StructuredGuideProps = {
           h3: 'Sharing and your choices',
           body: 'We only share information with service providers that help us run this site and our services, or where the law requires it. You can ask us to access, correct or delete the personal information we hold about you by contacting us through the details on our contact page.',
           links: [{ label: 'Contact page', href: '/contact' }],
+        },
+      ],
+    },
+    {
+      id: 'ridedistance-app-privacy',
+      h2: 'RideDistance App Privacy',
+      answer:
+        'RideDistance is a free Android app by RankHive for bike riders in Pakistan.',
+      details: [
+        {
+          h3: 'Accessibility permission',
+          body: 'With your permission, RideDistance uses Android Accessibility to read the ride offer screen (fare, pickup distance and ride distance) so it can show total distance and Rs/km in a floating panel. It never taps, accepts, rejects or bids on rides.',
+        },
+        {
+          h3: 'On-device screenshot reading',
+          body: 'If the ride distance appears only on the map, one screenshot of the offer is processed on your device only (on-device text recognition) to read that number. Screenshots are never stored, uploaded or shared.',
+        },
+        {
+          h3: 'What we do not collect',
+          body: 'Ride addresses, passenger details and your location are not collected, stored or sent to us.',
+        },
+        {
+          h3: 'Anonymous install counting and updates',
+          body: 'The app sends an anonymous install and daily-active count (app version only — no name, phone number, device ID or location) to rankhive.website so we can count how many riders use the app. It also checks GitHub for app updates and reads a small configuration file (announcements) from GitHub.',
+        },
+        {
+          h3: 'No account, your control',
+          body: 'No account or login is required. You can turn off Accessibility and the overlay at any time in your phone settings, and uninstalling the app removes it completely.',
+        },
+        {
+          h3: 'Questions',
+          body: 'Questions: malikalibinhafeez@gmail.com or +92 326 0222584.',
         },
       ],
     },
