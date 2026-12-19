@@ -2,22 +2,22 @@ const steps = [
   {
     step: 'Step 1',
     title: 'Free SEO Audit',
-    body: 'We analyze your website, Google Business Profile and competitors to find what is holding your rankings back.',
+    body: 'We check your website, Google Business Profile and current rankings. You get a plain list of problems and opportunities.',
   },
   {
     step: 'Step 2',
-    title: 'Custom Plan',
-    body: 'A keyword and action plan matched to your budget and goals — no generic packages, no wasted spend.',
+    title: 'Plan',
+    body: 'We agree on target keywords, priority pages and monthly tasks. Nothing starts without your approval.',
   },
   {
     step: 'Step 3',
     title: 'Optimization',
-    body: 'On-page, technical, local SEO and content work, implemented step by step with clear priorities.',
+    body: 'We fix technical issues, improve pages, publish content and strengthen your local profile.',
   },
   {
     step: 'Step 4',
-    title: 'Reporting & Growth',
-    body: 'Monthly reports with rankings, traffic and next steps, so you can see exactly what your investment is doing.',
+    title: 'Reporting',
+    body: 'Each month you receive a clear report of work done, ranking movement and next steps.',
   },
 ];
 
@@ -30,7 +30,7 @@ export default function OurProcess() {
             How It <span className="gold-text">Works</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            A simple, transparent process — from your free audit to steady ranking growth.
+            Our process has four clear steps, and you stay informed at each one. Most clients start with the free audit and decide after seeing the findings.
           </p>
         </div>
 
@@ -43,6 +43,9 @@ export default function OurProcess() {
             </div>
           ))}
         </div>
+        <p className="text-muted leading-relaxed">
+          This order matters. Fixing pages before understanding your market wastes money. Our audit first approach means every rupee goes to work that supports your goals.
+        </p>
       </div>
     </section>
   );

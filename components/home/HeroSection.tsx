@@ -22,15 +22,15 @@ export default function HeroSection() {
         <span className="section-label mb-6 inline-flex">SEO Agency in Lahore · Website Design · Content Writing</span>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
-          Affordable <span className="gold-text">SEO Services</span> That Bring You Customers
+          SEO Agency in Lahore That Helps You <span className="gold-text">Get Found on Google</span>
         </h1>
 
         <p className="text-base sm:text-lg text-muted max-w-3xl mx-auto mb-6 leading-relaxed">
-          RankHive is an affordable SEO agency in Lahore helping local and international businesses rank higher on Google — without big-agency prices. Local SEO, Google Business Profile optimization, technical SEO, website design and content writing, all under one roof.
+          RankHive is an SEO agency in Lahore for small businesses that want more calls, visits and enquiries from Google. We offer affordable SEO services, website design and content writing, and we are open 24/7.
         </p>
 
         <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto mb-8 leading-relaxed">
-          Based in Lahore, Pakistan · Serving clients worldwide · No long-term contracts
+          Based in Lahore, Pakistan · Serving clients worldwide · Open 24/7 · +92 326 0222584
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">

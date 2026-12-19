@@ -2,25 +2,29 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'How much do your SEO services cost?',
-    answer: 'Our affordable SEO packages are priced for small businesses in Lahore and Pakistan, and cost far less than US or UK agencies for international clients. Contact us for a free audit and a quote matched to your goals — no long-term contract required.',
-    },
-  {
-    question: 'Do you work with clients outside Pakistan?',
-    answer: 'Yes. We serve clients worldwide with the same SEO, website design and content writing services, with clear English reporting and flexible time-zone communication.',
-    },
+    question: 'How much do SEO services in Lahore cost?',
+    answer: 'Cost depends on your website size, competition and goals, so we quote after the free audit. Our aim is affordable monthly plans that small businesses can sustain. You approve the price before any work starts.',
+  },
   {
     question: 'How long does SEO take to show results?',
-    answer: 'Most businesses see early movement in 4–8 weeks and meaningful growth in 3–6 months, depending on competition and your website\'s starting point. We share progress every month so you can see exactly what is happening.',
-    },
+    answer: 'SEO is gradual, and timelines depend on your starting point and competition. Some local improvements, like profile fixes, can help quickly. Ranking growth usually builds over months of steady work.',
+  },
   {
-    question: 'Do you also design websites and write content?',
-    answer: 'Yes — website design and SEO content writing are core services at RankHive, so your site, content and rankings are handled by one team.',
-    },
+    question: 'Do you guarantee first position on Google?',
+    answer: 'No, and you should be careful with any agency that does. Google decides rankings, not agencies. We guarantee honest work, clear reporting and methods that follow Google guidelines.',
+  },
   {
-    question: 'What do you need from me to get started?',
-    answer: 'Just your website URL and your goals. We start with a free SEO audit and send you a clear plan before you commit to anything.',
-    },
+    question: 'Can you help if I do not have a website?',
+    answer: 'Yes, we can design a fast, mobile friendly website for your business first. We can also set up and optimize your Google Business Profile so local customers can find you. Both can start together.',
+  },
+  {
+    question: 'Do you work with clients outside Lahore?',
+    answer: 'Yes, we work with businesses across Pakistan and with foreign clients. Communication and reporting happen online, and we are open 24/7. Your location does not limit the quality of the work.',
+  },
+  {
+    question: 'What do I get in the free SEO audit?',
+    answer: 'We review your site, your Google listing and where you rank today. Then we list the problems worth fixing first. There is no obligation to buy anything after the audit.',
+  },
 ];
 
 export default function FAQSection() {
