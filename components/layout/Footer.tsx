@@ -9,7 +9,6 @@ const footerLinks = {
     { name: 'Services', href: '/services' },
     { name: 'Products', href: '/products' },
     { name: 'RideDistance App', href: '/products/ridedistance' },
-    { name: 'Free SEO Tools', href: '/tools' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
     { name: 'Privacy Policy', href: '/privacy-policy' },

@@ -25,7 +25,6 @@ const navigation = [
     ],
   },
   { name: 'Products', href: '/products' },
-  { name: 'Free Tools', href: '/tools' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
 ];

@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/seo-services-lahore',
     '/products',
     '/products/ridedistance',
-    '/tools',
     '/tools/meta-title-description-preview',
     '/tools/llms-txt-generator',
     '/tools/google-review-link-generator',

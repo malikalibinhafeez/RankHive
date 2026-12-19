@@ -23,6 +23,12 @@ const nextConfig = {
         permanent: true,
         destination: 'https://rankhive.website/:path*',
       },
+      // Old tools hub → products
+      {
+        source: '/tools',
+        permanent: true,
+        destination: '/products',
+      },
       // www → non-www (pick ONE canonical — we go with non-www)
       {
         source: '/:path*',

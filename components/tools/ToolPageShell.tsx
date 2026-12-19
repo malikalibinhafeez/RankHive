@@ -78,7 +78,7 @@ interface Props {
 
 export default function ToolPageShell({ slug, name, h1, intro, description, faqs, howTo, sections = [], children }: Props) {
   const breadcrumbs = [
-    { name: 'Free SEO Tools', href: '/tools' },
+    { name: 'Products', href: '/products' },
     { name, href: `/tools/${slug}` },
   ];
   const webAppSchema = {

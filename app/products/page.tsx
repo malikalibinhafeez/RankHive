@@ -3,7 +3,7 @@ import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbSchema } from '@/lib/schema';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import FinalCTA from '@/components/home/FinalCTA';
-import { ArrowRight, Bike, FileText, Star, Type, Wrench } from 'lucide-react';
+import { ArrowRight, Bike, FileText, Star, Type } from 'lucide-react';
 
 export const metadata = createPageMetadata(
   'Products by RankHive | Free Tools by RankHive',
@@ -20,14 +20,6 @@ const products = [
     icon: Bike,
     description:
       'An Android app for inDrive bike riders in Pakistan. When a ride offer appears, RideDistance shows the pickup distance, ride distance, total distance, fare, and Rs per km — right on the offer screen, so you can decide before you accept.',
-  },
-  {
-    name: 'Free SEO Tools',
-    href: '/tools',
-    badge: 'Free',
-    icon: Wrench,
-    description:
-      'Small, free SEO tools built by RankHive. Everything runs in your browser with no sign-up, so nothing you type is sent or stored anywhere.',
   },
   {
     name: 'Meta Title and Description Length Checker',
