@@ -10,6 +10,60 @@ export interface ToolFaq {
   answer: string;
 }
 
+export interface ToolSection {
+  heading: string;
+  body: string;
+}
+
+function renderInline(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!m) return <span key={i}>{part}</span>;
+    const external = m[2].startsWith('http') && !m[2].includes('rankhive.website');
+    return (
+      <a key={i} href={m[2]} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-gold underline underline-offset-2">
+        {m[1]}
+      </a>
+    );
+  });
+}
+
+function SectionBody({ body }: { body: string }) {
+  const blocks = body.split(/\n\n+/).filter(Boolean);
+  return (
+    <div className="space-y-4 text-muted leading-relaxed">
+      {blocks.map((block, i) => {
+        const lines = block.split('\n').filter(Boolean);
+        if (lines.every((l) => /^\d+\. /.test(l))) {
+          return (
+            <ol key={i} className="list-decimal pl-6 space-y-2">
+              {lines.map((l) => <li key={l}>{renderInline(l.replace(/^\d+\. /, ''))}</li>)}
+            </ol>
+          );
+        }
+        if (lines[0].startsWith('|')) {
+          const rows = lines.filter((l) => !/^\|[\s|:-]+\|$/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+          return (
+            <div key={i} className="overflow-x-auto">
+              <table className="w-full text-left text-sm border border-white/10">
+                <tbody>
+                  {rows.map((row, r) => (
+                    <tr key={r} className={r === 0 ? 'bg-white/5 text-white font-semibold' : ''}>
+                      {row.map((cell, c) => <td key={c} className="border border-white/10 px-4 py-2">{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+        return <p key={i}>{renderInline(lines.join(' '))}</p>;
+      })}
+    </div>
+  );
+}
+
 interface Props {
   slug: string;
   name: string;
@@ -18,10 +72,11 @@ interface Props {
   description: string;
   faqs: ToolFaq[];
   howTo: string[];
+  sections?: ToolSection[];
   children: React.ReactNode;
 }
 
-export default function ToolPageShell({ slug, name, h1, intro, description, faqs, howTo, children }: Props) {
+export default function ToolPageShell({ slug, name, h1, intro, description, faqs, howTo, sections = [], children }: Props) {
   const breadcrumbs = [
     { name: 'Free SEO Tools', href: '/tools' },
     { name, href: `/tools/${slug}` },
@@ -78,6 +133,12 @@ export default function ToolPageShell({ slug, name, h1, intro, description, faqs
               </Link>
             </div>
           </div>
+          {sections.map((section) => (
+            <div key={section.heading} className="mt-14 max-w-4xl">
+              <h2 className="text-2xl font-bold text-white mb-4">{section.heading}</h2>
+              <SectionBody body={section.body} />
+            </div>
+          ))}
           <div className="mt-14 max-w-4xl">
             <h2 className="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
             <div className="space-y-6">

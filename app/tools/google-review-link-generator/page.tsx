@@ -3,44 +3,23 @@ import ToolPageShell from '@/components/tools/ToolPageShell';
 import ReviewLinkTool from './ReviewLinkTool';
 
 export const metadata = createPageMetadata(
-  'Google Review Link Generator (Free) — Direct Review Link',
-  'Free Google review link generator. Paste your Place ID and get a direct link that opens your Google review form in one tap. Perfect for WhatsApp and receipts.',
+  "Direct Google Review Link Generator - Free",
+  "Direct Google review link generator from your Place ID. One-tap writereview link, free, no sign-up.",
   '/tools/google-review-link-generator',
-  ['google review link generator', 'google review link', 'place id review link', 'get more google reviews']
+  ["direct google review link generator", "google place id", "writereview link", "ask customers for reviews"]
 );
 
 export default function ReviewLinkPage() {
   return (
     <ToolPageShell
       slug="google-review-link-generator"
-      name="Google Review Link Generator"
-      h1="Google Review Link Generator"
-      intro="Turn your Google Place ID into a direct review link. Customers tap the link and land straight on your Google review form — no searching for your business, no extra steps, more reviews."
-      description="Free Google review link generator that creates a direct writereview link from your Google Place ID."
-      howTo={[
-        'Find your Place ID with Google\'s official Place ID Finder linked in the tool.',
-        'Paste the Place ID (it usually starts with ChIJ) into the box.',
-        'Copy your generated review link and test it once yourself.',
-        'Share it on WhatsApp, receipts, invoices, your website and social profiles, and ask happy customers to tap it.',
-      ]}
-      faqs={[
-        {
-          question: 'What is a Google Place ID?',
-          answer: 'A Place ID is Google\'s unique identifier for your business location. It usually starts with ChIJ. You can find yours free with Google\'s official Place ID Finder linked in the tool above.',
-        },
-        {
-          question: 'Is it allowed to ask customers for reviews with a link?',
-          answer: 'Yes. Asking happy customers to leave an honest review is allowed. What Google prohibits is paying for reviews or only asking customers you expect to be positive. Share the same link with everyone.',
-        },
-        {
-          question: 'Where should I share my review link?',
-          answer: 'WhatsApp messages after a job, printed receipts, invoices, your website contact page, email signatures and social media profiles all work well. The easier it is to tap, the more reviews you get.',
-        },
-        {
-          question: 'Is my data stored anywhere?',
-          answer: 'No. The link is generated entirely in your browser. Nothing you type is sent to RankHive or any server.',
-        },
-      ]}
+      name="Direct Google Review Link Generator"
+      h1="Direct Google Review Link Generator"
+      intro="This free direct Google review link generator turns your Place ID into a one-tap review link. Customers tap it and land straight on your review form."
+      description="Direct Google review link generator from your Place ID. One-tap writereview link, free, no sign-up."
+      howTo={["Find your Place ID with the Google Place ID Finder linked in the tool.", "Paste the Place ID, which usually starts with ChIJ, into the box.", "Copy your generated writereview link and test it on your phone.", "Share it on WhatsApp, receipts, invoices, your website and social profiles."]}
+      sections={[{"heading": "What is a direct Google review link?", "body": "A direct review link opens the write-a-review box for one business. The customer sees the stars and a space to write, with no searching first.\n\nThe link uses Google's writereview address plus your Place ID. It looks like search.google.com/local/writereview?placeid= followed by your code.\n\nEvery extra tap loses people. A one-tap link removes the search step, the listing step, and the reviews tab step.\n\nThat makes it ideal for WhatsApp messages, receipts, invoices, and email signatures."}, {"heading": "Where should you share the link?", "body": "Share it right after a good experience, while the job is fresh. A short WhatsApp message after delivery works well.\n\nPrinted receipts and invoices also work, with a QR code made from the link. Keep the ask simple and honest.\n\nAdd the link to your website contact page and email signature. Social profiles are another easy place for it.\n\nOur [local SEO services](https://rankhive.website/services/local-seo-services-lahore) page shows how reviews fit local rankings."}, {"heading": "How to create your direct review link", "body": "You can build the link here in under a minute. The tool runs in your browser, so your Place ID is never sent anywhere.\n\n1. Find your Place ID with the finder linked in the tool.\n2. Paste the Place ID into the box above.\n3. Copy the generated writereview link.\n4. Open the link on your phone to test it.\n5. Share it where customers already talk to you.\n\nTest before you print anything. The link should open your business name with empty stars ready to tap.\n\nIf it opens the wrong business, you copied the wrong Place ID. Search again and pick the exact listing."}, {"heading": "How to find your Google Place ID", "body": "A Place ID is Google's unique code for one business location. Most business Place IDs start with the letters ChIJ.\n\nThe easiest route is Google's own lookup page. Open the [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) and search your business name.\n\nPick the correct listing from the map results. Then copy the Place ID shown for that location.\n\nIf you manage the profile, Google also gives a short review link. In your Business Profile, choose Read reviews, then Get more reviews.\n\nEach location has its own Place ID. If you have two branches, create one review link for each branch.\n\nFor the wider local picture, read our [Google Maps ranking guide](https://rankhive.website/blog/how-to-rank-on-google-maps)."}, {"heading": "Google rules for asking for reviews", "body": "Asking happy customers for an honest review is allowed. Paying for reviews or offering gifts for them is not allowed.\n\nGoogle also bans review gating, which means asking only customers you expect to be positive. Share the same link with everyone.\n\nThe rules are set out in [Google review policies](https://support.google.com/contributionpolicy/answer/7400114). Read them before you print cards or send bulk messages.\n\nReply to reviews as they arrive, good and bad. Replies show future customers that a real owner is listening.\n\nYou can also try our other [free SEO tools](https://rankhive.website/tools) for titles and llms.txt."}, {"heading": "Next steps", "body": "Create your link now and test it on your own phone. Then add it to WhatsApp, receipts, and your contact page this week.\n\nAsk every customer the same simple way. Steady, honest reviews build local trust over time."}]}
+      faqs={[{"question": "### What is a Google Place ID?", "answer": "It is the code Google assigns to your listing, usually starting with ChIJ. The finder linked above shows yours for free."}, {"question": "Is this review link generator free?", "answer": "Yes, this direct Google review link generator is free with no sign-up. It builds the writereview link in your browser from your Place ID."}, {"question": "Can I use one link for two branches?", "answer": "No, each branch has its own Place ID and needs its own link. That way every review lands on the correct location listing."}, {"question": "Is it allowed to ask customers for reviews?", "answer": "Yes, asking for honest reviews is allowed. Paying for reviews, offering rewards, or asking only happy customers breaks Google policy."}]}
     >
       <ReviewLinkTool />
     </ToolPageShell>

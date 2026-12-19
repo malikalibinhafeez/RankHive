@@ -3,11 +3,11 @@ import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbSchema } from '@/lib/schema';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import FinalCTA from '@/components/home/FinalCTA';
-import { ArrowRight, Bike } from 'lucide-react';
+import { ArrowRight, Bike, FileText, Star, Type, Wrench } from 'lucide-react';
 
 export const metadata = createPageMetadata(
   'Products by RankHive | Free Tools by RankHive',
-  'Free products built by RankHive, starting with RideDistance — the Android app that shows inDrive riders pickup, ride, total, fare and Rs/km before they accept.',
+  'Free products built by RankHive: the RideDistance rider app plus free SEO tools for meta length checks, llms.txt files and Google review links.',
   '/products',
   ['rankhive products', 'ridedistance app', 'free rider app pakistan']
 );
@@ -17,8 +17,41 @@ const products = [
     name: 'RideDistance',
     href: '/products/ridedistance',
     badge: 'Free',
+    icon: Bike,
     description:
       'An Android app for inDrive bike riders in Pakistan. When a ride offer appears, RideDistance shows the pickup distance, ride distance, total distance, fare, and Rs per km — right on the offer screen, so you can decide before you accept.',
+  },
+  {
+    name: 'Free SEO Tools',
+    href: '/tools',
+    badge: 'Free',
+    icon: Wrench,
+    description:
+      'Small, free SEO tools built by RankHive. Everything runs in your browser with no sign-up, so nothing you type is sent or stored anywhere.',
+  },
+  {
+    name: 'Meta Title and Description Length Checker',
+    href: '/tools/meta-title-description-preview',
+    badge: 'Free tool',
+    icon: Type,
+    description:
+      'Check title tag pixel width and meta description length before you publish, with a live desktop and mobile Google search result preview.',
+  },
+  {
+    name: 'llms.txt File Generator',
+    href: '/tools/llms-txt-generator',
+    badge: 'Free tool',
+    icon: FileText,
+    description:
+      'Create llms.txt online free, with no sign-up. Add your key pages, then copy or download the file for AI tools to read.',
+  },
+  {
+    name: 'Direct Google Review Link Generator',
+    href: '/tools/google-review-link-generator',
+    badge: 'Free tool',
+    icon: Star,
+    description:
+      'Turn your Google Place ID into a one-tap writereview link. Share it on WhatsApp, receipts and invoices to collect honest reviews.',
   },
 ];
 
@@ -60,7 +93,7 @@ export default function ProductsPage() {
               >
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex h-16 w-16 items-center justify-center bg-gold text-black [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]">
-                    <Bike className="w-8 h-8" />
+                    <product.icon className="w-8 h-8" />
                   </div>
                   <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
                     {product.badge}
@@ -77,7 +110,7 @@ export default function ProductsPage() {
             ))}
           </div>
           <p className="text-muted text-sm mt-10">
-            More products are on the way. Have an idea for a free tool your community
+            More products and tools are on the way. Have an idea for a free tool your community
             needs? <Link href="/contact" className="text-gold hover:underline">Talk to RankHive</Link>.
           </p>
         </div>

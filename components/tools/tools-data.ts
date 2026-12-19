@@ -1,17 +1,17 @@
 export const tools = [
   {
     slug: 'meta-title-description-preview',
-    name: 'Meta Title & Description Preview Checker',
-    short: 'See exactly how your page will look in Google search results, with character and pixel-width limits.',
+    name: 'Meta Title and Description Length Checker',
+    short: 'Check title tag pixel width and meta description length with a desktop and mobile Google preview.',
   },
   {
     slug: 'llms-txt-generator',
-    name: 'llms.txt Generator',
-    short: 'Create a valid llms.txt file so AI tools like ChatGPT can understand your website quickly.',
+    name: 'llms.txt File Generator',
+    short: 'Create llms.txt online free, with no sign-up, so AI tools can find your key pages.',
   },
   {
     slug: 'google-review-link-generator',
-    name: 'Google Review Link Generator',
-    short: 'Turn your Google Place ID into a direct review link customers can open in one tap.',
+    name: 'Direct Google Review Link Generator',
+    short: 'Turn your Google Place ID into a one-tap writereview link customers can open fast.',
   },
 ];

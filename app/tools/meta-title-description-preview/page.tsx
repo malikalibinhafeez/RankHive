@@ -3,44 +3,23 @@ import ToolPageShell from '@/components/tools/ToolPageShell';
 import MetaPreviewTool from './MetaPreviewTool';
 
 export const metadata = createPageMetadata(
-  'Meta Title & Description Preview Checker (Free SERP Tool)',
-  'Free meta title and description preview checker. See your Google search result on desktop and mobile with character and pixel-width limits before you publish.',
+  "Meta Title and Description Length Checker - Free",
+  "Meta title and description length checker with pixel width and Google preview. Free, no sign-up.",
   '/tools/meta-title-description-preview',
-  ['meta title preview', 'meta description checker', 'serp preview tool', 'title tag length checker', 'meta description length']
+  ["meta title and description length checker", "serp preview tool", "title tag pixel width", "meta description length"]
 );
 
 export default function MetaPreviewPage() {
   return (
     <ToolPageShell
       slug="meta-title-description-preview"
-      name="Meta Title & Description Preview Checker"
-      h1="Meta Title & Description Preview Checker"
-      intro="Type your title, description and URL to see exactly how your page will appear in Google search results — on desktop and mobile — with live character and pixel-width counters so nothing gets cut off."
-      description="Free meta title and description preview checker with desktop and mobile Google SERP previews and pixel-width limits."
-      howTo={[
-        'Enter your meta title and watch the pixel counter — keep it under about 580px (roughly 50–60 characters).',
-        'Enter your meta description and keep it under about 990px (roughly 140–160 characters).',
-        'Add your page URL to preview the breadcrumb-style link Google shows.',
-        'Check both desktop and mobile previews, shorten anything marked too long, then paste the final text into your website.',
-      ]}
-      faqs={[
-        {
-          question: 'How long should a meta title be?',
-          answer: 'Google cuts titles off by pixel width, not characters. Keep your title under about 580 pixels, which is roughly 50–60 characters for most titles. Put your main keyword and benefit early, in case the end is trimmed.',
-        },
-        {
-          question: 'How long should a meta description be?',
-          answer: 'Aim for about 140–160 characters, under roughly 990 pixels on desktop. Include your main keyword, a clear benefit and a call to action such as "Get a free audit".',
-        },
-        {
-          question: 'Will Google always show my exact title and description?',
-          answer: 'Not always. Google sometimes rewrites titles and descriptions to match the search. Staying within the pixel limits and matching search intent gives your exact text the best chance of being shown.',
-        },
-        {
-          question: 'Is my data stored anywhere?',
-          answer: 'No. This tool runs entirely in your browser. Nothing you type is sent to RankHive or any server.',
-        },
-      ]}
+      name="Meta Title and Description Length Checker"
+      h1="Meta Title and Description Length Checker"
+      intro="This free meta title and description length checker shows your Google result before you publish it. It measures title tag pixel width and meta description length on desktop and mobile."
+      description="Meta title and description length checker with pixel width and Google preview. Free, no sign-up."
+      howTo={["Paste your meta title and watch the pixel counter. Keep it under about 580px, roughly 50 to 60 characters.", "Paste your meta description and keep it under about 990px, roughly 140 to 160 characters.", "Add your page URL to preview the link line Google shows.", "Compare desktop and mobile previews, shorten anything marked too long, then paste the final text into your website."]}
+      sections={[{"heading": "Why pixel width matters more than character count", "body": "Google cuts titles by width, not by character count. A title with wide letters fills the line faster than one with narrow letters.\n\nFor example, the letter W is much wider than the letter i. So two titles with 55 characters can render at very different widths. One may fit. The other may lose its last words.\n\nGoogle gives no fixed character limit for title links. Its own guide says titles are cut to fit the device width, as explained in [Google title link guidance](https://developers.google.com/search/docs/appearance/title-link).\n\nThat is why a character counter alone can mislead you. A pixel counter matches how the result is actually shown."}, {"heading": "What limits should you aim for?", "body": "Aim for a title under about 580 pixels on desktop. That is roughly 50 to 60 characters for most titles.\n\nAim for a description under about 990 pixels on desktop. That is roughly 140 to 160 characters for most descriptions. Mobile shows less text than desktop, so put the key point first.\n\n| Element | Desktop guide | Character guide |\n| --- | --- | --- |\n| Title tag | About 580 px | 50 to 60 characters |\n| Meta description | About 990 px | 140 to 160 characters |\n\nThese numbers are observed guides, not official Google rules. Google also explains snippet limits in its [meta description guidance](https://developers.google.com/search/docs/appearance/snippet).\n\nLeave a small margin when your text sits near the limit. Fonts and screens differ, so borderline text may still get cut."}, {"heading": "How to use this meta title and description length checker", "body": "You can check one page in under a minute with these steps. The tool works in your browser, so nothing you type is sent anywhere.\n\n1. Paste your meta title into the title box.\n2. Paste your meta description into the description box.\n3. Add your page URL to preview the link line.\n4. Read the pixel counters and shorten any text marked too long.\n5. Compare the desktop and mobile Google search result preview views.\n\nPut your main keyword near the start of the title. Put a clear benefit and one call to action in the description.\n\nIf you run a local business, our [SEO services in Lahore](https://rankhive.website/seo-services-lahore) page shows how titles fit a wider plan."}, {"heading": "Common mistakes this checker catches", "body": "The most common mistake is a title that is too long. The end of the title gets cut, and that end often holds the brand or the offer.\n\nThe second mistake is a description that repeats the title. It wastes the one space where you can give a reason to click.\n\nA third mistake is writing only for desktop. Many searches happen on phones, where less description text fits. Check the mobile view before you publish.\n\nTitles stuffed with repeated keywords also look spammy. Google may rewrite them, and users may skip the result. See [Google Search Central help](https://support.google.com/webmasters/answer/7451184) for title basics.\n\nOur [local SEO guide](https://rankhive.website/blog/best-local-seo-strategies-lahore) covers profile and page basics for local firms."}, {"heading": "Will Google always show your exact text?", "body": "No, Google does not always show your exact title and description. It may rewrite both to match the search query.\n\nShort, clear text that matches the page topic has the best chance. Text within the pixel guides also avoids the cut-off problem.\n\nIf Google keeps rewriting your title, check the page heading first. A heading that differs from the title is a common trigger.\n\nFor a full review of your pages, see our [free SEO tools](https://rankhive.website/tools) or ask for a free audit."}, {"heading": "Next steps", "body": "Check your most important page first, usually the homepage or a service page. Fix any title over 580 pixels and any description over 990 pixels.\n\nThen check the mobile preview and move the key benefit earlier. Small snippet fixes can lift clicks without any ranking change."}]}
+      faqs={[{"question": "### How long should a meta title be?", "answer": "Keep a meta title under about 580 pixels, roughly 50 to 60 characters. Put the main keyword and benefit early in case the end is trimmed."}, {"question": "How long should a meta description be?", "answer": "Aim for 140 to 160 characters and under about 990 pixels on desktop. Include the main keyword, a benefit, and a short call to action."}, {"question": "Is this SERP preview tool free?", "answer": "Yes, this serp preview tool is free with no sign-up and no limit. It runs in your browser, so your text is never sent to a server."}, {"question": "Why does Google cut my title at different lengths?", "answer": "Google cuts by display width, and width depends on the letters used. Wide letters and capitals fill the line faster than narrow lowercase letters."}]}
     >
       <MetaPreviewTool />
     </ToolPageShell>

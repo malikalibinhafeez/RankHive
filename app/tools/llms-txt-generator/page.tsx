@@ -3,44 +3,23 @@ import ToolPageShell from '@/components/tools/ToolPageShell';
 import LlmsTxtTool from './LlmsTxtTool';
 
 export const metadata = createPageMetadata(
-  'llms.txt Generator (Free) — Create Your llms.txt File',
-  'Free llms.txt generator. Create a valid llms.txt file in seconds so AI tools like ChatGPT and Perplexity can understand and cite your website correctly.',
+  "llms.txt File Generator - Free Online Guide",
+  "llms.txt file generator to create llms.txt online free. Add key pages, copy or download for AI tools.",
   '/tools/llms-txt-generator',
-  ['llms txt generator', 'llms.txt generator', 'create llms.txt', 'llms txt file']
+  ["llms.txt file generator", "create llms.txt online", "llms.txt generator free", "ai search visibility"]
 );
 
 export default function LlmsTxtPage() {
   return (
     <ToolPageShell
       slug="llms-txt-generator"
-      name="llms.txt Generator"
-      h1="llms.txt Generator"
-      intro="Create a valid llms.txt file for your website in seconds. This simple markdown file helps AI tools like ChatGPT, Perplexity and Google AI understand what your site is about and which pages matter most."
-      description="Free llms.txt generator that creates a valid llms.txt markdown file with copy and download buttons."
-      howTo={[
-        'Enter your website or business name and a one-line summary of what you do.',
-        'Add optional details such as location, hours and contact information.',
-        'List your most important pages with full URLs and a short note for each.',
-        'Copy or download the generated file and upload it to your website root as llms.txt, so it opens at yourdomain.com/llms.txt.',
-      ]}
-      faqs={[
-        {
-          question: 'What is an llms.txt file?',
-          answer: 'llms.txt is a simple markdown file placed at the root of a website. It gives AI language models a clean summary of the site and links to its most important pages, similar to how robots.txt guides search crawlers.',
-        },
-        {
-          question: 'Where do I put the llms.txt file?',
-          answer: 'Upload it to the root folder of your website so it is reachable at yourdomain.com/llms.txt. On WordPress you can use a file manager plugin or your hosting file manager; on Next.js, place it in the public folder.',
-        },
-        {
-          question: 'Does llms.txt help SEO or AI search visibility?',
-          answer: 'It is a new standard and not a Google ranking factor by itself. But it makes your key pages easier for AI tools to find and cite accurately, which supports visibility in AI answers.',
-        },
-        {
-          question: 'Is my data stored anywhere?',
-          answer: 'No. The file is generated entirely in your browser. Nothing you type is sent to RankHive or any server.',
-        },
-      ]}
+      name="llms.txt File Generator"
+      h1="llms.txt File Generator"
+      intro="This free llms.txt file generator helps you create llms.txt online in a few minutes. You add your site name, a short summary, and your key pages."
+      description="llms.txt file generator to create llms.txt online free. Add key pages, copy or download for AI tools."
+      howTo={["Enter your website or business name and a one-line summary.", "Add optional details such as location and contact facts.", "List your most important pages with full URLs and short notes.", "Copy or download the file and upload it to your site root as llms.txt."]}
+      sections={[{"heading": "What is an llms.txt file?", "body": "An llms.txt file is a plain markdown file at the root of your website. It gives AI tools a short map of your site and its most important pages.\n\nThe format comes from the open proposal at [llmstxt.org](https://llmstxt.org/). A file starts with one H1 site name, then a blockquote summary, then sections of links.\n\nEach link can carry a short note about the page. That note helps a model pick the right page for a question.\n\nIt is not the same as robots.txt. Robots.txt controls crawler access, while llms.txt is a curated reading list for language models."}, {"heading": "Does llms.txt help AI search visibility?", "body": "An llms.txt file is a proposal, not an official standard. No search engine promises to read it or rank pages because of it.\n\nGoogle has said normal SEO still drives Search and AI Overviews. Its advice is covered in [Google AI features guidance](https://developers.google.com/search/docs/appearance/ai-features).\n\nStill, the file costs little to publish. It gives AI assistants a clean list of your best pages, written in your own words.\n\nTreat it as a helpful extra, not a ranking trick. Clear pages, good headings, and accurate facts still do the heavy work."}, {"heading": "How to create llms.txt online", "body": "You can build the file here without any account. Everything runs in your browser, so your page list is never sent to a server.\n\n1. Enter your website or business name.\n2. Write a one-line summary of what you do.\n3. Add optional details such as location and contact facts.\n4. List your most important pages with full URLs and short notes.\n5. Copy or download the file, then upload it to your site root.\n\nUpload the file so it opens at yourdomain.com/llms.txt. Open that address in a browser to confirm it loads as plain text.\n\nOn Next.js, place the file in the public folder. On WordPress, use your hosting file manager or a file manager plugin."}, {"heading": "Which pages should you include?", "body": "Include the pages a customer or a model would need first. For a service business, that means services, pricing guidance, contact, and key guides.\n\nSkip thin pages, tag pages, and old posts with little value. A short, honest list beats a long dump of every URL.\n\nOur [Google Business Profile guide](https://rankhive.website/blog/google-business-profile-optimization-guide) covers the local side of visibility.\n\nWrite each note in plain words. Say what the page answers, not just what it is called.\n\nIf you want help choosing pages, our [SEO services in Lahore](https://rankhive.website/seo-services-lahore) page explains how we structure a site."}, {"heading": "Common mistakes to avoid", "body": "The first mistake is listing every page on the site. Models then get noise instead of a clear map.\n\nThe second mistake is vague notes like \"click here\" or \"read more\". Notes should name the topic and the audience.\n\nThe third mistake is forgetting to update the file. When you add a key service page, add it to llms.txt as well.\n\nAlso check the file after upload. It should return the markdown text, not a redirect to your homepage.\n\nYou can pair this with our other [free SEO tools](https://rankhive.website/tools) to check titles and review links."}, {"heading": "Next steps", "body": "Generate the file now and upload it to your root folder today. Then open yourdomain.com/llms.txt to confirm it loads.\n\nReview the list every few months as your site grows. Keep it short, current, and honest."}]}
+      faqs={[{"question": "### Where do I put the llms.txt file?", "answer": "Put it at the root of your domain so it opens at yourdomain.com/llms.txt. On Next.js that is the public folder, and on WordPress it is the site root."}, {"question": "Is llms.txt an official standard?", "answer": "No, llms.txt is an open proposal from llmstxt.org, not an official standard. Support across AI tools is still emerging and inconsistent."}, {"question": "Is this generator free with no sign-up?", "answer": "Yes, you can create llms.txt online free with no sign-up here. The file is built in your browser and nothing is stored."}, {"question": "How many pages should llms.txt list?", "answer": "List your most important pages only, often 10 to 30 for a small site. Group them in sections with a short note for each page."}]}
     >
       <LlmsTxtTool />
     </ToolPageShell>
