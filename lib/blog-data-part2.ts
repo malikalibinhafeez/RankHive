@@ -123,7 +123,9 @@ Revisit your list regularly. New services, seasonal demand and changing customer
 - [ ] Map each keyword group to a page before writing content
 - [ ] Review and update the list every few months
 
-Keyword research decides whether the rest of your SEO is aimed at the right target. If you want help finding the phrases your customers actually use, request a [free SEO audit](/contact) and we will review your current visibility and opportunities.`,
+Keyword research decides whether the rest of your SEO is aimed at the right target. If you want help finding the phrases your customers actually use, request a [free SEO audit](/contact) and we will review your current visibility and opportunities.
+
+Once you know your keywords, our [SEO company in Lahore](/seo-services-lahore) guide shows how they turn into pages that rank.`,
   },
   {
     id: "13",
@@ -187,7 +189,9 @@ Every few months, review which pages bring traffic and enquiries. Update useful 
 - [ ] Publish on a schedule you can maintain
 - [ ] Review and refresh older content regularly
 
-A clear strategy makes every piece of content earn its place. If you want a content plan built around your services and your customers, request a [free SEO audit](/contact) and we will outline the opportunities we find.`,
+A clear strategy makes every piece of content earn its place. If you want a content plan built around your services and your customers, request a [free SEO audit](/contact) and we will outline the opportunities we find.
+
+Content performs best when it supports clear service pages, like our [SEO services in Lahore](/seo-services-lahore) guide.`,
   },
   {
     id: "14",
@@ -378,7 +382,9 @@ Avoid judging SEO by a single week or ads by traffic alone. Track enquiries, cal
 - [ ] Track calls and enquiries by channel, not just clicks
 - [ ] Review the marketing mix every few months
 
-You do not have to choose one channel forever; you need the right balance for your stage of business. If you want help deciding where SEO fits in your marketing, request a [free SEO audit](/contact) and we will give you a clear, honest picture.`,
+You do not have to choose one channel forever; you need the right balance for your stage of business. If you want help deciding where SEO fits in your marketing, request a [free SEO audit](/contact) and we will give you a clear, honest picture.
+
+Deciding SEO is the right channel? Start with our guide to [SEO services in Lahore](/seo-services-lahore) and a free audit.`,
   },
   {
     id: "17",
@@ -633,6 +639,8 @@ That does not mean SEO always wins for every business. If tracking shows enquiri
 - [ ] Compare cost per enquiry across channels over time
 - [ ] Fix conversion problems, not just ranking problems
 
-Measured properly, SEO ROI becomes a clear business decision rather than a leap of faith. If you want an honest review of your current visibility and what improvement could mean, request a [free SEO audit](/contact) and we will walk you through the numbers.`,
+Measured properly, SEO ROI becomes a clear business decision rather than a leap of faith. If you want an honest review of your current visibility and what improvement could mean, request a [free SEO audit](/contact) and we will walk you through the numbers.
+
+If you want the cost side explained plainly, our [SEO services in Lahore](/seo-services-lahore) page breaks down what drives pricing.`,
   },
 ];

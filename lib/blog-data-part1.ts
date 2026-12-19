@@ -58,7 +58,9 @@ Finally, trust how the conversation feels. Do they listen? Do they explain witho
 - [ ] Avoid guaranteed rankings or secret methods
 - [ ] Compare total value, not price alone
 
-If you are comparing providers and want a clear starting point, request a [free SEO audit](/contact) from RankHive. We will review your website and local presence, explain what we find in plain language, and outline sensible next steps with no obligation.`,
+If you are comparing providers and want a clear starting point, request a [free SEO audit](/contact) from RankHive. We will review your website and local presence, explain what we find in plain language, and outline sensible next steps with no obligation.
+
+Before you shortlist anyone, read our complete guide to [SEO services in Lahore](/seo-services-lahore) so you know what good work should include.`,
   },
   {
     id: "2",
@@ -177,7 +179,9 @@ Finally, review your profile insights. See how people found you, what they searc
 - [ ] Answer questions and post genuine updates
 - [ ] Match details across website and other listings
 
-Not sure how your profile compares with competitors nearby? Request a [free SEO audit](/contact) from RankHive and we will review your Google Business Profile and website, then share clear, practical recommendations.`,
+Not sure how your profile compares with competitors nearby? Request a [free SEO audit](/contact) from RankHive and we will review your Google Business Profile and website, then share clear, practical recommendations.
+
+Profile work is one part of the picture; see how it connects with [affordable SEO services in Lahore](/seo-services-lahore) on our dedicated guide.`,
   },
   {
     id: "4",
@@ -236,7 +240,9 @@ Maps visibility also improves when your broader local presence is strong. Combin
 - [ ] Create clear website pages for main services
 - [ ] Review insights monthly and improve descriptions
 
-Want a clear view of why competitors appear above you on Maps? Request a [free SEO audit](/contact) from RankHive and we will review your profile, website, and local listings with practical next steps.`,
+Want a clear view of why competitors appear above you on Maps? Request a [free SEO audit](/contact) from RankHive and we will review your profile, website, and local listings with practical next steps.
+
+For the full picture beyond Maps, our guide to [SEO services in Lahore](/seo-services-lahore) covers website, content and local signals together.`,
   },
   {
     id: "5",
@@ -295,7 +301,9 @@ Finally, measure what matters. Track calls, enquiries, profile views, direction 
 - [ ] Publish helpful content answering customer questions
 - [ ] Track calls, enquiries, and profile actions monthly
 
-Want a local plan tailored to your business and areas? Request a [free SEO audit](/contact) from RankHive and we will review your profile, website, and listings, then outline the most useful next steps.`,
+Want a local plan tailored to your business and areas? Request a [free SEO audit](/contact) from RankHive and we will review your profile, website, and listings, then outline the most useful next steps.
+
+These strategies work best as part of a wider plan — our [local SEO services](/seo-services-lahore) page explains how profile, website and content work fit together.`,
   },
   {
     id: "6",

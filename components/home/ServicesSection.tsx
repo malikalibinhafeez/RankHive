@@ -58,7 +58,11 @@ export default function ServicesSection() {
             Our SEO Services in <span className="gold-text">Lahore</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Our services cover the full path from being found to being chosen. You can start with one service or combine them into a monthly plan.
+            Our services cover the full path from being found to being chosen. You can start with one service or combine them into a monthly plan. See our full guide to{' '}
+            <Link href="/seo-services-lahore" className="text-gold underline underline-offset-4 hover:text-white transition-colors">
+              SEO services in Lahore
+            </Link>{' '}
+            for what is included, what it costs, and how long results take.
           </p>
         </div>
 

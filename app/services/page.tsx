@@ -49,7 +49,10 @@ const servicesGuide: StructuredGuideProps = {
         {
           h3: 'For Lahore businesses and clients abroad',
           body: 'Whether you run a shop in Johar Town, a clinic in DHA, or a company overseas that wants affordable SEO, the process is the same: free audit, clear scope, honest reporting, and support available 24/7.',
-          links: [{ label: 'Get a free SEO audit', href: '/contact' }],
+          links: [
+            { label: 'SEO services in Lahore — full guide', href: '/seo-services-lahore' },
+            { label: 'Get a free SEO audit', href: '/contact' },
+          ],
         },
       ],
     },
