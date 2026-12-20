@@ -60,6 +60,8 @@ Technical SEO is not a one-time job. New pages, plugins, design changes and dele
 - [ ] Make sure the site uses HTTPS everywhere
 - [ ] Review technical health after every major website change
 
+Technical readiness also means AI search can read your site, so [create an llms.txt file](/tools/llms-txt-generator) that tells AI tools what your business does.
+
 Technical problems are fixable, and fixing them often unlocks value from content you already have. If you would like us to review your website and explain the priorities in plain language, request a [free SEO audit](/contact) and we will show you where to start.`,
   },
   {
@@ -188,6 +190,8 @@ Every few months, review which pages bring traffic and enquiries. Update useful 
 - [ ] Link every post to a relevant service page
 - [ ] Publish on a schedule you can maintain
 - [ ] Review and refresh older content regularly
+
+Use our [free meta title checker](/tools/meta-title-description-preview) to preview how each page will look in search results before you publish it.
 
 A clear strategy makes every piece of content earn its place. If you want a content plan built around your services and your customers, request a [free SEO audit](/contact) and we will outline the opportunities we find.
 
@@ -448,6 +452,8 @@ Finish by converting findings into a prioritised list with owners and deadlines.
 - [ ] Review backlink quality and competitor gaps
 - [ ] Turn findings into a prioritised action list
 
+As part of the audit, run your key pages through a [meta title and description length checker](/tools/meta-title-description-preview) to spot titles that will be cut off in results.
+
 A clear audit replaces guesswork with a plan. If you would like a professional review of your website and local presence, request a [free SEO audit](/contact) and we will explain the priorities in plain language.`,
   },
   {
@@ -511,6 +517,8 @@ E-E-A-T is not a trick to apply once. It is the cumulative effect of presenting 
 - [ ] Make contact details and policies easy to find
 - [ ] Earn genuine reviews and respond professionally
 - [ ] Avoid exaggerated claims and invented results
+
+Help AI search understand your expertise with an [llms.txt file generator](/tools/llms-txt-generator) that summarises your business and key pages.
 
 Trust is built in details, and those details also help you rank. If you want us to review how trustworthy your website and profiles look to customers and Google, request a [free SEO audit](/contact) today.`,
   },

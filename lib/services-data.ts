@@ -36,6 +36,8 @@ interface ServiceBlueprint {
   internalHref: string;
   blogLabel: string;
   blogHref: string;
+  toolLabel?: string;
+  toolHref?: string;
   tableRows: [string, string, string][];
   checklistItems: [string, string, string, string];
   faqs: { question: string; answer: string }[];
@@ -86,6 +88,7 @@ function buildServiceGuide(b: ServiceBlueprint): ServiceData {
               body: b.audience,
               links: [
                 { label: b.blogLabel, href: b.blogHref },
+                ...(b.toolLabel && b.toolHref ? [{ label: b.toolLabel, href: b.toolHref }] : []),
                 { label: 'Get a free SEO audit', href: '/contact' },
               ],
             },
@@ -179,6 +182,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/google-maps-ranking',
     blogLabel: 'Google Business Profile optimization guide',
     blogHref: '/blog/google-business-profile-optimization-guide',
+    toolLabel: 'direct Google review link generator',
+    toolHref: '/tools/google-review-link-generator',
     tableRows: [
       ['Profile Setup & Verification', 'Claiming and verifying official ownership', 'New offices and storefronts'],
       ['Full Optimization', 'Categories, services, photos, and description', 'Clinics, agencies, and workshops'],
@@ -220,6 +225,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/citation-building',
     blogLabel: 'How to rank higher on Google Maps',
     blogHref: '/blog/how-to-rank-on-google-maps',
+    toolLabel: 'Google review link generator',
+    toolHref: '/tools/google-review-link-generator',
     tableRows: [
       ['Pin & Address Fix', 'Aligning coordinates and street text', 'Misplaced office listings'],
       ['Relevance Signals', 'Matching website services with map categories', 'Multi-service businesses'],
@@ -302,6 +309,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/technical-seo',
     blogLabel: 'SEO audit checklist for Pakistani businesses',
     blogHref: '/blog/seo-audit-checklist-pakistan',
+    toolLabel: 'llms.txt file generator',
+    toolHref: '/tools/llms-txt-generator',
     tableRows: [
       ['Technical Crawl', 'Broken links, redirects, and index settings', 'Sites losing organic visits'],
       ['Speed & Vitals', 'Image weight, layout shifts, mobile response', 'Slow e-commerce or service pages'],
@@ -343,6 +352,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/seo-audit',
     blogLabel: 'Why technical SEO matters',
     blogHref: '/blog/importance-of-technical-seo',
+    toolLabel: 'llms.txt file generator',
+    toolHref: '/tools/llms-txt-generator',
     tableRows: [
       ['Crawl & Index', 'Clean sitemaps, canonicals, and robots rules', 'Multi-page and Next.js websites'],
       ['Core Web Vitals', 'Image compression and script optimization', 'Media-heavy landing pages'],
@@ -425,6 +436,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/keyword-research',
     blogLabel: 'On-page SEO checklist',
     blogHref: '/blog/on-page-seo-checklist',
+    toolLabel: 'meta title and description length checker',
+    toolHref: '/tools/meta-title-description-preview',
     tableRows: [
       ['Titles & Meta', 'Unique, click-worthy titles and descriptions', 'Every indexable page'],
       ['Heading Structure', 'One H1 with clear H2 and H3 sections', 'Service and guide pages'],
@@ -466,6 +479,8 @@ const blueprints: ServiceBlueprint[] = [
     internalHref: '/services/content-writing-services',
     blogLabel: 'How to build an SEO content strategy',
     blogHref: '/blog/seo-content-strategy-lahore',
+    toolLabel: 'meta title and description length checker',
+    toolHref: '/tools/meta-title-description-preview',
     tableRows: [
       ['Page Refresh', 'Updating titles, answers, and outdated facts', 'Pages stuck on page two'],
       ['Intent Alignment', 'Matching content to what searchers want', 'High-impression, low-click pages'],
