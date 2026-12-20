@@ -1,12 +1,12 @@
 import { createPageMetadata } from '@/lib/metadata';
-import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqSchema, founderSchema } from '@/lib/schema';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import FinalCTA from '@/components/home/FinalCTA';
 import StructuredGuide, { type StructuredGuideProps } from '@/components/seo/StructuredGuide';
 
 export const metadata = createPageMetadata(
   'About RankHive | Affordable SEO Agency in Lahore',
-  'Meet RankHive, an affordable SEO agency in Lahore offering SEO services, website design and content writing for businesses in Pakistan and worldwide.',
+  'Meet Ali Bin Hafeez, founder of RankHive — an affordable SEO agency in Lahore offering SEO services, website design and content writing for businesses in Pakistan and worldwide.',
   '/about',
   ['about rankhive', 'seo agency in lahore', 'affordable seo services', 'seo company in lahore']
 );
@@ -130,6 +130,11 @@ const aboutGuide: StructuredGuideProps = {
   },
   faqs: [
     {
+      question: 'Who runs RankHive?',
+      answer:
+        'RankHive is run by its founder, Ali Bin Hafeez, based in Lahore, Pakistan. He has 2 years of SEO experience, with his strongest background in web design and software development. He works solo on most projects and discusses bigger projects with a team.',
+    },
+    {
       question: 'What does RankHive do?',
       answer:
         'RankHive is an SEO agency in Lahore offering affordable SEO services, website design, and content writing for businesses in Pakistan and worldwide.',
@@ -170,6 +175,10 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(aboutGuide.faqs)) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema()) }}
+      />
 
       <section className="pt-32 pb-12 bg-[#0A0A0A] border-b border-white/5">
         <div className="container-max max-w-4xl">
@@ -179,6 +188,48 @@ export default function AboutPage() {
           <h1 className="heading-lg text-white mb-4">
             About <span className="gold-text">RankHive</span>
           </h1>
+        </div>
+      </section>
+
+
+      <section className="section-padding bg-[#0D0D0D]">
+        <div className="container-max max-w-4xl">
+          <div className="grid gap-10 md:grid-cols-[280px_1fr] items-start">
+            <img
+              src="/ali-bin-hafeez.svg"
+              alt="Ali Bin Hafeez, founder of RankHive"
+              width={480}
+              height={600}
+              className="w-full max-w-[280px] rounded-2xl border border-white/10 object-cover"
+            />
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-gold mb-2">Meet the Founder</p>
+              <h2 className="heading-md text-white mb-4">Ali Bin Hafeez</h2>
+              <p className="text-muted leading-relaxed mb-4">
+                I am Ali Bin Hafeez, the founder of RankHive, based in Lahore, Pakistan. I started RankHive so
+                businesses can get SEO, website design, and content writing services directly from the person who
+                actually does the work — at prices small businesses can afford.
+              </p>
+              <p className="text-muted leading-relaxed mb-4">
+                I have 2 years of experience in SEO, and my strongest background is in web design and software
+                development. That combination matters: I do not just recommend fixes, I understand how websites are
+                built, so technical SEO, speed, and structure problems get solved properly instead of patched over.
+              </p>
+              <p className="text-muted leading-relaxed mb-6">
+                I work solo on most projects, so when you contact RankHive you talk to me directly. On bigger
+                projects I discuss the work with a team before committing, so the scope and timeline stay honest.
+                We are open 24/7 — call or WhatsApp me on{' '}
+                <a href="tel:+923260222584" className="text-gold hover:underline">+92 326 0222584</a>, or start
+                with a free SEO audit.
+              </p>
+              <ul className="grid gap-2 text-sm text-muted sm:grid-cols-2">
+                <li>🔍 SEO — 2 years of experience</li>
+                <li>🎨 Web design — strongest background</li>
+                <li>💻 Software development</li>
+                <li>✍️ Content writing</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

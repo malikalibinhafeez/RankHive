@@ -46,6 +46,13 @@ export function organizationSchema() {
         name: 'Pakistan',
       },
     },
+    founder: {
+      '@type': 'Person',
+      name: 'Ali Bin Hafeez',
+      jobTitle: 'Founder',
+      image: `${siteConfig.url}/ali-bin-hafeez.svg`,
+      url: `${siteConfig.url}/about`,
+    },
     sameAs: Object.values(siteConfig.social),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -179,6 +186,33 @@ export function blogPostingSchema(post: {
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${siteConfig.url}/blog/${post.slug}`,
+    },
+  };
+}
+
+export function founderSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Ali Bin Hafeez',
+    jobTitle: 'Founder of RankHive',
+    description:
+      'Ali Bin Hafeez is the founder of RankHive, an affordable SEO agency in Lahore, Pakistan. He has 2 years of SEO experience, with his strongest background in web design and software development.',
+    image: `${siteConfig.url}/ali-bin-hafeez.svg`,
+    url: `${siteConfig.url}/about`,
+    telephone: siteConfig.phone,
+    email: siteConfig.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lahore',
+      addressRegion: 'Punjab',
+      addressCountry: 'PK',
+    },
+    knowsAbout: ['SEO', 'Local SEO', 'Web Design', 'Software Development', 'Content Writing'],
+    worksFor: {
+      '@type': 'Organization',
+      name: 'RankHive',
+      url: siteConfig.url,
     },
   };
 }
