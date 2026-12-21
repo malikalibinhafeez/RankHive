@@ -35,7 +35,7 @@ export default function PdfToWordPage() {
       sections={[
         {
           heading: 'Convert PDF to word free online converter: how it works',
-          body: 'This convert pdf to word free online converter reads the real text inside your PDF. It then writes that text into a new Word document for you.\n\nThe reading happens in your own browser tab. Your file is never sent to a server. That is the main reason this tool is safe for private documents.\n\nHeadings are guessed from font size. Bigger lines become Word headings. Bullet and numbered lists stay as lists, bold text stays bold, normal lines join into paragraphs, and each PDF page starts a new Word page.\n\nYou get editable text you can rewrite, copy and restyle. You do not get an exact copy of the original design.',
+          body: 'This convert pdf to word free online converter reads the real text inside your PDF. It then writes that text into a new Word document for you.\n\nThe reading happens in your own browser tab. Your file is never sent to a server. That is the main reason this tool is safe for private documents.\n\nHeadings are guessed from font size. Bigger lines become Word headings. Bullet and numbered lists stay as lists, bold text and font sizes stay, normal lines join into paragraphs, and each PDF page starts a new Word page. Simple tables become real Word tables, two-column pages are read in column order, images are carried into the Word file, and repeated page headers and footers move to the Word header and footer.\n\nYou get editable text you can rewrite, copy and restyle. You do not get an exact copy of the original design.',
         },
         {
           heading: 'Why convert pdf to word online for free?',
@@ -47,7 +47,7 @@ export default function PdfToWordPage() {
         },
         {
           heading: 'What this pdf to ms word converter free tool keeps, and what it does not',
-          body: 'This pdf to ms word converter free tool keeps your words, headings, paragraphs and lists. It keeps bold text, page breaks and simple column alignment too, so the structure stays clear.\n\nIt does not keep exact columns or table shapes. Fonts, colours and images are not copied either. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
+          body: 'This pdf to ms word converter free tool keeps your words, headings, paragraphs and lists. It keeps bold text, page breaks and simple column alignment too, so the structure stays clear.\n\nIt does not keep the exact layout. Complex tables, exact fonts and colours are not copied, and some images may move or be skipped. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
         },
         {
           heading: 'How to change a pdf to word for free, step by step',
@@ -85,7 +85,7 @@ export default function PdfToWordPage() {
         {
           question: 'Will the Word file look exactly like the PDF?',
           answer:
-            'No. You get editable text with headings, paragraphs, lists and page breaks. Exact columns, tables, fonts and images are not copied, so check and tidy the file after download.',
+            'No. You get editable text with headings, paragraphs, lists, simple tables, images and page breaks kept as close as possible. Exact layout, complex tables and exact fonts are not copied, so check and tidy the file after download.',
         },
         {
           question: 'Is there a pdf to word converter free download?',

@@ -8,6 +8,7 @@ interface Segment {
   size: number;
   bold: boolean;
   italic: boolean;
+  font: string;
   text: string;
 }
 
@@ -17,8 +18,23 @@ interface Line {
   endX: number;
   size: number;
   pageWidth: number;
+  pageHeight: number;
   segments: Segment[];
   text: string;
+}
+
+interface PdfImage {
+  y: number;
+  widthPt: number;
+  heightPt: number;
+  data: Uint8Array;
+}
+
+interface PageData {
+  lines: Line[];
+  images: PdfImage[];
+  width: number;
+  height: number;
 }
 
 type Status = 'idle' | 'selected' | 'working' | 'ready' | 'error';
@@ -37,6 +53,201 @@ function median(values: number[]): number {
 
 const BULLET = /^([•·▪◦*-])\s+(.*)$/;
 const NUMBERED = /^(\d{1,3})[.)]\s+(.*)$/;
+
+function fontFamily(fontName: string): string {
+  if (/courier|mono|consolas/i.test(fontName)) return 'Consolas';
+  if (/times|georgia|garamond|serif|roman|book/i.test(fontName)) return 'Georgia';
+  return 'Calibri';
+}
+
+/** Split a merged line into two when a wide gutter separates two prose columns. */
+function splitColumns(line: Line): Line[] {
+  for (let i = 1; i < line.segments.length; i++) {
+    const gap = line.segments[i].x - line.segments[i - 1].endX;
+    const leftText = line.segments.slice(0, i).map((s) => s.text).join(' ');
+    const rightText = line.segments.slice(i).map((s) => s.text).join(' ');
+    if (gap > line.pageWidth * 0.04 && leftText.length > 25 && rightText.length > 25) {
+      const mk = (segs: Segment[]): Line => ({
+        ...line,
+        segments: segs,
+        x: segs[0].x,
+        endX: Math.max(...segs.map((s) => s.endX)),
+        text: segs.map((s) => s.text).join(' ').replace(/\s+/g, ' ').trim(),
+      });
+      return [mk(line.segments.slice(0, i)), mk(line.segments.slice(i))];
+    }
+  }
+  return [line];
+}
+
+/** Reading order: full-width lines separate bands; inside a band, left column then right. */
+function orderLines(lines: Line[], pageWidth: number): Line[] {
+  const sorted = [...lines].sort((a, b) => b.y - a.y || a.x - b.x);
+  const split = pageWidth / 2;
+  const left = sorted.filter((l) => l.endX < split - 8);
+  const right = sorted.filter((l) => l.x > split + 8);
+  const full = sorted.filter((l) => !(l.endX < split - 8) && !(l.x > split + 8));
+  if (left.length < 3 || right.length < 3 || full.length > sorted.length * 0.4) return sorted;
+  const out: Line[] = [];
+  let band: Line[] = [];
+  const flushBand = () => {
+    out.push(...band.filter((l) => l.endX < split - 8).sort((a, b) => b.y - a.y));
+    out.push(...band.filter((l) => l.x > split + 8).sort((a, b) => b.y - a.y));
+    band = [];
+  };
+  for (const line of sorted) {
+    if (line.endX < split - 8 || line.x > split + 8) band.push(line);
+    else {
+      flushBand();
+      out.push(line);
+    }
+  }
+  flushBand();
+  return out;
+}
+
+interface Cell {
+  x: number;
+  segments: Segment[];
+  text: string;
+}
+
+function cellsForLine(line: Line): Cell[] {
+  const cells: Cell[] = [];
+  for (const seg of line.segments) {
+    const prev = cells[cells.length - 1];
+    const prevEnd = prev ? prev.segments[prev.segments.length - 1].endX : 0;
+    if (!prev || seg.x - prevEnd > Math.max(16, line.size * 1.5)) {
+      cells.push({ x: seg.x, segments: [seg], text: seg.text });
+    } else {
+      prev.segments.push(seg);
+      prev.text += (seg.x - prevEnd > line.size * 0.18 ? ' ' : '') + seg.text;
+    }
+  }
+  return cells.map((c) => ({ ...c, text: c.text.replace(/\s+/g, ' ').trim() }));
+}
+
+function isTableRow(line: Line, bodySize: number): Cell[] | null {
+  if (line.size >= bodySize * 1.3) return null;
+  if (BULLET.test(line.text) || NUMBERED.test(line.text)) return null;
+  const cells = cellsForLine(line);
+  if (cells.length < 2 || cells.length > 8) return null;
+  if (cells.some((c) => c.text.length > 70)) return null;
+  return cells;
+}
+
+function rowsAlign(a: Cell[], b: Cell[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every((cell, i) => Math.abs(cell.x - b[i].x) < 14);
+}
+
+type Matrix = [number, number, number, number, number, number];
+const multiply = (m: Matrix, n: Matrix): Matrix => [
+  m[0] * n[0] + m[1] * n[2],
+  m[0] * n[1] + m[1] * n[3],
+  m[2] * n[0] + m[3] * n[2],
+  m[2] * n[1] + m[3] * n[3],
+  m[4] * n[0] + m[5] * n[2] + n[4],
+  m[4] * n[1] + m[5] * n[3] + n[5],
+];
+
+async function imageToPng(img: any): Promise<Uint8Array | null> {
+  try {
+    const w = img.width as number;
+    const h = img.height as number;
+    if (!w || !h) return null;
+    const scale = Math.min(1, 1200 / Math.max(w, h));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    if (img.bitmap) {
+      ctx.drawImage(img.bitmap, 0, 0, canvas.width, canvas.height);
+    } else if (img.data) {
+      const full = document.createElement('canvas');
+      full.width = w;
+      full.height = h;
+      const fctx = full.getContext('2d');
+      if (!fctx) return null;
+      const imageData = fctx.createImageData(w, h);
+      const src: Uint8ClampedArray = img.data;
+      const kind = img.kind as number; // 1 gray 1bpp, 2 RGB 24bpp, 3 RGBA 32bpp
+      for (let i = 0; i < w * h; i++) {
+        const o = i * 4;
+        if (kind === 3) {
+          imageData.data[o] = src[o];
+          imageData.data[o + 1] = src[o + 1];
+          imageData.data[o + 2] = src[o + 2];
+          imageData.data[o + 3] = src[o + 3];
+        } else if (kind === 2) {
+          imageData.data[o] = src[i * 3];
+          imageData.data[o + 1] = src[i * 3 + 1];
+          imageData.data[o + 2] = src[i * 3 + 2];
+          imageData.data[o + 3] = 255;
+        } else {
+          const byte = src[Math.floor(i / 8)] || 0;
+          const bit = (byte >> (7 - (i % 8))) & 1;
+          const v = bit ? 255 : 0;
+          imageData.data[o] = v;
+          imageData.data[o + 1] = v;
+          imageData.data[o + 2] = v;
+          imageData.data[o + 3] = 255;
+        }
+      }
+      fctx.putImageData(imageData, 0, 0);
+      ctx.drawImage(full, 0, 0, canvas.width, canvas.height);
+    } else return null;
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) return null;
+    return new Uint8Array(await blob.arrayBuffer());
+  } catch {
+    return null;
+  }
+}
+
+async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeight: number): Promise<PdfImage[]> {
+  const images: PdfImage[] = [];
+  try {
+    const ops = await page.getOperatorList();
+    const OPS = pdfjs.OPS;
+    let ctm: Matrix = [1, 0, 0, 1, 0, 0];
+    const stack: Matrix[] = [];
+    for (let i = 0; i < ops.fnArray.length && images.length < 20; i++) {
+      const fn = ops.fnArray[i];
+      const args = ops.argsArray[i];
+      if (fn === OPS.save) stack.push([...ctm] as Matrix);
+      else if (fn === OPS.restore) ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
+      else if (fn === OPS.transform) ctm = multiply(args as Matrix, ctm);
+      else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
+        const widthPt = Math.hypot(ctm[0], ctm[1]);
+        const heightPt = Math.hypot(ctm[2], ctm[3]);
+        if (widthPt < 36 || heightPt < 24) continue;
+        if (widthPt > pageWidth * 0.92 && heightPt > pageHeight * 0.92) continue; // page background/scan
+        let img: any = null;
+        if (fn === OPS.paintInlineImageXObject) img = args[0];
+        else {
+          img = await new Promise((resolve) => {
+            try {
+              page.objs.get(args[0], resolve);
+            } catch {
+              resolve(null);
+            }
+          });
+        }
+        if (!img) continue;
+        const data = await imageToPng(img);
+        if (!data) continue;
+        const maxW = pageWidth - 96;
+        const scale = Math.min(1, maxW / widthPt);
+        images.push({ y: ctm[5] + heightPt, widthPt: widthPt * scale, heightPt: heightPt * scale, data });
+      }
+    }
+  } catch {
+    // Images are best-effort; text conversion continues without them.
+  }
+  return images.sort((a, b) => b.y - a.y);
+}
 
 export default function PdfToWordTool() {
   const [status, setStatus] = useState<Status>('idle');
@@ -84,14 +295,16 @@ export default function PdfToWordTool() {
       const data = new Uint8Array(await file.arrayBuffer());
       const pdf = await pdfjs.getDocument({ data }).promise;
 
-      const pages: Line[][] = [];
+      const pages: PageData[] = [];
       const allSizes: number[] = [];
       let totalChars = 0;
 
       for (let p = 1; p <= pdf.numPages; p++) {
         setMessage(`Reading page ${p} of ${pdf.numPages} in your browser. Nothing is uploaded.`);
         const page = await pdf.getPage(p);
-        const pageWidth = page.getViewport({ scale: 1 }).width;
+        const viewport = page.getViewport({ scale: 1 });
+        const pageWidth = viewport.width;
+        const pageHeight = viewport.height;
         const content = await page.getTextContent();
         const items = content.items
           .filter((it: any) => typeof it.str === 'string' && it.str.trim())
@@ -104,6 +317,7 @@ export default function PdfToWordTool() {
               size: Math.abs(it.transform[3]) || it.height || 11,
               bold: /bold|black|heavy|semibold/i.test(fontName),
               italic: /italic|oblique/i.test(fontName),
+              font: fontFamily(fontName),
               str: it.str as string,
             };
           })
@@ -111,25 +325,26 @@ export default function PdfToWordTool() {
         items.forEach((it) => allSizes.push(it.size));
         totalChars += items.reduce((sum, it) => sum + it.str.length, 0);
 
-        const lines: Line[] = [];
+        const rawLines: Line[] = [];
         for (const it of items) {
-          const line = lines.find((l) => Math.abs(l.y - it.y) < Math.max(2, it.size * 0.4));
+          const line = rawLines.find((l) => Math.abs(l.y - it.y) < Math.max(2, it.size * 0.4));
           const segment: Segment = {
             x: it.x,
             endX: it.x + it.width,
             size: it.size,
             bold: it.bold,
             italic: it.italic,
+            font: it.font,
             text: it.str,
           };
           if (line) {
             line.segments.push(segment);
             line.size = Math.max(line.size, it.size);
           } else {
-            lines.push({ y: it.y, x: it.x, endX: segment.endX, size: it.size, pageWidth, segments: [segment], text: '' });
+            rawLines.push({ y: it.y, x: it.x, endX: segment.endX, size: it.size, pageWidth, pageHeight, segments: [segment], text: '' });
           }
         }
-        for (const line of lines) {
+        for (const line of rawLines) {
           line.segments.sort((a, b) => a.x - b.x);
           line.x = line.segments[0].x;
           line.endX = Math.max(...line.segments.map((s) => s.endX));
@@ -144,7 +359,12 @@ export default function PdfToWordTool() {
             .replace(/[ ]+/g, ' ')
             .trim();
         }
-        pages.push(lines.filter((l) => l.text).sort((a, b) => b.y - a.y));
+        const lines = orderLines(
+          rawLines.filter((l) => l.text).flatMap(splitColumns),
+          pageWidth
+        );
+        const images = await extractImages(pdfjs, page, pageWidth, pageHeight);
+        pages.push({ lines, images, width: pageWidth, height: pageHeight });
       }
 
       if (totalChars < 20) {
@@ -156,45 +376,103 @@ export default function PdfToWordTool() {
       }
 
       const bodySize = median(allSizes.filter((s) => s > 0));
+
+      // Repeated header/footer lines across pages move to Word header/footer.
+      const norm = (t: string) => t.replace(/\d+/g, '#').trim().toLowerCase();
+      const edgeCounts = new Map<string, number>();
+      if (pages.length >= 2) {
+        for (const pg of pages) {
+          const seen = new Set<string>();
+          for (const l of pg.lines) {
+            if (l.y > pg.height - 64 || l.y < 64) seen.add(norm(l.text));
+          }
+          seen.forEach((k) => edgeCounts.set(k, (edgeCounts.get(k) || 0) + 1));
+        }
+      }
+      const repeated = new Set(
+        Array.from(edgeCounts.entries()).filter(([, n]) => n >= Math.max(2, Math.ceil(pages.length / 2))).map(([k]) => k)
+      );
+      let headerText = '';
+      let footerText = '';
+      for (const pg of pages) {
+        pg.lines = pg.lines.filter((l) => {
+          const isEdge = l.y > pg.height - 64 || l.y < 64;
+          if (isEdge && repeated.has(norm(l.text))) {
+            if (l.y > pg.height - 64 && !headerText) headerText = l.text.replace(/\s*\d+\s*$/, '').trim();
+            if (l.y < 64 && !footerText) footerText = l.text.replace(/\s*\d+\s*$/, '').trim();
+            return false;
+          }
+          return true;
+        });
+      }
+
       const {
         AlignmentType,
+        BorderStyle,
         Document,
+        Footer,
+        Header,
         HeadingLevel,
+        ImageRun,
         LevelFormat,
         Packer,
         Paragraph,
-        Tab,
-        TabStopType,
+        ShadingType,
+        Table,
+        TableCell,
+        TableRow,
         TextRun,
+        WidthType,
       } = await import('docx');
 
-      const runsFor = (line: Line, overrideText?: string, columnMode = false) => {
+      const runForSegment = (s: Segment, text: string, forceBold = false) =>
+        new TextRun({
+          text,
+          bold: s.bold || forceBold,
+          italics: s.italic,
+          font: s.font,
+          size: Math.max(16, Math.min(72, Math.round(s.size * 2))),
+        });
+
+      const runsFor = (line: Line, overrideText?: string) => {
         if (overrideText !== undefined) {
           const first = line.segments[0];
-          return [new TextRun({ text: overrideText, bold: first?.bold, italics: first?.italic })];
+          return first ? [runForSegment(first, overrideText)] : [new TextRun(overrideText)];
         }
         const runs: any[] = [];
         line.segments.forEach((s, i) => {
           let text = s.text;
           if (i > 0) {
             const gap = s.x - line.segments[i - 1].endX;
-            if (columnMode || gap > line.size * 2.2) runs.push(new TextRun({ children: [new Tab()] }));
-            else if (gap > line.size * 0.18 && !text.startsWith(' ')) text = ' ' + text;
+            if (gap > line.size * 0.18 && !text.startsWith(' ')) text = ' ' + text;
           }
-          runs.push(new TextRun({ text, bold: s.bold, italics: s.italic }));
+          runs.push(runForSegment(s, text));
         });
         return runs;
       };
 
-      const children: any[] = [];
+      const cellRuns = (cell: Cell, forceBold = false) =>
+        cell.segments.map((s, i) => {
+          let text = s.text;
+          if (i > 0) {
+            const gap = s.x - cell.segments[i - 1].endX;
+            if (gap > s.size * 0.18 && !text.startsWith(' ')) text = ' ' + text;
+          }
+          return runForSegment(s, text, forceBold);
+        });
 
-      pages.forEach((lines, pageIndex) => {
-        if (pageIndex > 0) {
-          children.push(new Paragraph({ children: [new TextRun({ break: 1 })] }));
-        }
-        const leftMargin = lines.length ? Math.min(...lines.map((l) => l.x)) : 0;
-        let prevY: number | null = null;
+      const children: any[] = [];
+      const leftMargins = pages.flatMap((pg) => (pg.lines.length ? [Math.min(...pg.lines.map((l) => l.x))] : []));
+      const docLeftMargin = leftMargins.length ? median(leftMargins) : 72;
+
+      pages.forEach((pg, pageIndex) => {
+        if (pageIndex > 0) children.push(new Paragraph({ children: [new TextRun({ break: 1 })] }));
+        const lines = pg.lines;
+        const leftMargin = lines.length ? Math.min(...lines.map((l) => l.x)) : docLeftMargin;
+        const rightMargin = lines.length ? Math.max(...lines.map((l) => l.endX)) : pg.width - 72;
+        const images = [...pg.images];
         let buffer: Line[] = [];
+        let prevY: number | null = null;
 
         const flush = () => {
           if (!buffer.length) return;
@@ -206,26 +484,112 @@ export default function PdfToWordTool() {
           const first = buffer[0];
           const centered =
             buffer.length === 1 &&
-            first.x > first.pageWidth * 0.18 &&
-            Math.abs(first.x - (first.pageWidth - first.endX)) < first.pageWidth * 0.08;
+            first.x > pg.width * 0.18 &&
+            Math.abs(first.x - (pg.width - first.endX)) < pg.width * 0.08;
+          const rightAligned =
+            buffer.length === 1 && !centered && first.x > pg.width * 0.45 && Math.abs(first.endX - rightMargin) < 12;
+          const justified = buffer.length > 2 && buffer.slice(0, -1).every((l) => l.endX > rightMargin - bodySize * 3);
+          const firstLineIndent =
+            buffer.length > 1 && first.x - leftMargin > bodySize * 0.8 && first.x - leftMargin < bodySize * 4
+              ? Math.round((first.x - leftMargin) * 20)
+              : undefined;
+          const blockIndent =
+            first.x - leftMargin >= bodySize * 4 ? Math.round((first.x - leftMargin) * 20) : undefined;
           children.push(
             new Paragraph({
               children: runs,
-              alignment: centered ? AlignmentType.CENTER : undefined,
-              indent: first.x - leftMargin > bodySize * 2 ? { left: Math.round((first.x - leftMargin) * 20) } : undefined,
+              alignment: centered
+                ? AlignmentType.CENTER
+                : rightAligned
+                  ? AlignmentType.RIGHT
+                  : justified
+                    ? AlignmentType.JUSTIFIED
+                    : undefined,
+              indent: blockIndent || firstLineIndent ? { left: blockIndent, firstLine: firstLineIndent } : undefined,
               spacing: { after: 160, line: 300 },
             })
           );
           buffer = [];
         };
 
-        for (const line of lines) {
+        const insertImagesBefore = (y: number) => {
+          while (images.length && images[0].y >= y) {
+            const img = images.shift()!;
+            flush();
+            children.push(
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 120, after: 160 },
+                children: [
+                  new ImageRun({
+                    type: 'png',
+                    data: img.data,
+                    transformation: {
+                      width: Math.round(img.widthPt * 1.333),
+                      height: Math.round(img.heightPt * 1.333),
+                    },
+                  } as any),
+                ],
+              })
+            );
+          }
+        };
+
+        for (let idx = 0; idx < lines.length; idx++) {
+          const line = lines[idx];
+          insertImagesBefore(line.y);
           const gap = prevY === null ? 0 : prevY - line.y;
           const bullet = line.text.match(BULLET);
           const numbered = line.text.match(NUMBERED);
           const isHeading = line.size >= bodySize * 1.3 && line.text.length < 140 && !bullet && !numbered;
-          const bigGaps = line.segments.slice(1).filter((seg, i) => seg.x - line.segments[i].endX > line.size * 0.8).length;
-          const hasColumns = line.text.includes('\t') || (line.segments.length >= 3 && bigGaps >= 1);
+
+          // Table detection: 2+ aligned rows with the same cell count.
+          const rowCells = !isHeading ? isTableRow(line, bodySize) : null;
+          if (rowCells) {
+            const tableRows: Cell[][] = [rowCells];
+            let j = idx + 1;
+            while (j < lines.length) {
+              const next = isTableRow(lines[j], bodySize);
+              if (!next || !rowsAlign(rowCells, next)) break;
+              if (line.y - lines[j].y > bodySize * 4 * tableRows.length + bodySize * 4) break;
+              tableRows.push(next);
+              j++;
+            }
+            if (tableRows.length >= 2) {
+              flush();
+              const border = { style: BorderStyle.SINGLE, size: 4, color: 'B0B0B0' };
+              const headerBold = tableRows[0].every((c) => c.segments.some((s) => s.bold));
+              children.push(
+                new Table({
+                  width: { size: 100, type: WidthType.PERCENTAGE },
+                  borders: { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border },
+                  rows: tableRows.map(
+                    (row, r) =>
+                      new TableRow({
+                        tableHeader: r === 0,
+                        children: row.map(
+                          (cell) =>
+                            new TableCell({
+                              shading: r === 0 && headerBold ? { type: ShadingType.CLEAR, fill: 'F2F2F2' } : undefined,
+                              margins: { top: 40, bottom: 40, left: 90, right: 90 },
+                              children: [
+                                new Paragraph({
+                                  children: cellRuns(cell, r === 0 && headerBold),
+                                  spacing: { after: 40, line: 276 },
+                                }),
+                              ],
+                            })
+                        ),
+                      })
+                  ),
+                })
+              );
+              children.push(new Paragraph({ spacing: { after: 80 }, children: [] }));
+              prevY = lines[j - 1].y;
+              idx = j - 1;
+              continue;
+            }
+          }
 
           if (isHeading) {
             flush();
@@ -233,6 +597,10 @@ export default function PdfToWordTool() {
               new Paragraph({
                 heading: line.size >= bodySize * 1.7 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2,
                 children: runsFor(line),
+                alignment:
+                  Math.abs(line.x - (pg.width - line.endX)) < pg.width * 0.08 && line.x > pg.width * 0.18
+                    ? AlignmentType.CENTER
+                    : undefined,
                 spacing: { before: 240, after: 120 },
               })
             );
@@ -248,18 +616,6 @@ export default function PdfToWordTool() {
                 spacing: { after: 80 },
               })
             );
-          } else if (hasColumns) {
-            flush();
-            children.push(
-              new Paragraph({
-                children: runsFor(line, undefined, true),
-                tabStops: line.segments.slice(1).map((s) => ({
-                  type: TabStopType.LEFT,
-                  position: Math.max(0, Math.round((s.x - leftMargin) * 20)),
-                })),
-                spacing: { after: 60 },
-              })
-            );
           } else {
             const prev = buffer[buffer.length - 1];
             const sameBlock =
@@ -272,9 +628,11 @@ export default function PdfToWordTool() {
           }
           prevY = line.y;
         }
+        insertImagesBefore(-Infinity);
         flush();
       });
 
+      const firstPage = pages[0];
       const doc = new Document({
         numbering: {
           config: [
@@ -291,7 +649,31 @@ export default function PdfToWordTool() {
             },
           ],
         },
-        sections: [{ children }],
+        sections: [
+          {
+            properties: {
+              page: {
+                size: {
+                  width: Math.round((firstPage?.width || 612) * 20),
+                  height: Math.round((firstPage?.height || 792) * 20),
+                },
+                margin: {
+                  top: 720,
+                  bottom: 720,
+                  left: Math.max(540, Math.min(1440, Math.round(docLeftMargin * 20))),
+                  right: Math.max(540, Math.min(1440, Math.round(docLeftMargin * 20))),
+                },
+              },
+            },
+            headers: headerText
+              ? { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: headerText, size: 18, color: '666666' })] })] }) }
+              : undefined,
+            footers: footerText
+              ? { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: footerText, size: 18, color: '666666' })] })] }) }
+              : undefined,
+            children,
+          },
+        ],
       });
       const blob = await Packer.toBlob(doc);
       const outName = file.name.replace(/\.pdf$/i, '') + '.docx';
@@ -393,10 +775,11 @@ export default function PdfToWordTool() {
       {status === 'selected' && <p className="text-muted text-sm mt-4">{message}</p>}
       {status === 'error' && <p className="text-sm mt-4 text-red-400">{message}</p>}
       <p className="text-muted text-sm mt-4 leading-relaxed">
-        This tool keeps your document structure as close as it can: headings, paragraphs, bullet and
-        numbered lists, bold text, page breaks and simple column alignment. Honest limit: exact
-        columns, complex tables, fonts and images are not copied, and scanned pages need OCR, which
-        is not included. Check the Word file after download and tidy anything that moved.
+        This tool keeps your structure as close as it can: headings, paragraphs, lists, bold text,
+        font sizes, simple tables as real Word tables, two-column reading order, images, repeated
+        headers and footers, and page breaks. Honest limit: exact layout, complex tables, exact
+        fonts and colours are not copied, and scanned pages need OCR, which is not included. Check
+        the Word file after download and tidy anything that moved.
       </p>
     </div>
   );
