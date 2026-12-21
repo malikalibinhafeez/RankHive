@@ -27,15 +27,15 @@ export default function PdfToWordPage() {
       description="PDF to word free converter. Convert PDF to Word online for free in your browser, with no upload, no sign-up and no watermark."
       howTo={[
         'Click the box above, or drag your PDF file onto it.',
-        'Wait a few seconds while your browser reads the text. Nothing is uploaded.',
-        'Your editable Word file downloads on its own when it is ready.',
+        'Press Convert to Word and wait a few seconds while your browser reads the text. Nothing is uploaded.',
+        'When the file is ready, press Download Word file. Nothing downloads until you press it.',
         'Open the DOCX in Word or Google Docs and check the layout.',
         'Fix any headings or spacing that moved, then save your copy.',
       ]}
       sections={[
         {
           heading: 'Convert PDF to word free online converter: how it works',
-          body: 'This convert pdf to word free online converter reads the real text inside your PDF. It then writes that text into a new Word document for you.\n\nThe reading happens in your own browser tab. Your file is never sent to a server. That is the main reason this tool is safe for private documents.\n\nHeadings are guessed from font size. Bigger lines become Word headings. Normal lines join into paragraphs, and each PDF page starts a new Word page.\n\nYou get editable text you can rewrite, copy and restyle. You do not get an exact copy of the original design.',
+          body: 'This convert pdf to word free online converter reads the real text inside your PDF. It then writes that text into a new Word document for you.\n\nThe reading happens in your own browser tab. Your file is never sent to a server. That is the main reason this tool is safe for private documents.\n\nHeadings are guessed from font size. Bigger lines become Word headings. Bullet and numbered lists stay as lists, bold text stays bold, normal lines join into paragraphs, and each PDF page starts a new Word page.\n\nYou get editable text you can rewrite, copy and restyle. You do not get an exact copy of the original design.',
         },
         {
           heading: 'Why convert pdf to word online for free?',
@@ -47,7 +47,7 @@ export default function PdfToWordPage() {
         },
         {
           heading: 'What this pdf to ms word converter free tool keeps, and what it does not',
-          body: 'This pdf to ms word converter free tool keeps your words, headings and paragraphs. It keeps page breaks too, so the order stays clear.\n\nIt does not keep exact columns or table shapes. Fonts, colours and images are not copied either. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
+          body: 'This pdf to ms word converter free tool keeps your words, headings, paragraphs and lists. It keeps bold text, page breaks and simple column alignment too, so the structure stays clear.\n\nIt does not keep exact columns or table shapes. Fonts, colours and images are not copied either. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
         },
         {
           heading: 'How to change a pdf to word for free, step by step',
@@ -55,7 +55,7 @@ export default function PdfToWordPage() {
         },
         {
           heading: 'Convert pdf to word doc for free on phone or computer',
-          body: 'You can convert pdf to word doc for free on a phone, tablet or computer. The tool runs in modern browsers like Chrome, Edge, Safari and Firefox.\n\nOn a phone, tap the box and pick the PDF from your files. The DOCX downloads to your usual download folder. Open it with the Word app or Google Docs.\n\nThere is no file count limit set by us. Your browser memory is the real limit. Short and medium documents convert without trouble.\n\nWhile you are here, our other [free tools](https://rankhive.website/products) run in the browser too. The [meta title checker](https://rankhive.website/tools/meta-title-description-preview) helps before you publish a page.',
+          body: 'You can convert pdf to word doc for free on a phone, tablet or computer. The tool runs in modern browsers like Chrome, Edge, Safari and Firefox.\n\nOn a phone, tap the box and pick the PDF from your files. Press Download Word file and the DOCX saves to your usual download folder. Open it with the Word app or Google Docs.\n\nThere is no file count limit set by us. Your browser memory is the real limit. Short and medium documents convert without trouble.\n\nWhile you are here, our other [free tools](https://rankhive.website/products) run in the browser too. The [meta title checker](https://rankhive.website/tools/meta-title-description-preview) helps before you publish a page.',
         },
         {
           heading: 'Tips for a cleaner Word file',
@@ -70,7 +70,7 @@ export default function PdfToWordPage() {
         {
           question: 'Is this pdf to word free converter really free?',
           answer:
-            'Yes. It is free with no sign-up, no watermark and no trial. Your file converts in your browser and the DOCX downloads straight away.',
+            'Yes. It is free with no sign-up, no watermark and no trial. Your file converts in your browser, then you press Download Word file to save the DOCX.',
         },
         {
           question: 'Is my PDF uploaded to a server?',
@@ -85,7 +85,7 @@ export default function PdfToWordPage() {
         {
           question: 'Will the Word file look exactly like the PDF?',
           answer:
-            'No. You get editable text with headings, paragraphs and page breaks. Exact columns, tables, fonts and images are not copied, so check and tidy the file after download.',
+            'No. You get editable text with headings, paragraphs, lists and page breaks. Exact columns, tables, fonts and images are not copied, so check and tidy the file after download.',
         },
         {
           question: 'Is there a pdf to word converter free download?',
