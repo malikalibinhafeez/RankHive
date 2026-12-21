@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools/meta-title-description-preview',
     '/tools/llms-txt-generator',
     '/tools/google-review-link-generator',
+    '/tools/pdf-to-word-converter',
     '/blog',
     '/contact',
     '/privacy-policy',

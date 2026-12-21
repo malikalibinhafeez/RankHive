@@ -3,11 +3,11 @@ import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbSchema } from '@/lib/schema';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import FinalCTA from '@/components/home/FinalCTA';
-import { ArrowRight, Bike, FileText, Star, Type } from 'lucide-react';
+import { ArrowRight, Bike, FileText, FileType, Star, Type } from 'lucide-react';
 
 export const metadata = createPageMetadata(
   'Products by RankHive | Free Tools by RankHive',
-  'Free products built by RankHive: the RideDistance rider app plus free SEO tools for meta length checks, llms.txt files and Google review links.',
+  'Free products built by RankHive: the RideDistance rider app plus free tools for PDF to Word conversion, meta length checks, llms.txt files and Google review links.',
   '/products',
   ['rankhive products', 'ridedistance app', 'free rider app pakistan']
 );
@@ -36,6 +36,14 @@ const products = [
     icon: FileText,
     description:
       'Create llms.txt online free, with no sign-up. Add your key pages, then copy or download the file for AI tools to read.',
+  },
+  {
+    name: 'PDF to Word Free Converter',
+    href: '/tools/pdf-to-word-converter',
+    badge: 'Free tool',
+    icon: FileType,
+    description:
+      'Convert PDF to Word online for free, right in your browser. No upload, no sign-up, no watermark. Download an editable DOCX file in seconds.',
   },
   {
     name: 'Direct Google Review Link Generator',
