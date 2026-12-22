@@ -31,6 +31,7 @@
 - [Meta Title and Description Length Checker](https://rankhive.website/tools/meta-title-description-preview)
 - [llms.txt File Generator](https://rankhive.website/tools/llms-txt-generator)
 - [Direct Google Review Link Generator](https://rankhive.website/tools/google-review-link-generator)
+- [PDF to Word Free](https://rankhive.website/tools/pdf-to-word-free): Convert PDF to Word online for free in your browser, no upload
 - [RideDistance App](https://rankhive.website/products/ridedistance): Free Android app for inDrive riders in Pakistan
 
 ## Contact

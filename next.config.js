@@ -23,6 +23,12 @@ const nextConfig = {
         permanent: true,
         destination: 'https://rankhive.website/:path*',
       },
+      // Old PDF tool slug → keyword slug
+      {
+        source: '/tools/pdf-to-word-converter',
+        permanent: true,
+        destination: '/tools/pdf-to-word-free',
+      },
       // Old tools hub → products
       {
         source: '/tools',

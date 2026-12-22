@@ -39,7 +39,7 @@ const products = [
   },
   {
     name: 'PDF to Word Free Converter',
-    href: '/tools/pdf-to-word-converter',
+    href: '/tools/pdf-to-word-free',
     badge: 'Free tool',
     icon: FileType,
     description:

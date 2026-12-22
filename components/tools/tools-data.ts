@@ -15,7 +15,7 @@ export const tools = [
     short: 'Turn your Google Place ID into a one-tap writereview link customers can open fast.',
   },
   {
-    slug: 'pdf-to-word-converter',
+    slug: 'pdf-to-word-free',
     name: 'PDF to Word Free Converter',
     short: 'Convert PDF to Word online for free in your browser. No upload, no sign-up, editable DOCX download.',
   },
