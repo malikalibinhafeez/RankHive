@@ -73,10 +73,26 @@ interface Props {
   faqs: ToolFaq[];
   howTo: string[];
   sections?: ToolSection[];
+  privacyNote?: string;
+  moreToolsHeading?: string;
+  applicationCategory?: string;
   children: React.ReactNode;
 }
 
-export default function ToolPageShell({ slug, name, h1, intro, description, faqs, howTo, sections = [], children }: Props) {
+export default function ToolPageShell({
+  slug,
+  name,
+  h1,
+  intro,
+  description,
+  faqs,
+  howTo,
+  sections = [],
+  privacyNote = 'Free tool by RankHive. Everything runs in your browser — nothing you type is sent or stored anywhere.',
+  moreToolsHeading = 'More free SEO tools',
+  applicationCategory = 'BusinessApplication',
+  children,
+}: Props) {
   const breadcrumbs = [
     { name: 'Products', href: '/products' },
     { name, href: `/tools/${slug}` },
@@ -87,10 +103,24 @@ export default function ToolPageShell({ slug, name, h1, intro, description, faqs
     name,
     description,
     url: `https://rankhive.website/tools/${slug}`,
-    applicationCategory: 'BusinessApplication',
+    applicationCategory,
+    browserRequirements: 'Requires JavaScript. Runs locally in your browser.',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     provider: { '@type': 'Organization', name: 'RankHive', url: 'https://rankhive.website' },
+  };
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `How to use ${name}`,
+    description,
+    step: howTo.map((text, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: `Step ${index + 1}`,
+      text,
+      url: `https://rankhive.website/tools/${slug}#how-to-use`,
+    })),
   };
   const others = tools.filter((t) => t.slug !== slug);
   return (
@@ -98,12 +128,13 @@ export default function ToolPageShell({ slug, name, h1, intro, description, faqs
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <section className="pt-32 pb-12 bg-[#0A0A0A] border-b border-white/5">
         <div className="container-max max-w-5xl">
           <div className="mb-6"><Breadcrumb items={breadcrumbs} /></div>
           <h1 className="heading-lg text-white mb-4">{h1}</h1>
           <p className="text-muted leading-relaxed max-w-3xl">{intro}</p>
-          <p className="text-muted text-sm mt-3">Free tool by RankHive. Everything runs in your browser — nothing you type is sent or stored anywhere.</p>
+          <p className="text-muted text-sm mt-3">{privacyNote}</p>
         </div>
       </section>
       <section className="section-padding bg-[#0D0D0D]">
@@ -111,7 +142,7 @@ export default function ToolPageShell({ slug, name, h1, intro, description, faqs
           {children}
           <div className="mt-14 grid md:grid-cols-2 gap-10">
             <div>
-              <h2 className="text-2xl font-bold text-white mb-4">How to use this tool</h2>
+              <h2 id="how-to-use" className="text-2xl font-bold text-white mb-4">How to use this tool</h2>
               <ol className="list-decimal pl-6 space-y-2 text-muted leading-relaxed">
                 {howTo.map((step) => (
                   <li key={step}>{step}</li>
@@ -119,7 +150,7 @@ export default function ToolPageShell({ slug, name, h1, intro, description, faqs
               </ol>
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white mb-4">More free SEO tools</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">{moreToolsHeading}</h2>
               <ul className="space-y-3">
                 {others.map((t) => (
                   <li key={t.slug}>

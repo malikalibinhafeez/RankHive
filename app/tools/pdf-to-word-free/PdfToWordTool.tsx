@@ -12,6 +12,9 @@ interface Segment {
   text: string;
   color?: string;
   underline?: boolean;
+  strike?: boolean;
+  linkUrl?: string;
+  y?: number;
 }
 
 interface Line {
@@ -46,6 +49,13 @@ interface ReadyFile {
   url: string;
   outName: string;
   pages: number;
+  text: string;
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 function median(values: number[]): number {
@@ -421,6 +431,9 @@ export default function PdfToWordTool() {
   const [file, setFile] = useState<File | null>(null);
   const [ready, setReady] = useState<ReadyFile | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [pageCount, setPageCount] = useState<number | null>(null);
+  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
+  const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const readyRef = useRef<ReadyFile | null>(null);
 
@@ -435,9 +448,12 @@ export default function PdfToWordTool() {
     []
   );
 
-  function chooseFile(picked: File) {
+  async function chooseFile(picked: File) {
     if (ready) URL.revokeObjectURL(ready.url);
     setReady(null);
+    setPageCount(null);
+    setProgress(null);
+    setCopied(false);
     if (!/\.pdf$/i.test(picked.name) && picked.type !== 'application/pdf') {
       setFile(null);
       setStatus('error');
@@ -447,12 +463,24 @@ export default function PdfToWordTool() {
     setFile(picked);
     setStatus('selected');
     setMessage('PDF selected. Press Convert to Word when you are ready.');
+    try {
+      const pdfjs = await import('pdfjs-dist');
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      const data = new Uint8Array(await picked.arrayBuffer());
+      const pdf = await pdfjs.getDocument({ data }).promise;
+      setPageCount(pdf.numPages);
+      await pdf.destroy();
+    } catch {
+      setPageCount(null);
+    }
   }
 
   async function convert() {
     if (!file) return;
     if (ready) URL.revokeObjectURL(ready.url);
     setReady(null);
+    setCopied(false);
+    setProgress(null);
     setStatus('working');
     setMessage('Reading your PDF in your browser. Nothing is uploaded.');
     try {
@@ -465,7 +493,9 @@ export default function PdfToWordTool() {
       const allSizes: number[] = [];
       let totalChars = 0;
 
+      setPageCount(pdf.numPages);
       for (let p = 1; p <= pdf.numPages; p++) {
+        setProgress({ current: p, total: pdf.numPages });
         setMessage(`Reading page ${p} of ${pdf.numPages} in your browser. Nothing is uploaded.`);
         const page = await pdf.getPage(p);
         const viewport = page.getViewport({ scale: 1 });
@@ -497,6 +527,33 @@ export default function PdfToWordTool() {
         );
         const vt = viewport.transform as Matrix;
         const graphics = await parsePageGraphics(pdfjs, page, vt, pageHeight);
+        const linkRects: { url: string; x1: number; x2: number; y1: number; y2: number }[] = [];
+        try {
+          const annotations = await page.getAnnotations();
+          for (const annotation of annotations) {
+            const url = annotation?.url || annotation?.unsafeUrl;
+            if (annotation?.subtype !== 'Link' || !url || !Array.isArray(annotation.rect)) continue;
+            const [rx1, ry1, rx2, ry2] = annotation.rect;
+            const corners = [
+              [rx1, ry1],
+              [rx1, ry2],
+              [rx2, ry1],
+              [rx2, ry2],
+            ].map(([x, y]) => ({
+              x: vt[0] * x + vt[2] * y + vt[4],
+              y: vt[1] * x + vt[3] * y + vt[5],
+            }));
+            linkRects.push({
+              url: String(url),
+              x1: Math.min(...corners.map((c) => c.x)),
+              x2: Math.max(...corners.map((c) => c.x)),
+              y1: pageHeight - Math.max(...corners.map((c) => c.y)),
+              y2: pageHeight - Math.min(...corners.map((c) => c.y)),
+            });
+          }
+        } catch {
+          // Link annotations are best-effort.
+        }
         // Match operator-list text runs (with fill colour) to text items in
         // drawing order; one item can contain several coloured sub-runs.
         const runQueue = [...graphics.runs];
@@ -571,13 +628,19 @@ export default function PdfToWordTool() {
               const segX = it.x + (it.width * charPos) / totalLen;
               charPos += sub.text.length;
               const segEndX = it.x + (it.width * charPos) / totalLen;
+              const strokeOverlaps = (u: UnderlineStroke) =>
+                u.x2 - u.x1 < pageWidth * 0.55 &&
+                Math.min(u.x2, segEndX) - Math.max(u.x1, segX) > (segEndX - segX) * 0.5;
               const underline = graphics.underlines.some(
-                (u) =>
-                  u.x2 - u.x1 < pageWidth * 0.55 &&
-                  it.y - u.y > -1.5 &&
-                  it.y - u.y < it.size * 0.4 &&
-                  Math.min(u.x2, segEndX) - Math.max(u.x1, segX) > (segEndX - segX) * 0.5
+                (u) => strokeOverlaps(u) && it.y - u.y > -1.5 && it.y - u.y < it.size * 0.4
               );
+              const strike = graphics.underlines.some(
+                (u) => strokeOverlaps(u) && u.y - it.y > it.size * 0.18 && u.y - it.y < it.size * 0.62
+              );
+              const segCenterX = (segX + segEndX) / 2;
+              const linkUrl = linkRects.find(
+                (r) => segCenterX >= r.x1 - 2 && segCenterX <= r.x2 + 2 && it.y >= r.y1 - 3 && it.y <= r.y2 + 3
+              )?.url;
               return {
                 x: segX,
                 endX: segEndX,
@@ -588,6 +651,9 @@ export default function PdfToWordTool() {
                 text: sub.text,
                 color: sub.color,
                 underline,
+                strike,
+                linkUrl,
+                y: it.y,
               };
             });
           if (line) {
@@ -677,6 +743,7 @@ export default function PdfToWordTool() {
         AlignmentType,
         BorderStyle,
         Document,
+        ExternalHyperlink,
         Footer,
         Header,
         HeadingLevel,
@@ -698,20 +765,24 @@ export default function PdfToWordTool() {
         WidthType,
       } = await import('docx');
 
-      const runForSegment = (s: Segment, text: string, forceBold = false) =>
-        new TextRun({
+      const runForSegment = (s: Segment, text: string, forceBold = false) => {
+        const run = new TextRun({
           text,
           bold: s.bold || forceBold,
           italics: s.italic,
           font: s.font,
           color: s.color || '000000',
-          underline: s.underline ? { type: UnderlineType.SINGLE } : undefined,
+          underline: s.underline || s.linkUrl ? { type: UnderlineType.SINGLE } : undefined,
+          strike: s.strike || undefined,
           size: Math.max(16, Math.min(72, Math.round(s.size * 2))),
         });
+        return s.linkUrl ? new ExternalHyperlink({ link: s.linkUrl, children: [run] }) : run;
+      };
 
       const runsFor = (line: Line, overrideText?: string) => {
         if (overrideText !== undefined) {
-          const first = line.segments[0];
+          const linked = line.segments.find((seg) => seg.linkUrl && overrideText.includes(seg.text.trim()));
+          const first = linked || line.segments[0];
           return first ? [runForSegment(first, overrideText)] : [new TextRun(overrideText)];
         }
         const runs: any[] = [];
@@ -730,8 +801,10 @@ export default function PdfToWordTool() {
         cell.segments.map((s, i) => {
           let text = s.text;
           if (i > 0) {
-            const gap = s.x - cell.segments[i - 1].endX;
-            if (gap > s.size * 0.18 && !text.startsWith(' ')) text = ' ' + text;
+            const prev = cell.segments[i - 1];
+            const wrappedLine = s.y !== undefined && prev.y !== undefined && Math.abs(s.y - prev.y) > 2;
+            const gap = s.x - prev.endX;
+            if ((wrappedLine || gap > s.size * 0.18) && !text.startsWith(' ')) text = ' ' + text;
           }
           return runForSegment(s, text, forceBold);
         });
@@ -994,12 +1067,13 @@ export default function PdfToWordTool() {
           } else if (bullet || numbered) {
             flush();
             const itemText = (bullet ? bullet[2] : numbered![2]).trim();
+            const listLevel = line.x > docLeftMargin + bodySize * 1.8 ? 1 : 0;
             children.push(
               new Paragraph({
                 children: runsFor(line, itemText),
-                bullet: bullet ? { level: 0 } : undefined,
-                numbering: numbered ? { reference: 'pdf-numbered-list', level: 0 } : undefined,
-                indent: { left: 540, hanging: 270 },
+                bullet: bullet ? { level: listLevel } : undefined,
+                numbering: numbered ? { reference: 'pdf-numbered-list', level: listLevel } : undefined,
+                indent: { left: 540 + listLevel * 360, hanging: 270 },
                 spacing: { after: 80 },
               })
             );
@@ -1042,6 +1116,12 @@ export default function PdfToWordTool() {
                   level: 0,
                   format: LevelFormat.DECIMAL,
                   text: '%1.',
+                  alignment: AlignmentType.START,
+                },
+                {
+                  level: 1,
+                  format: LevelFormat.DECIMAL,
+                  text: '%2.',
                   alignment: AlignmentType.START,
                 },
               ],
@@ -1089,7 +1169,12 @@ export default function PdfToWordTool() {
       });
       const blob = await Packer.toBlob(doc);
       const outName = file.name.replace(/\.pdf$/i, '') + '.docx';
-      setReady({ url: URL.createObjectURL(blob), outName, pages: pdf.numPages });
+      const extractedText = pages
+        .map((pg) => pg.lines.map((line) => line.text).join('\n'))
+        .join('\n\n')
+        .trim();
+      setProgress({ current: pdf.numPages, total: pdf.numPages });
+      setReady({ url: URL.createObjectURL(blob), outName, pages: pdf.numPages, text: extractedText });
       setStatus('ready');
       setMessage(
         `Your Word file is ready: ${outName}, from ${pdf.numPages} page${pdf.numPages === 1 ? '' : 's'}. Press Download Word file to save it.`
@@ -1114,6 +1199,23 @@ export default function PdfToWordTool() {
     a.remove();
   }
 
+  async function copyExtractedText() {
+    if (!ready?.text) return;
+    try {
+      await navigator.clipboard.writeText(ready.text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = ready.text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopied(true);
+  }
+
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
       <div
@@ -1136,8 +1238,16 @@ export default function PdfToWordTool() {
         <p className="text-muted text-sm mt-2">
           Free, no sign-up, no watermark. Your file stays on your device and is never uploaded.
         </p>
-        {file && <p className="text-gold text-sm mt-3">{file.name}</p>}
+        {file && (
+          <p className="text-gold text-sm mt-3">
+            {file.name} · {formatBytes(file.size)}
+            {pageCount !== null ? ` · ${pageCount} page${pageCount === 1 ? '' : 's'}` : ' · reading page count...'}
+          </p>
+        )}
       </div>
+      <p className="text-muted text-sm mt-3">
+        Zero-upload guarantee: you can even turn off Wi-Fi after loading this page and conversion will still work.
+      </p>
       <input
         ref={inputRef}
         type="file"
@@ -1160,9 +1270,25 @@ export default function PdfToWordTool() {
         </button>
       )}
       {status === 'working' && (
-        <button type="button" disabled className="mt-4 rounded-full bg-gold/50 px-6 py-3 font-semibold text-black">
-          Converting...
-        </button>
+        <>
+          <button type="button" disabled className="mt-4 rounded-full bg-gold/50 px-6 py-3 font-semibold text-black">
+            Converting...
+          </button>
+          {progress && (
+            <div className="mt-4" aria-live="polite">
+              <div className="flex justify-between text-sm text-muted">
+                <span>Reading page {progress.current} of {progress.total}</span>
+                <span>{Math.round((progress.current / progress.total) * 100)}%</span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gold transition-all duration-300"
+                  style={{ width: `${Math.round((progress.current / progress.total) * 100)}%` }}
+                />
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       {status === 'ready' && ready && (
@@ -1170,13 +1296,22 @@ export default function PdfToWordTool() {
           <p className="text-sm text-green-300">
             Ready: <span className="font-semibold">{ready.outName}</span> ({ready.pages} page{ready.pages === 1 ? '' : 's'})
           </p>
-          <button
-            type="button"
-            onClick={download}
-            className="mt-3 rounded-full bg-green-400 px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
-          >
-            Download Word file
-          </button>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={download}
+              className="rounded-full bg-green-400 px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+            >
+              Download Word file
+            </button>
+            <button
+              type="button"
+              onClick={copyExtractedText}
+              className="rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold"
+            >
+              {copied ? 'Text copied' : 'Copy extracted text'}
+            </button>
+          </div>
           <p className="text-muted text-sm mt-3">
             Nothing downloads until you press this button. Open the file in Word or Google Docs and check the layout before you share it.
           </p>
