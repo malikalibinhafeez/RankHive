@@ -43,14 +43,26 @@ interface PageData {
   height: number;
 }
 
-type Status = 'idle' | 'selected' | 'working' | 'ready' | 'error';
-
 interface ReadyFile {
   url: string;
   outName: string;
   pages: number;
   text: string;
 }
+
+type ItemStatus = 'selected' | 'working' | 'ready' | 'error';
+
+interface BatchItem {
+  id: number;
+  file: File;
+  pageCount: number | null;
+  status: ItemStatus;
+  message: string;
+  ready: ReadyFile | null;
+  copied: boolean;
+}
+
+const MAX_BATCH_FILES = 10;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -426,64 +438,96 @@ async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeigh
 }
 
 export default function PdfToWordTool() {
-  const [status, setStatus] = useState<Status>('idle');
-  const [message, setMessage] = useState('');
-  const [file, setFile] = useState<File | null>(null);
-  const [ready, setReady] = useState<ReadyFile | null>(null);
+  const [items, setItems] = useState<BatchItem[]>([]);
+  const [working, setWorking] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  const [pageCount, setPageCount] = useState<number | null>(null);
-  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [progress, setProgress] = useState<{
+    fileIndex: number;
+    totalFiles: number;
+    fileName: string;
+    current: number;
+    total: number;
+  } | null>(null);
+  const [notice, setNotice] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const readyRef = useRef<ReadyFile | null>(null);
+  const itemsRef = useRef<BatchItem[]>([]);
+  const nextId = useRef(1);
 
   useEffect(() => {
-    readyRef.current = ready;
-  }, [ready]);
+    itemsRef.current = items;
+  }, [items]);
 
   useEffect(
     () => () => {
-      if (readyRef.current) URL.revokeObjectURL(readyRef.current.url);
+      itemsRef.current.forEach((item) => {
+        if (item.ready) URL.revokeObjectURL(item.ready.url);
+      });
     },
     []
   );
 
-  async function chooseFile(picked: File) {
-    if (ready) URL.revokeObjectURL(ready.url);
-    setReady(null);
-    setPageCount(null);
+  function updateItem(id: number, patch: Partial<BatchItem>) {
+    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+  }
+
+  function clearItems() {
+    itemsRef.current.forEach((item) => {
+      if (item.ready) URL.revokeObjectURL(item.ready.url);
+    });
+    setItems([]);
     setProgress(null);
-    setCopied(false);
-    if (!/\.pdf$/i.test(picked.name) && picked.type !== 'application/pdf') {
-      setFile(null);
-      setStatus('error');
-      setMessage('That file is not a PDF. Please choose a file that ends in .pdf.');
+    setNotice('');
+  }
+
+  async function chooseFiles(pickedList: File[]) {
+    if (!pickedList.length) return;
+    clearItems();
+    const pdfs = pickedList.filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+    const skipped = pickedList.length - pdfs.length;
+    const chosen = pdfs.slice(0, MAX_BATCH_FILES);
+    if (!chosen.length) {
+      setNotice('Those files are not PDFs. Please choose files that end in .pdf.');
       return;
     }
-    setFile(picked);
-    setStatus('selected');
-    setMessage('PDF selected. Press Convert to Word when you are ready.');
-    try {
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-      const data = new Uint8Array(await picked.arrayBuffer());
-      const pdf = await pdfjs.getDocument({ data }).promise;
-      setPageCount(pdf.numPages);
-      await pdf.destroy();
-    } catch {
-      setPageCount(null);
+    const batch: BatchItem[] = chosen.map((file) => ({
+      id: nextId.current++,
+      file,
+      pageCount: null,
+      status: 'selected',
+      message: '',
+      ready: null,
+      copied: false,
+    }));
+    setItems(batch);
+    const notes: string[] = [];
+    if (skipped) notes.push(`${skipped} non-PDF file${skipped === 1 ? '' : 's'} skipped.`);
+    if (pdfs.length > MAX_BATCH_FILES)
+      notes.push(`Only the first ${MAX_BATCH_FILES} PDFs are queued, so your browser stays responsive.`);
+    setNotice(
+      notes.join(' ') ||
+        (batch.length === 1
+          ? 'PDF selected. Press Convert to Word when you are ready.'
+          : `${batch.length} PDFs selected. Press Convert ${batch.length} files when you are ready.`)
+    );
+    // Page counts are best-effort, read locally one file at a time.
+    for (const item of batch) {
+      try {
+        const pdfjs = await import('pdfjs-dist');
+        pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+        const data = new Uint8Array(await item.file.arrayBuffer());
+        const pdf = await pdfjs.getDocument({ data }).promise;
+        updateItem(item.id, { pageCount: pdf.numPages });
+        await pdf.destroy();
+      } catch {
+        // Leave page count unknown; conversion will report real errors.
+      }
     }
   }
 
-  async function convert() {
-    if (!file) return;
-    if (ready) URL.revokeObjectURL(ready.url);
-    setReady(null);
-    setCopied(false);
-    setProgress(null);
-    setStatus('working');
-    setMessage('Reading your PDF in your browser. Nothing is uploaded.');
-    try {
+  async function convertOne(
+    file: File,
+    onPage: (current: number, total: number) => void
+  ): Promise<ReadyFile> {
       const pdfjs = await import('pdfjs-dist');
       pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
       const data = new Uint8Array(await file.arrayBuffer());
@@ -493,10 +537,8 @@ export default function PdfToWordTool() {
       const allSizes: number[] = [];
       let totalChars = 0;
 
-      setPageCount(pdf.numPages);
       for (let p = 1; p <= pdf.numPages; p++) {
-        setProgress({ current: p, total: pdf.numPages });
-        setMessage(`Reading page ${p} of ${pdf.numPages} in your browser. Nothing is uploaded.`);
+        onPage(p, pdf.numPages);
         const page = await pdf.getPage(p);
         const viewport = page.getViewport({ scale: 1 });
         const pageWidth = viewport.width;
@@ -698,11 +740,10 @@ export default function PdfToWordTool() {
       }
 
       if (totalChars < 20) {
-        setStatus('error');
-        setMessage(
+        await pdf.destroy().catch(() => undefined);
+        throw new Error(
           'No readable text was found in this PDF. It is probably a scanned image, and this tool does not include OCR, so it cannot read scanned pages. Try a PDF that contains real text, or run OCR on the scan first.'
         );
-        return;
       }
 
       const bodySize = median(allSizes.filter((s) => s > 0));
@@ -1173,39 +1214,78 @@ export default function PdfToWordTool() {
         .map((pg) => pg.lines.map((line) => line.text).join('\n'))
         .join('\n\n')
         .trim();
-      setProgress({ current: pdf.numPages, total: pdf.numPages });
-      setReady({ url: URL.createObjectURL(blob), outName, pages: pdf.numPages, text: extractedText });
-      setStatus('ready');
-      setMessage(
-        `Your Word file is ready: ${outName}, from ${pdf.numPages} page${pdf.numPages === 1 ? '' : 's'}. Press Download Word file to save it.`
-      );
-    } catch (err: any) {
-      setStatus('error');
-      if (err?.name === 'PasswordException') {
-        setMessage('This PDF is password protected, so the browser cannot read it. Remove the password first, then convert the unlocked copy.');
-      } else {
-        setMessage('Something went wrong while reading this PDF. Try a smaller file, or a PDF with real text instead of scanned pages.');
-      }
-    }
+      onPage(pdf.numPages, pdf.numPages);
+      const result: ReadyFile = {
+        url: URL.createObjectURL(blob),
+        outName,
+        pages: pdf.numPages,
+        text: extractedText,
+      };
+      await pdf.destroy().catch(() => undefined);
+      return result;
   }
 
-  function download() {
-    if (!ready) return;
+  async function convertAll() {
+    const queue = items;
+    if (!queue.length || working) return;
+    setWorking(true);
+    setNotice('');
+    let done = 0;
+    for (let i = 0; i < queue.length; i++) {
+      const item = queue[i];
+      if (item.ready) URL.revokeObjectURL(item.ready.url);
+      updateItem(item.id, { status: 'working', ready: null, copied: false, message: '' });
+      try {
+        const ready = await convertOne(item.file, (current, total) =>
+          setProgress({
+            fileIndex: i + 1,
+            totalFiles: queue.length,
+            fileName: item.file.name,
+            current,
+            total,
+          })
+        );
+        updateItem(item.id, { status: 'ready', ready, pageCount: ready.pages });
+        done++;
+      } catch (err: any) {
+        updateItem(item.id, {
+          status: 'error',
+          message:
+            err?.name === 'PasswordException'
+              ? 'This PDF is password protected, so the browser cannot read it. Remove the password first, then convert the unlocked copy.'
+              : err?.message ||
+                'Something went wrong while reading this PDF. Try a smaller file, or a PDF with real text instead of scanned pages.',
+        });
+      }
+    }
+    setProgress(null);
+    setWorking(false);
+    setNotice(
+      queue.length === 1
+        ? done
+          ? 'Your Word file is ready. Press Download Word file to save it.'
+          : ''
+        : `${done} of ${queue.length} files converted. Download each Word file with its own button — nothing downloads automatically.`
+    );
+  }
+
+  function download(item: BatchItem) {
+    if (!item.ready) return;
     const a = document.createElement('a');
-    a.href = ready.url;
-    a.download = ready.outName;
+    a.href = item.ready.url;
+    a.download = item.ready.outName;
     document.body.appendChild(a);
     a.click();
     a.remove();
   }
 
-  async function copyExtractedText() {
-    if (!ready?.text) return;
+  async function copyExtractedText(item: BatchItem) {
+    if (!item.ready?.text) return;
     try {
-      await navigator.clipboard.writeText(ready.text);
+      await navigator.clipboard.writeText(item.ready.text);
     } catch {
       const area = document.createElement('textarea');
-      area.value = ready.text;
+      area.value = item.ready.text;
       area.style.position = 'fixed';
       area.style.opacity = '0';
       document.body.appendChild(area);
@@ -1213,15 +1293,22 @@ export default function PdfToWordTool() {
       document.execCommand('copy');
       area.remove();
     }
-    setCopied(true);
+    updateItem(item.id, { copied: true });
   }
+
+  function convertAnother() {
+    clearItems();
+    inputRef.current?.click();
+  }
+
+  const anyReady = items.some((item) => item.ready);
 
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
       <div
         role="button"
         tabIndex={0}
-        aria-label="Choose a PDF file to convert to Word"
+        aria-label="Choose PDF files to convert to Word"
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click(); }}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -1229,47 +1316,118 @@ export default function PdfToWordTool() {
         onDrop={(e) => {
           e.preventDefault();
           setDragOver(false);
-          const picked = e.dataTransfer.files?.[0];
-          if (picked) chooseFile(picked);
+          const picked = Array.from(e.dataTransfer.files || []);
+          if (picked.length) chooseFiles(picked);
         }}
         className={`cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${dragOver ? 'border-gold bg-gold/10' : 'border-white/20 hover:border-gold/50'}`}
       >
-        <p className="text-white text-lg font-semibold">Drop your PDF here, or click to choose a file</p>
+        <p className="text-white text-lg font-semibold">Drop your PDFs here, or click to choose files</p>
         <p className="text-muted text-sm mt-2">
-          Free, no sign-up, no watermark. Your file stays on your device and is never uploaded.
+          Free, no sign-up, no watermark. Convert up to {MAX_BATCH_FILES} PDFs at once.
+          Your files stay on your device and are never uploaded.
         </p>
-        {file && (
-          <p className="text-gold text-sm mt-3">
-            {file.name} · {formatBytes(file.size)}
-            {pageCount !== null ? ` · ${pageCount} page${pageCount === 1 ? '' : 's'}` : ' · reading page count...'}
-          </p>
-        )}
       </div>
-      <p className="text-muted text-sm mt-3">
-        Zero-upload guarantee: you can even turn off Wi-Fi after loading this page and conversion will still work.
-      </p>
+
+      <div className="mt-3 flex items-start gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="mt-0.5 h-5 w-5 shrink-0 text-gold"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" />
+          <path d="m9 11.5 2 2 4-4" />
+        </svg>
+        <p className="text-sm leading-relaxed text-white">
+          <span className="font-semibold text-gold">Privacy proof:</span> works even if you
+          disconnect internet after loading this page — 0 bytes uploaded. Conversion runs
+          entirely in your browser.
+        </p>
+      </div>
+
       <input
         ref={inputRef}
         type="file"
         accept="application/pdf,.pdf"
+        multiple
         className="hidden"
         onChange={(e) => {
-          const picked = e.target.files?.[0];
-          if (picked) chooseFile(picked);
+          const picked = Array.from(e.target.files || []);
+          if (picked.length) chooseFiles(picked);
           e.target.value = '';
         }}
       />
 
-      {(status === 'selected' || status === 'ready' || status === 'error') && file && (
-        <button
-          type="button"
-          onClick={convert}
-          className="mt-4 rounded-full bg-gold px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
-        >
-          Convert to Word
-        </button>
+      {items.length > 0 && (
+        <ul className="mt-4 space-y-3">
+          {items.map((item) => (
+            <li key={item.id} className="rounded-xl border border-white/10 bg-black/20 p-4">
+              <p className="text-sm text-white">
+                <span className="font-semibold">{item.file.name}</span>
+                <span className="text-muted">
+                  {' '}· {formatBytes(item.file.size)}
+                  {item.pageCount !== null
+                    ? ` · ${item.pageCount} page${item.pageCount === 1 ? '' : 's'}`
+                    : ' · reading page count...'}
+                </span>
+              </p>
+              {item.status === 'working' && (
+                <p className="text-muted text-sm mt-2">Converting in your browser. Nothing is uploaded.</p>
+              )}
+              {item.status === 'error' && <p className="text-sm mt-2 text-red-400">{item.message}</p>}
+              {item.status === 'ready' && item.ready && (
+                <>
+                  <p className="text-sm mt-2 text-green-300">
+                    Ready: <span className="font-semibold">{item.ready.outName}</span> ({item.ready.pages} page{item.ready.pages === 1 ? '' : 's'})
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => download(item)}
+                      className="rounded-full bg-green-400 px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+                    >
+                      Download Word file
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copyExtractedText(item)}
+                      className="rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold"
+                    >
+                      {item.copied ? 'Text copied' : 'Copy extracted text'}
+                    </button>
+                  </div>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
-      {status === 'working' && (
+
+      {items.length > 0 && !working && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={convertAll}
+            className="rounded-full bg-gold px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+          >
+            {items.length === 1 ? 'Convert to Word' : `Convert ${items.length} files`}
+          </button>
+          {anyReady && (
+            <button
+              type="button"
+              onClick={convertAnother}
+              className="rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold"
+            >
+              Convert another
+            </button>
+          )}
+        </div>
+      )}
+      {working && (
         <>
           <button type="button" disabled className="mt-4 rounded-full bg-gold/50 px-6 py-3 font-semibold text-black">
             Converting...
@@ -1277,7 +1435,12 @@ export default function PdfToWordTool() {
           {progress && (
             <div className="mt-4" aria-live="polite">
               <div className="flex justify-between text-sm text-muted">
-                <span>Reading page {progress.current} of {progress.total}</span>
+                <span>
+                  {progress.totalFiles > 1
+                    ? `File ${progress.fileIndex} of ${progress.totalFiles} (${progress.fileName}) — `
+                    : ''}
+                  Reading page {progress.current} of {progress.total}
+                </span>
                 <span>{Math.round((progress.current / progress.total) * 100)}%</span>
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
@@ -1291,36 +1454,13 @@ export default function PdfToWordTool() {
         </>
       )}
 
-      {status === 'ready' && ready && (
-        <div className="mt-4 rounded-xl border border-green-400/30 bg-green-400/10 p-4">
-          <p className="text-sm text-green-300">
-            Ready: <span className="font-semibold">{ready.outName}</span> ({ready.pages} page{ready.pages === 1 ? '' : 's'})
-          </p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={download}
-              className="rounded-full bg-green-400 px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
-            >
-              Download Word file
-            </button>
-            <button
-              type="button"
-              onClick={copyExtractedText}
-              className="rounded-full border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold"
-            >
-              {copied ? 'Text copied' : 'Copy extracted text'}
-            </button>
-          </div>
-          <p className="text-muted text-sm mt-3">
-            Nothing downloads until you press this button. Open the file in Word or Google Docs and check the layout before you share it.
-          </p>
-        </div>
+      {notice && <p className="text-muted text-sm mt-4">{notice}</p>}
+      {anyReady && (
+        <p className="text-muted text-sm mt-3">
+          Nothing downloads until you press a Download button. Open each file in Word or Google
+          Docs and check the layout before you share it.
+        </p>
       )}
-
-      {status === 'working' && <p className="text-muted text-sm mt-4">{message}</p>}
-      {status === 'selected' && <p className="text-muted text-sm mt-4">{message}</p>}
-      {status === 'error' && <p className="text-sm mt-4 text-red-400">{message}</p>}
       <p className="text-muted text-sm mt-4 leading-relaxed">
         This tool keeps your structure as close as it can: headings, paragraphs, lists, bold text,
         font sizes, simple tables as real Word tables, two-column reading order, images, repeated
