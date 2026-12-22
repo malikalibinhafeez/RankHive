@@ -66,7 +66,7 @@ function splitColumns(line: Line): Line[] {
     const gap = line.segments[i].x - line.segments[i - 1].endX;
     const leftText = line.segments.slice(0, i).map((s) => s.text).join(' ');
     const rightText = line.segments.slice(i).map((s) => s.text).join(' ');
-    if (gap > line.pageWidth * 0.04 && leftText.length > 25 && rightText.length > 25) {
+    if (gap > line.pageWidth * 0.04 && gap < line.pageWidth * 0.1 && leftText.length > 25 && rightText.length > 25) {
       const mk = (segs: Segment[]): Line => ({
         ...line,
         segments: segs,
@@ -83,6 +83,10 @@ function splitColumns(line: Line): Line[] {
 /** Reading order: full-width lines separate bands; inside a band, left column then right. */
 function orderLines(lines: Line[], pageWidth: number): Line[] {
   const sorted = [...lines].sort((a, b) => b.y - a.y || a.x - b.x);
+  // Form/table pages: many lines carry aligned cells; column reordering
+  // would scramble label/value rows, so keep plain reading order.
+  const cellLines = sorted.filter((l) => cellsForLine(l).length >= 2).length;
+  if (cellLines >= 4) return sorted;
   const split = pageWidth / 2;
   const left = sorted.filter((l) => l.endX < split - 8);
   const right = sorted.filter((l) => l.x > split + 8);
@@ -117,7 +121,7 @@ function cellsForLine(line: Line): Cell[] {
   for (const seg of line.segments) {
     const prev = cells[cells.length - 1];
     const prevEnd = prev ? prev.segments[prev.segments.length - 1].endX : 0;
-    if (!prev || seg.x - prevEnd > Math.max(16, line.size * 1.5)) {
+    if (!prev || seg.x - prevEnd > Math.max(6.5, line.size * 0.7)) {
       cells.push({ x: seg.x, segments: [seg], text: seg.text });
     } else {
       prev.segments.push(seg);
@@ -128,11 +132,11 @@ function cellsForLine(line: Line): Cell[] {
 }
 
 function isTableRow(line: Line, bodySize: number): Cell[] | null {
-  if (line.size >= bodySize * 1.3) return null;
+  if (line.size >= bodySize * 1.45) return null;
   if (BULLET.test(line.text) || NUMBERED.test(line.text)) return null;
   const cells = cellsForLine(line);
-  if (cells.length < 2 || cells.length > 8) return null;
-  if (cells.some((c) => c.text.length > 70)) return null;
+  if (cells.length < 2 || cells.length > 12) return null;
+  if (cells.some((c) => c.text.length > 130)) return null;
   return cells;
 }
 
@@ -206,7 +210,7 @@ async function imageToPng(img: any): Promise<Uint8Array | null> {
   }
 }
 
-async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeight: number): Promise<PdfImage[]> {
+async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeight: number, viewportTransform: Matrix, pageChars: number): Promise<PdfImage[]> {
   const images: PdfImage[] = [];
   try {
     const ops = await page.getOperatorList();
@@ -220,10 +224,19 @@ async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeigh
       else if (fn === OPS.restore) ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
       else if (fn === OPS.transform) ctm = multiply(args as Matrix, ctm);
       else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
-        const widthPt = Math.hypot(ctm[0], ctm[1]);
-        const heightPt = Math.hypot(ctm[2], ctm[3]);
-        if (widthPt < 36 || heightPt < 24) continue;
-        if (widthPt > pageWidth * 0.92 && heightPt > pageHeight * 0.92) continue; // page background/scan
+        // Map the image placement into display (viewport) coordinates so
+        // rotated pages (e.g. landscape certificates) place images correctly.
+        const m = multiply(ctm, viewportTransform);
+        const widthPt = Math.hypot(m[0], m[1]);
+        const heightPt = Math.hypot(m[2], m[3]);
+        const topY = Math.min(m[5], m[5] + m[1], m[5] + m[3], m[5] + m[1] + m[3]);
+        const isBackground = widthPt > pageWidth * 0.92 && heightPt > pageHeight * 0.92;
+        if (widthPt < 24 || heightPt < 18) continue;
+        // Full-page background: keep it only on sparse-text pages such as
+        // certificates, where the design (title, logos, signatures) lives in
+        // the image and the editable text sits on top of it. On dense pages
+        // it would duplicate the text, so skip it there.
+        if (isBackground && pageChars > 600) continue;
         let img: any = null;
         if (fn === OPS.paintInlineImageXObject) img = args[0];
         else {
@@ -239,8 +252,14 @@ async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeigh
         const data = await imageToPng(img);
         if (!data) continue;
         const maxW = pageWidth - 96;
-        const scale = Math.min(1, maxW / widthPt);
-        images.push({ y: ctm[5] + heightPt, widthPt: widthPt * scale, heightPt: heightPt * scale, data });
+        let scale = Math.min(1, maxW / widthPt);
+        if (isBackground) scale = Math.min(scale, (pageHeight * 0.62) / heightPt);
+        images.push({
+          y: isBackground ? pageHeight : pageHeight - topY,
+          widthPt: widthPt * scale,
+          heightPt: heightPt * scale,
+          data,
+        });
       }
     }
   } catch {
@@ -305,16 +324,46 @@ export default function PdfToWordTool() {
         const viewport = page.getViewport({ scale: 1 });
         const pageWidth = viewport.width;
         const pageHeight = viewport.height;
+        // Resolve real font names (pdf.js text items only carry coded names
+        // like g_d0_f1; the loaded font knows it is e.g. LiberationSans-Bold).
+        try {
+          await page.getOperatorList();
+        } catch {
+          // Font names are best-effort.
+        }
         const content = await page.getTextContent();
+        const realFontNames = new Map<string, string>();
+        await Promise.all(
+          Array.from(new Set<string>(content.items.map((it: any) => String(it.fontName || '')))).map(
+            (code: string) =>
+              new Promise<void>((resolve) => {
+                try {
+                  page.commonObjs.get(code, (font: any) => {
+                    if (font?.name) realFontNames.set(code, String(font.name));
+                    resolve();
+                  });
+                } catch {
+                  resolve();
+                }
+              })
+          )
+        );
+        const vt = viewport.transform as Matrix;
         const items = content.items
           .filter((it: any) => typeof it.str === 'string' && it.str.trim())
           .map((it: any) => {
-            const fontName = String(it.fontName || '');
+            const fontName = realFontNames.get(String(it.fontName || '')) || String(it.fontName || '');
+            // Text item transforms live in unrotated PDF space. Map them
+            // through the viewport so rotated pages (landscape certificates)
+            // get display coordinates: x from left, y from bottom.
+            const m = multiply(it.transform as Matrix, vt);
+            const width = (it.width as number) || 0;
+            const dirX = Math.hypot(m[0], m[1]) ? m[0] / Math.hypot(m[0], m[1]) : 1;
             return {
-              x: it.transform[4] as number,
-              y: it.transform[5] as number,
-              width: (it.width as number) || 0,
-              size: Math.abs(it.transform[3]) || it.height || 11,
+              x: dirX >= 0 ? m[4] : m[4] - width,
+              y: pageHeight - m[5],
+              width,
+              size: Math.hypot(m[2], m[3]) || Math.hypot(m[0], m[1]) || it.height || 11,
               bold: /bold|black|heavy|semibold/i.test(fontName),
               italic: /italic|oblique/i.test(fontName),
               font: fontFamily(fontName),
@@ -363,7 +412,8 @@ export default function PdfToWordTool() {
           rawLines.filter((l) => l.text).flatMap(splitColumns),
           pageWidth
         );
-        const images = await extractImages(pdfjs, page, pageWidth, pageHeight);
+        const pageChars = items.reduce((sum, it) => sum + it.str.length, 0);
+        const images = await extractImages(pdfjs, page, pageWidth, pageHeight, vt, pageChars);
         pages.push({ lines, images, width: pageWidth, height: pageHeight });
       }
 
@@ -416,11 +466,14 @@ export default function PdfToWordTool() {
         ImageRun,
         LevelFormat,
         Packer,
+        PageOrientation,
         Paragraph,
         ShadingType,
         Table,
         TableCell,
         TableRow,
+        Tab,
+        TabStopType,
         TextRun,
         WidthType,
       } = await import('docx');
@@ -431,6 +484,7 @@ export default function PdfToWordTool() {
           bold: s.bold || forceBold,
           italics: s.italic,
           font: s.font,
+          color: '000000',
           size: Math.max(16, Math.min(72, Math.round(s.size * 2))),
         });
 
@@ -472,6 +526,7 @@ export default function PdfToWordTool() {
         const rightMargin = lines.length ? Math.max(...lines.map((l) => l.endX)) : pg.width - 72;
         const images = [...pg.images];
         let buffer: Line[] = [];
+        let bufferGap = 0;
         let prevY: number | null = null;
 
         const flush = () => {
@@ -484,8 +539,9 @@ export default function PdfToWordTool() {
           const first = buffer[0];
           const centered =
             buffer.length === 1 &&
-            first.x > pg.width * 0.18 &&
-            Math.abs(first.x - (pg.width - first.endX)) < pg.width * 0.08;
+            first.x > 24 &&
+            pg.width - first.endX > 24 &&
+            Math.abs(first.x - (pg.width - first.endX)) < pg.width * 0.07;
           const rightAligned =
             buffer.length === 1 && !centered && first.x > pg.width * 0.45 && Math.abs(first.endX - rightMargin) < 12;
           const justified = buffer.length > 2 && buffer.slice(0, -1).every((l) => l.endX > rightMargin - bodySize * 3);
@@ -495,18 +551,53 @@ export default function PdfToWordTool() {
               : undefined;
           const blockIndent =
             first.x - leftMargin >= bodySize * 4 ? Math.round((first.x - leftMargin) * 20) : undefined;
+          // Wide-gap single line (e.g. certificate footer: left / centre /
+          // right parts) keeps its spread with tab stops.
+          const tabGroups =
+            buffer.length === 1 && first.segments.length > 1
+              ? cellsForLine(first).filter((c) => c.text)
+              : [];
+          const useTabs =
+            tabGroups.length >= 2 &&
+            tabGroups.some((c, i) => i > 0 && c.x - tabGroups[i - 1].segments[tabGroups[i - 1].segments.length - 1].endX > first.size * 3);
+          const tabRuns: any[] = [];
+          if (useTabs) {
+            tabGroups.forEach((cell, i) => {
+              if (i > 0) tabRuns.push(new TextRun({ children: [new Tab()] }));
+              tabRuns.push(...cellRuns(cell));
+            });
+          }
+          const contentWidthTwips = Math.max(2000, Math.round((pg.width - 2 * docLeftMargin) * 20));
           children.push(
             new Paragraph({
-              children: runs,
-              alignment: centered
+              children: useTabs ? tabRuns : runs,
+              tabStops: useTabs
+                ? [
+                    { type: TabStopType.CENTER, position: Math.round(contentWidthTwips / 2) },
+                    { type: TabStopType.RIGHT, position: contentWidthTwips },
+                  ]
+                : undefined,
+              alignment: useTabs
+                ? AlignmentType.LEFT
+                : centered
                 ? AlignmentType.CENTER
                 : rightAligned
                   ? AlignmentType.RIGHT
                   : justified
                     ? AlignmentType.JUSTIFIED
                     : undefined,
-              indent: blockIndent || firstLineIndent ? { left: blockIndent, firstLine: firstLineIndent } : undefined,
-              spacing: { after: 160, line: 300 },
+              indent:
+                !centered && !rightAligned && !useTabs && (blockIndent || firstLineIndent)
+                  ? { left: blockIndent, firstLine: firstLineIndent }
+                  : undefined,
+              spacing: {
+                before:
+                  buffer.length === 1
+                    ? Math.max(0, Math.min(600, Math.round((bufferGap - first.size * 1.6) * 20)))
+                    : undefined,
+                after: 160,
+                line: 300,
+              },
             })
           );
           buffer = [];
@@ -543,45 +634,92 @@ export default function PdfToWordTool() {
           const numbered = line.text.match(NUMBERED);
           const isHeading = line.size >= bodySize * 1.3 && line.text.length < 140 && !bullet && !numbered;
 
-          // Table detection: 2+ aligned rows with the same cell count.
+          // Table detection: consecutive lines whose cells align on shared
+          // column x positions (form label/value rows, data tables).
+          // Continuation lines with fewer cells (wrapped cell text) join too.
           const rowCells = !isHeading ? isTableRow(line, bodySize) : null;
           if (rowCells) {
-            const tableRows: Cell[][] = [rowCells];
+            const colXs: number[] = [];
+            const addCols = (cells: Cell[]) =>
+              cells.forEach((c) => {
+                if (!colXs.some((x) => Math.abs(x - c.x) < 14)) colXs.push(c.x);
+              });
+            addCols(rowCells);
+            const tableLines: { line: Line; cells: Cell[] }[] = [{ line, cells: rowCells }];
             let j = idx + 1;
             while (j < lines.length) {
-              const next = isTableRow(lines[j], bodySize);
-              if (!next || !rowsAlign(rowCells, next)) break;
-              if (line.y - lines[j].y > bodySize * 4 * tableRows.length + bodySize * 4) break;
-              tableRows.push(next);
+              const nl = lines[j];
+              if (lines[j - 1].y - nl.y > bodySize * 2.4) break;
+              if (BULLET.test(nl.text) || NUMBERED.test(nl.text)) break;
+              let nc = isTableRow(nl, bodySize);
+              if (!nc && nl.size < bodySize * 1.45) {
+                const cs = cellsForLine(nl).filter((c) => c.text);
+                if (cs.length && cs.every((c) => colXs.some((x) => Math.abs(x - c.x) < 14))) nc = cs;
+              }
+              if (!nc) break;
+              const shared = nc.filter((c) => colXs.some((x) => Math.abs(x - c.x) < 14)).length;
+              const shortCells = nc.every((c) => c.text.length < 40);
+              if (shared < Math.min(2, nc.length) && !(nc.length >= 2 && shortCells)) break;
+              addCols(nc);
+              if (colXs.length > 12) break;
+              tableLines.push({ line: nl, cells: nc });
               j++;
             }
-            if (tableRows.length >= 2) {
+            if (tableLines.length >= 3 || (tableLines.length >= 2 && rowCells.length >= 3)) {
               flush();
+              colXs.sort((a, b) => a - b);
               const border = { style: BorderStyle.SINGLE, size: 4, color: 'B0B0B0' };
-              const headerBold = tableRows[0].every((c) => c.segments.some((s) => s.bold));
+              const headerBold = tableLines[0].cells.every((c) => c.segments.some((seg) => seg.bold));
+              const colWidths = colXs.map((x, i) => {
+                const next = i + 1 < colXs.length ? colXs[i + 1] : rightMargin;
+                return Math.max(6, Math.round(((next - x) / Math.max(1, rightMargin - colXs[0])) * 100));
+              });
               children.push(
                 new Table({
                   width: { size: 100, type: WidthType.PERCENTAGE },
                   borders: { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border },
-                  rows: tableRows.map(
-                    (row, r) =>
-                      new TableRow({
-                        tableHeader: r === 0,
-                        children: row.map(
-                          (cell) =>
-                            new TableCell({
-                              shading: r === 0 && headerBold ? { type: ShadingType.CLEAR, fill: 'F2F2F2' } : undefined,
-                              margins: { top: 40, bottom: 40, left: 90, right: 90 },
-                              children: [
-                                new Paragraph({
-                                  children: cellRuns(cell, r === 0 && headerBold),
-                                  spacing: { after: 40, line: 276 },
-                                }),
-                              ],
-                            })
-                        ),
-                      })
-                  ),
+                  rows: tableLines.map(({ cells }, r) => {
+                    const byCol = new Map<number, Cell>();
+                    for (const cell of cells) {
+                      let best = 0;
+                      colXs.forEach((x, i) => {
+                        if (Math.abs(x - cell.x) < Math.abs(colXs[best] - cell.x)) best = i;
+                      });
+                      const existing = byCol.get(best);
+                      if (existing) {
+                        existing.segments.push(...cell.segments);
+                        existing.text += ' ' + cell.text;
+                      } else byCol.set(best, { ...cell, segments: [...cell.segments] });
+                    }
+                    return new TableRow({
+                      tableHeader: r === 0,
+                      children: colXs.flatMap((_, ci) => {
+                        const cell = byCol.get(ci);
+                        if (!cell && ci > 0 && Array.from(byCol.keys()).some((k) => k < ci && !Array.from(byCol.keys()).some((k2) => k2 > k && k2 < ci))) {
+                          // covered by a spanning cell on its left
+                          const leftKeys = Array.from(byCol.keys()).filter((k) => k < ci);
+                          const nearest = Math.max(...leftKeys);
+                          const nextKey = Array.from(byCol.keys()).filter((k) => k > nearest).sort((a, b) => a - b)[0];
+                          if (nextKey === undefined || ci < nextKey) return [];
+                        }
+                        const occupied = Array.from(byCol.keys()).sort((a, b) => a - b);
+                        const nextOccupied = occupied.find((k) => k > ci);
+                        const span = cell ? (nextOccupied === undefined ? colXs.length - ci : nextOccupied - ci) : 1;
+                        return [new TableCell({
+                          columnSpan: span > 1 ? span : undefined,
+                          width: { size: colWidths.slice(ci, ci + span).reduce((a, b) => a + b, 0), type: WidthType.PERCENTAGE },
+                          shading: r === 0 && headerBold ? { type: ShadingType.CLEAR, fill: 'F2F2F2' } : undefined,
+                          margins: { top: 40, bottom: 40, left: 60, right: 60 },
+                          children: [
+                            new Paragraph({
+                              children: cell ? cellRuns(cell, r === 0 && headerBold) : [],
+                              spacing: { after: 40, line: 276 },
+                            }),
+                          ],
+                        })];
+                      }),
+                    });
+                  }),
                 })
               );
               children.push(new Paragraph({ spacing: { after: 80 }, children: [] }));
@@ -598,10 +736,13 @@ export default function PdfToWordTool() {
                 heading: line.size >= bodySize * 1.7 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2,
                 children: runsFor(line),
                 alignment:
-                  Math.abs(line.x - (pg.width - line.endX)) < pg.width * 0.08 && line.x > pg.width * 0.18
+                  Math.abs(line.x - (pg.width - line.endX)) < pg.width * 0.07 && line.x > 24
                     ? AlignmentType.CENTER
                     : undefined,
-                spacing: { before: 240, after: 120 },
+                spacing: {
+                  before: Math.max(120, Math.min(720, Math.round((gap - line.size * 1.2) * 20))),
+                  after: 120,
+                },
               })
             );
           } else if (bullet || numbered) {
@@ -624,6 +765,7 @@ export default function PdfToWordTool() {
               Math.abs(line.x - prev.x) < bodySize * 2.5 &&
               Math.abs(line.size - prev.size) < 1.5;
             if (prev && !sameBlock) flush();
+            if (!buffer.length) bufferGap = gap;
             buffer.push(line);
           }
           prevY = line.y;
@@ -653,10 +795,23 @@ export default function PdfToWordTool() {
           {
             properties: {
               page: {
-                size: {
-                  width: Math.round((firstPage?.width || 612) * 20),
-                  height: Math.round((firstPage?.height || 792) * 20),
-                },
+                size: (() => {
+                  const w = firstPage?.width || 612;
+                  const h = firstPage?.height || 792;
+                  // docx swaps width/height for landscape, so pass the
+                  // portrait dimensions with the landscape orientation.
+                  return w > h
+                    ? {
+                        width: Math.round(h * 20),
+                        height: Math.round(w * 20),
+                        orientation: PageOrientation.LANDSCAPE,
+                      }
+                    : {
+                        width: Math.round(w * 20),
+                        height: Math.round(h * 20),
+                        orientation: PageOrientation.PORTRAIT,
+                      };
+                })(),
                 margin: {
                   top: 720,
                   bottom: 720,
@@ -777,7 +932,7 @@ export default function PdfToWordTool() {
       <p className="text-muted text-sm mt-4 leading-relaxed">
         This tool keeps your structure as close as it can: headings, paragraphs, lists, bold text,
         font sizes, simple tables as real Word tables, two-column reading order, images, repeated
-        headers and footers, and page breaks. Honest limit: exact layout, complex tables, exact
+        headers and footers, rotated landscape pages, certificate background design, and page breaks. Honest limit: exact layout, complex tables, exact
         fonts and colours are not copied, and scanned pages need OCR, which is not included. Check
         the Word file after download and tidy anything that moved.
       </p>
