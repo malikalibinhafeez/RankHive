@@ -47,7 +47,7 @@ export default function PdfToWordPage() {
         },
         {
           heading: 'What this pdf to ms word converter free tool keeps, and what it does not',
-          body: 'This pdf to ms word converter free tool keeps your words, headings, paragraphs and lists. It keeps bold text, page breaks and simple column alignment too, so the structure stays clear.\n\nIt does not keep the exact layout. Complex tables, exact fonts and colours are not copied, and some images may move or be skipped. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
+          body: 'This pdf to ms word converter free tool keeps your words, headings, paragraphs and lists. It keeps bold text, page breaks and simple column alignment too, so the structure stays clear.\n\nIt does not keep the exact layout. Complex tables and exact fonts are not copied; most text colours and underlines are kept, and some images may move or be skipped. Complex layouts will need a tidy-up in Word.\n\nScanned pages are the biggest limit. A scan is a picture, not text. This tool has no OCR, so it will tell you plainly instead of giving you an empty file.\n\nIf your PDF was made from a Word file, results are usually clean. Reports, letters, essays and simple documents work best.',
         },
         {
           heading: 'How to change a pdf to word for free, step by step',

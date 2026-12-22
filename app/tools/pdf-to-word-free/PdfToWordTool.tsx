@@ -10,6 +10,8 @@ interface Segment {
   italic: boolean;
   font: string;
   text: string;
+  color?: string;
+  underline?: boolean;
 }
 
 interface Line {
@@ -21,6 +23,7 @@ interface Line {
   pageHeight: number;
   segments: Segment[];
   text: string;
+  column?: 'L' | 'R' | 'F';
 }
 
 interface PdfImage {
@@ -52,7 +55,21 @@ function median(values: number[]): number {
 }
 
 const BULLET = /^([•·▪◦*-])\s+(.*)$/;
-const NUMBERED = /^(\d{1,3})[.)]\s+(.*)$/;
+const NUMBERED = /^(\d{1,3})(?:[.)]\s+|\t\s*|\s{2,})(.*)$/;
+
+/** Numbered list item text, or null. Handles "1. text", "1<TAB>text" and a
+ *  separate number segment ("1" + gap + "text"). The item text must contain
+ *  letters, so numeric table rows like "45<TAB>60" are not list items. */
+function numberedItemText(line: Line): string | null {
+  const m = line.text.match(NUMBERED);
+  if (m && /[A-Za-z]/.test(m[2]) && m[2].trim().length >= 3) return m[2].trim();
+  const segs = line.segments.filter((seg) => seg.text.trim());
+  if (segs.length >= 2 && /^\d{1,3}[.)]?$/.test(segs[0].text.trim()) && segs[1].x - segs[0].endX > 3) {
+    const rest = segs.slice(1).map((seg) => seg.text).join(' ').replace(/\s+/g, ' ').trim();
+    if (/[A-Za-z]/.test(rest) && rest.length >= 3) return rest;
+  }
+  return null;
+}
 
 function fontFamily(fontName: string): string {
   if (/courier|mono|consolas/i.test(fontName)) return 'Consolas';
@@ -83,6 +100,26 @@ function splitColumns(line: Line): Line[] {
 /** Reading order: full-width lines separate bands; inside a band, left column then right. */
 function orderLines(lines: Line[], pageWidth: number): Line[] {
   const sorted = [...lines].sort((a, b) => b.y - a.y || a.x - b.x);
+  // Columns were detected at item level before line grouping: full-width
+  // lines separate bands, inside a band read left column then right column.
+  if (sorted.some((l) => l.column === 'L') && sorted.some((l) => l.column === 'R')) {
+    const out: Line[] = [];
+    let band: Line[] = [];
+    const flushBand = () => {
+      out.push(...band.filter((l) => l.column === 'L').sort((a, b) => b.y - a.y));
+      out.push(...band.filter((l) => l.column === 'R').sort((a, b) => b.y - a.y));
+      band = [];
+    };
+    for (const line of sorted) {
+      if (line.column === 'L' || line.column === 'R') band.push(line);
+      else {
+        flushBand();
+        out.push(line);
+      }
+    }
+    flushBand();
+    return out;
+  }
   // Form/table pages: many lines carry aligned cells; column reordering
   // would scramble label/value rows, so keep plain reading order.
   const cellLines = sorted.filter((l) => cellsForLine(l).length >= 2).length;
@@ -133,7 +170,7 @@ function cellsForLine(line: Line): Cell[] {
 
 function isTableRow(line: Line, bodySize: number): Cell[] | null {
   if (line.size >= bodySize * 1.45) return null;
-  if (BULLET.test(line.text) || NUMBERED.test(line.text)) return null;
+  if (BULLET.test(line.text) || numberedItemText(line)) return null;
   const cells = cellsForLine(line);
   if (cells.length < 2 || cells.length > 12) return null;
   if (cells.some((c) => c.text.length > 130)) return null;
@@ -208,6 +245,116 @@ async function imageToPng(img: any): Promise<Uint8Array | null> {
   } catch {
     return null;
   }
+}
+
+
+interface TextItemBox { x: number; y: number; width: number; size: number; str: string }
+
+/**
+ * Detect a genuine two-column prose layout from item positions, before line
+ * grouping (grouping first merges same-height lines from both columns).
+ * A column layout has a vertical gutter no prose item crosses, many items
+ * starting at a shared left edge on each side, overlapping y ranges, and —
+ * unlike form label/value rows or tables — left and right items rarely
+ * share a baseline. Returns gutter centre x, or null.
+ */
+function detectColumnSplit(items: TextItemBox[], pageWidth: number): number | null {
+  let best: { split: number; score: number } | null = null;
+  for (let gx = pageWidth * 0.28; gx < pageWidth * 0.62; gx += 4) {
+    const gutterEnd = gx + 18;
+    const left = items.filter((it) => it.x + it.width <= gx);
+    const right = items.filter((it) => it.x >= gutterEnd);
+    const crossing = items.filter((it) => it.x < gutterEnd && it.x + it.width > gx);
+    if (left.length < 6 || right.length < 6) continue;
+    if (crossing.length > Math.max(2, items.length * 0.12)) continue;
+    // Right items should start at a shared column edge.
+    const rightEdge = median(right.map((it) => it.x));
+    if (right.filter((it) => Math.abs(it.x - rightEdge) < 8).length < right.length * 0.65) continue;
+    const leftEdge = median(left.map((it) => it.x));
+    if (left.filter((it) => Math.abs(it.x - leftEdge) < 8).length < left.length * 0.4) continue;
+    // Prose, not short form labels/values.
+    if (left.reduce((n, it) => n + it.str.length, 0) / left.length < 18) continue;
+    if (right.reduce((n, it) => n + it.str.length, 0) / right.length < 18) continue;
+    // Y ranges must overlap (side-by-side columns).
+    const lTop = Math.max(...left.map((it) => it.y)), lBot = Math.min(...left.map((it) => it.y));
+    const rTop = Math.max(...right.map((it) => it.y)), rBot = Math.min(...right.map((it) => it.y));
+    if (Math.min(lTop, rTop) - Math.max(lBot, rBot) < 60) continue;
+    // Form/table rows share baselines across the gutter; columns do not.
+    const shared = right.filter((r) => left.some((l) => Math.abs(l.y - r.y) < 3)).length;
+    if (shared > right.length * 0.6) continue; // form/table rows share ~all baselines
+    const score = Math.min(left.length, right.length) - crossing.length * 2;
+    if (!best || score > best.score) best = { split: gx + 9, score };
+  }
+  return best ? best.split : null;
+}
+
+interface ColoredRun { text: string; color: string }
+interface UnderlineStroke { x1: number; x2: number; y: number } // display coords, y from bottom
+
+/**
+ * Walk the operator list once to recover what getTextContent drops:
+ * fill colour per shown text run (red words etc.) and thin horizontal
+ * strokes drawn under text (underlines). Table borders are longer and sit
+ * further from the baseline, so they are filtered later by distance/width.
+ */
+async function parsePageGraphics(pdfjs: any, page: any, viewportTransform: Matrix, pageHeight: number): Promise<{ runs: ColoredRun[]; underlines: UnderlineStroke[] }> {
+  const runs: ColoredRun[] = [];
+  const underlines: UnderlineStroke[] = [];
+  try {
+    const ops = await page.getOperatorList();
+    const OPS = pdfjs.OPS;
+    let ctm: Matrix = [1, 0, 0, 1, 0, 0];
+    let fill = '000000';
+    const stack: { ctm: Matrix; fill: string }[] = [];
+    const hex = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0').toUpperCase();
+    for (let i = 0; i < ops.fnArray.length; i++) {
+      const fn = ops.fnArray[i];
+      const args = ops.argsArray[i];
+      if (fn === OPS.save) stack.push({ ctm: [...ctm] as Matrix, fill });
+      else if (fn === OPS.restore) { const st = stack.pop(); if (st) { ctm = st.ctm; fill = st.fill; } }
+      else if (fn === OPS.transform) ctm = multiply(args as Matrix, ctm);
+      else if (fn === OPS.setFillRGBColor) fill = hex(args[0]) + hex(args[1]) + hex(args[2]);
+      else if (fn === OPS.setFillGray) fill = hex(args[0] * 255).repeat(3);
+      else if (fn === OPS.setFillCMYKColor) {
+        const [c, m, y, k] = [args[0], args[1], args[2], args[3]];
+        fill = hex(255 * (1 - c) * (1 - k)) + hex(255 * (1 - m) * (1 - k)) + hex(255 * (1 - y) * (1 - k));
+      } else if (fn === OPS.showText || fn === OPS.showSpacedText) {
+        const glyphs = Array.isArray(args[0]) ? args[0] : [];
+        const text = glyphs.map((g: any) => (typeof g === 'object' && g !== null ? g.unicode || '' : typeof g === 'string' ? g : '')).join('');
+        if (text) runs.push({ text, color: fill });
+      } else if (fn === OPS.constructPath) {
+        // args: [pathOps, coords, minMax]; ops 13=moveTo 14=lineTo 19=rectangle
+        const pathOps: number[] = args[0] || [];
+        const coords: number[] = args[1] || [];
+        const m = multiply(ctm, viewportTransform);
+        const pt = (x: number, y: number) => ({ x: m[0] * x + m[2] * y + m[4], y: pageHeight - (m[1] * x + m[3] * y + m[5]) });
+        let ci = 0;
+        let cur: { x: number; y: number } | null = null;
+        for (const op of pathOps) {
+          if (op === 13) { cur = pt(coords[ci], coords[ci + 1]); ci += 2; }
+          else if (op === 14) {
+            const nxt = pt(coords[ci], coords[ci + 1]); ci += 2;
+            if (cur && Math.abs(nxt.y - cur.y) < 1.5 && Math.abs(nxt.x - cur.x) > 8) {
+              underlines.push({ x1: Math.min(cur.x, nxt.x), x2: Math.max(cur.x, nxt.x), y: cur.y });
+            }
+            cur = nxt;
+          } else if (op === 19) {
+            const [rx, ry, rw, rh] = [coords[ci], coords[ci + 1], coords[ci + 2], coords[ci + 3]]; ci += 4;
+            if (Math.abs(rh) < 2.5 && Math.abs(rw) > 8) {
+              const a = pt(rx, ry); const b = pt(rx + rw, ry + rh);
+              underlines.push({ x1: Math.min(a.x, b.x), x2: Math.max(a.x, b.x), y: a.y });
+            }
+            cur = null;
+          } else if (op === 15 || op === 18) { ci += 6; cur = null; }
+          else if (op === 16) { ci += 4; cur = null; }
+          else if (op === 17) { cur = null; }
+        }
+      }
+    }
+  } catch {
+    // Colour/underline recovery is best-effort.
+  }
+  return { runs, underlines };
 }
 
 async function extractImages(pdfjs: any, page: any, pageWidth: number, pageHeight: number, viewportTransform: Matrix, pageChars: number): Promise<PdfImage[]> {
@@ -349,7 +496,11 @@ export default function PdfToWordTool() {
           )
         );
         const vt = viewport.transform as Matrix;
-        const items = content.items
+        const graphics = await parsePageGraphics(pdfjs, page, vt, pageHeight);
+        // Match operator-list text runs (with fill colour) to text items in
+        // drawing order; one item can contain several coloured sub-runs.
+        const runQueue = [...graphics.runs];
+        const rawItems = content.items
           .filter((it: any) => typeof it.str === 'string' && it.str.trim())
           .map((it: any) => {
             const fontName = realFontNames.get(String(it.fontName || '')) || String(it.fontName || '');
@@ -369,28 +520,91 @@ export default function PdfToWordTool() {
               font: fontFamily(fontName),
               str: it.str as string,
             };
-          })
-          .sort((a, b) => b.y - a.y || a.x - b.x);
-        items.forEach((it) => allSizes.push(it.size));
+          });
+        const items = rawItems.map((it) => {
+          // Consume coloured runs covering this item's text.
+          const subs: { text: string; color: string }[] = [];
+          let remaining = it.str;
+          while (remaining.length && runQueue.length) {
+            const run = runQueue[0];
+            const runText = run.text;
+            if (!runText.trim()) { runQueue.shift(); continue; }
+            if (remaining.startsWith(' ') && !runText.startsWith(' ')) {
+              subs.push({ text: ' ', color: run.color });
+              remaining = remaining.slice(1);
+              continue;
+            }
+            if (remaining.startsWith(runText)) {
+              subs.push({ text: runText, color: run.color });
+              remaining = remaining.slice(runText.length);
+              runQueue.shift();
+            } else if (runText.startsWith(remaining)) {
+              subs.push({ text: remaining, color: run.color });
+              runQueue[0] = { text: runText.slice(remaining.length), color: run.color };
+              remaining = '';
+            } else break;
+          }
+          if (remaining) subs.push({ text: remaining, color: '000000' });
+          return { ...it, subs };
+        });
+        const columnSplit = detectColumnSplit(items, pageWidth);
+        const columnOf = (it: { x: number; width: number }): 'L' | 'R' | 'F' =>
+          columnSplit === null ? 'F' : it.x + it.width <= columnSplit ? 'L' : it.x >= columnSplit ? 'R' : 'F';
+        const sortedItems = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+        sortedItems.forEach((it) => allSizes.push(it.size));
         totalChars += items.reduce((sum, it) => sum + it.str.length, 0);
 
         const rawLines: Line[] = [];
-        for (const it of items) {
-          const line = rawLines.find((l) => Math.abs(l.y - it.y) < Math.max(2, it.size * 0.4));
-          const segment: Segment = {
-            x: it.x,
-            endX: it.x + it.width,
-            size: it.size,
-            bold: it.bold,
-            italic: it.italic,
-            font: it.font,
-            text: it.str,
-          };
+        for (const it of sortedItems) {
+          const col = columnOf(it);
+          // Group only within the same column, with a tight baseline
+          // tolerance so a heading never merges with the next column's
+          // first line a few points lower/higher.
+          const line = rawLines.find(
+            (l) => (l.column || 'F') === col && Math.abs(l.y - it.y) < Math.min(3.2, Math.max(1.8, it.size * 0.3))
+          );
+          const totalLen = Math.max(1, it.str.length);
+          let charPos = 0;
+          const segments: Segment[] = it.subs
+            .filter((sub) => sub.text.length)
+            .map((sub) => {
+              const segX = it.x + (it.width * charPos) / totalLen;
+              charPos += sub.text.length;
+              const segEndX = it.x + (it.width * charPos) / totalLen;
+              const underline = graphics.underlines.some(
+                (u) =>
+                  u.x2 - u.x1 < pageWidth * 0.55 &&
+                  it.y - u.y > -1.5 &&
+                  it.y - u.y < it.size * 0.4 &&
+                  Math.min(u.x2, segEndX) - Math.max(u.x1, segX) > (segEndX - segX) * 0.5
+              );
+              return {
+                x: segX,
+                endX: segEndX,
+                size: it.size,
+                bold: it.bold,
+                italic: it.italic,
+                font: it.font,
+                text: sub.text,
+                color: sub.color,
+                underline,
+              };
+            });
           if (line) {
-            line.segments.push(segment);
+            line.segments.push(...segments);
             line.size = Math.max(line.size, it.size);
           } else {
-            rawLines.push({ y: it.y, x: it.x, endX: segment.endX, size: it.size, pageWidth, pageHeight, segments: [segment], text: '' });
+            rawLines.push({
+              y: it.y,
+              x: it.x,
+              endX: it.x + it.width,
+              size: it.size,
+              pageWidth,
+              pageHeight,
+              segments,
+              text: '',
+              column: col,
+            });
           }
         }
         for (const line of rawLines) {
@@ -409,7 +623,7 @@ export default function PdfToWordTool() {
             .trim();
         }
         const lines = orderLines(
-          rawLines.filter((l) => l.text).flatMap(splitColumns),
+          rawLines.filter((l) => l.text).flatMap((l) => (columnSplit === null ? splitColumns(l) : [l])),
           pageWidth
         );
         const pageChars = items.reduce((sum, it) => sum + it.str.length, 0);
@@ -444,12 +658,15 @@ export default function PdfToWordTool() {
       );
       let headerText = '';
       let footerText = '';
+      // Keep a trailing page number as a placeholder so it can become a
+      // real Word PAGE field instead of being stripped.
+      const pageNumTemplate = (t: string) => t.replace(/\b\d+\s*$/, '\u0001').trim();
       for (const pg of pages) {
         pg.lines = pg.lines.filter((l) => {
           const isEdge = l.y > pg.height - 64 || l.y < 64;
           if (isEdge && repeated.has(norm(l.text))) {
-            if (l.y > pg.height - 64 && !headerText) headerText = l.text.replace(/\s*\d+\s*$/, '').trim();
-            if (l.y < 64 && !footerText) footerText = l.text.replace(/\s*\d+\s*$/, '').trim();
+            if (l.y > pg.height - 64 && !headerText) headerText = pageNumTemplate(l.text);
+            if (l.y < 64 && !footerText) footerText = pageNumTemplate(l.text);
             return false;
           }
           return true;
@@ -466,6 +683,8 @@ export default function PdfToWordTool() {
         ImageRun,
         LevelFormat,
         Packer,
+        PageBreak,
+        PageNumber,
         PageOrientation,
         Paragraph,
         ShadingType,
@@ -475,6 +694,7 @@ export default function PdfToWordTool() {
         Tab,
         TabStopType,
         TextRun,
+        UnderlineType,
         WidthType,
       } = await import('docx');
 
@@ -484,7 +704,8 @@ export default function PdfToWordTool() {
           bold: s.bold || forceBold,
           italics: s.italic,
           font: s.font,
-          color: '000000',
+          color: s.color || '000000',
+          underline: s.underline ? { type: UnderlineType.SINGLE } : undefined,
           size: Math.max(16, Math.min(72, Math.round(s.size * 2))),
         });
 
@@ -520,7 +741,7 @@ export default function PdfToWordTool() {
       const docLeftMargin = leftMargins.length ? median(leftMargins) : 72;
 
       pages.forEach((pg, pageIndex) => {
-        if (pageIndex > 0) children.push(new Paragraph({ children: [new TextRun({ break: 1 })] }));
+        if (pageIndex > 0) children.push(new Paragraph({ children: [new PageBreak()] }));
         const lines = pg.lines;
         const leftMargin = lines.length ? Math.min(...lines.map((l) => l.x)) : docLeftMargin;
         const rightMargin = lines.length ? Math.max(...lines.map((l) => l.endX)) : pg.width - 72;
@@ -631,13 +852,38 @@ export default function PdfToWordTool() {
           insertImagesBefore(line.y);
           const gap = prevY === null ? 0 : prevY - line.y;
           const bullet = line.text.match(BULLET);
-          const numbered = line.text.match(NUMBERED);
-          const isHeading = line.size >= bodySize * 1.3 && line.text.length < 140 && !bullet && !numbered;
+          const numberedText = numberedItemText(line);
+          const numbered = numberedText ? { 2: numberedText } : null;
+          const allBold = line.segments.length > 0 && line.segments.every((seg) => seg.bold || !seg.text.trim());
+          const isHeading =
+            line.text.length < 140 &&
+            !bullet &&
+            (line.size >= bodySize * 1.3 || (allBold && line.size >= bodySize * 1.18)) &&
+            // A numbered line at body size is a list item; a larger/bold
+            // numbered line is a section heading and keeps its number.
+            (!numbered || line.size >= bodySize * 1.18);
 
           // Table detection: consecutive lines whose cells align on shared
           // column x positions (form label/value rows, data tables).
           // Continuation lines with fewer cells (wrapped cell text) join too.
-          const rowCells = !isHeading ? isTableRow(line, bodySize) : null;
+          let rowCells = !isHeading ? isTableRow(line, bodySize) : null;
+          // Merged-cell table: a single-cell row (spanning all columns)
+          // directly above aligned multi-cell rows starts the table.
+          if (!rowCells && !isHeading && !bullet && !numbered && idx + 2 < lines.length) {
+            const single = cellsForLine(line).filter((c) => c.text);
+            const n1 = isTableRow(lines[idx + 1], bodySize);
+            const n2 = isTableRow(lines[idx + 2], bodySize);
+            if (
+              single.length === 1 &&
+              single[0].text.length < 80 &&
+              n1 && n2 && n1.length >= 2 && rowsAlign(n1, n2) &&
+              line.y - lines[idx + 1].y <= bodySize * 2.4 &&
+              single[0].x >= n1[0].x - 14 &&
+              single[0].x <= n1[n1.length - 1].x + 14
+            ) {
+              rowCells = single;
+            }
+          }
           if (rowCells) {
             const colXs: number[] = [];
             const addCols = (cells: Cell[]) =>
@@ -650,7 +896,7 @@ export default function PdfToWordTool() {
             while (j < lines.length) {
               const nl = lines[j];
               if (lines[j - 1].y - nl.y > bodySize * 2.4) break;
-              if (BULLET.test(nl.text) || NUMBERED.test(nl.text)) break;
+              if (BULLET.test(nl.text) || numberedItemText(nl)) break;
               let nc = isTableRow(nl, bodySize);
               if (!nc && nl.size < bodySize * 1.45) {
                 const cs = cellsForLine(nl).filter((c) => c.text);
@@ -665,11 +911,11 @@ export default function PdfToWordTool() {
               tableLines.push({ line: nl, cells: nc });
               j++;
             }
-            if (tableLines.length >= 3 || (tableLines.length >= 2 && rowCells.length >= 3)) {
+            if (tableLines.length >= 3 || (tableLines.length >= 2 && rowCells.length >= 2 && tableLines.every((t) => t.cells.every((c) => c.text.length < 60)))) {
               flush();
               colXs.sort((a, b) => a - b);
               const border = { style: BorderStyle.SINGLE, size: 4, color: 'B0B0B0' };
-              const headerBold = tableLines[0].cells.every((c) => c.segments.some((seg) => seg.bold));
+              const headerBold = tableLines[0].cells.length >= 2 && tableLines[0].cells.every((c) => c.segments.some((seg) => seg.bold));
               const colWidths = colXs.map((x, i) => {
                 const next = i + 1 < colXs.length ? colXs[i + 1] : rightMargin;
                 return Math.max(6, Math.round(((next - x) / Math.max(1, rightMargin - colXs[0])) * 100));
@@ -774,6 +1020,17 @@ export default function PdfToWordTool() {
         flush();
       });
 
+      const edgeRuns = (template: string) => {
+        const parts = template.split('\u0001');
+        const runs: any[] = [];
+        parts.forEach((part, i) => {
+          if (part) runs.push(new TextRun({ text: part, size: 18, color: '666666' }));
+          if (i < parts.length - 1) {
+            runs.push(new TextRun({ children: [PageNumber.CURRENT], size: 18, color: '666666' }));
+          }
+        });
+        return runs;
+      };
       const firstPage = pages[0];
       const doc = new Document({
         numbering: {
@@ -821,10 +1078,10 @@ export default function PdfToWordTool() {
               },
             },
             headers: headerText
-              ? { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: headerText, size: 18, color: '666666' })] })] }) }
+              ? { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: edgeRuns(headerText) })] }) }
               : undefined,
             footers: footerText
-              ? { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: footerText, size: 18, color: '666666' })] })] }) }
+              ? { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: edgeRuns(footerText) })] }) }
               : undefined,
             children,
           },
@@ -932,8 +1189,8 @@ export default function PdfToWordTool() {
       <p className="text-muted text-sm mt-4 leading-relaxed">
         This tool keeps your structure as close as it can: headings, paragraphs, lists, bold text,
         font sizes, simple tables as real Word tables, two-column reading order, images, repeated
-        headers and footers, rotated landscape pages, certificate background design, and page breaks. Honest limit: exact layout, complex tables, exact
-        fonts and colours are not copied, and scanned pages need OCR, which is not included. Check
+        headers and footers, rotated landscape pages, certificate background design, and page breaks. Honest limit: exact layout, complex tables and exact
+        fonts are not copied, and scanned pages need OCR, which is not included. Check
         the Word file after download and tidy anything that moved.
       </p>
     </div>
